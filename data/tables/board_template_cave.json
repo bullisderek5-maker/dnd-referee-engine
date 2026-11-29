@@ -1,0 +1,64 @@
+{
+ "name": "cave",
+ "description": "A natural cave: rock walls, an underground stream crossed by a plank bridge, a rubble slide, stalagmites for cover, a still pool, an open pit beside a 10 ft ledge, webbing in the northwest corner, a torch at the mouth; dark inside.",
+ "size": [
+  24,
+  14
+ ],
+ "rows": [
+  "########################",
+  "########################",
+  "####......~~.........###",
+  "##.ww.....~~.;;;;;...###",
+  "##...|....~~.;;;;;....##",
+  "##........~~..........##",
+  "##........==......|...##",
+  "..!.......~~....vv....##",
+  "##..,,|...~~....vvLLL.##",
+  "##..,,....~~...|..LLL.##",
+  "##........~~..........##",
+  "####......~~........####",
+  "########################",
+  "########################"
+ ],
+ "legend": {
+  "#": {
+   "feat": "wall"
+  },
+  "~": {
+   "feat": "deep_water"
+  },
+  "=": {
+   "feat": "bridge"
+  },
+  ";": {
+   "feat": "rubble"
+  },
+  "|": {
+   "feat": "stalagmite"
+  },
+  ",": {
+   "feat": "tide_pool"
+  },
+  "v": {
+   "feat": "pit"
+  },
+  "L": {
+   "feat": "ledge"
+  },
+  "w": {
+   "feat": "webbing"
+  },
+  "!": {
+   "feat": "torch_sconce"
+  }
+ },
+ "extras": [],
+ "lighting": "dark",
+ "keywords": [
+  "cave",
+  "cavern",
+  "grotto",
+  "underground"
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "_comment": "FB-47 REST ENGINE (engine mechanics + the generic event pool). Campaign entries (dreams, visitors, omens with DM-only truth) are added from packs/<pack>/_dm_only/rest_events.json. Weights are relative; 'none' is the quiet night. Every draw is a logged weighted draw (dice service). Edit freely; tests check the structure.",
+ "locations": {
+  "port_room":   {"label": "a rented room in port", "none": 75, "cat_mult": {"visitor": 1.6, "sabotage": 0.6, "raid": 0.4, "sea": 0.0, "environment": 0.6, "watch": 0.8}},
+  "ship_anchor": {"label": "the ship at anchor", "none": 70, "cat_mult": {"sea": 0.5, "raid": 1.0}},
+  "ship_at_sea": {"label": "the ship under way or hove-to at sea", "none": 55, "cat_mult": {"sea": 1.8, "visitor": 0.5, "environment": 1.4, "raid": 1.3, "watch": 1.2}},
+  "wilderness":  {"label": "a camp ashore in the wild", "none": 45, "cat_mult": {"sea": 0.2, "environment": 1.6, "visitor": 1.2, "raid": 1.4, "watch": 1.3, "sabotage": 0.4}},
+  "ruin":        {"label": "a ruin, shrine or wreck", "none": 28, "cat_mult": {"dream": 1.5, "nightmare": 1.8, "omen": 1.6, "visitor": 1.5, "environment": 1.2, "sea": 0.3, "sabotage": 0.3}}
+ },
+ "categories": {
+  "dream":       {"label": "a dream", "base": 10, "short": 0.0, "clocks": [["sunless_call", 1.0]]},
+  "nightmare":   {"label": "a nightmare", "base": 6, "short": 0.0, "clocks": [["sunless_call", 1.5], ["drowned_muster", 1.0]]},
+  "visitor":     {"label": "a visitor in the night", "base": 5, "short": 0.6, "clocks": [["sunless_call", 1.0], ["drowned_muster", 1.0], ["lantern_guild", 0.8]]},
+  "watch":       {"label": "a watch event", "base": 6, "short": 0.8, "clocks": [["the free city_hunt", 0.6], ["admirals_reach", 0.6]]},
+  "crew":        {"label": "a crew moment", "base": 7, "short": 0.9, "clocks": [["crew_morale", 2.0]]},
+  "environment": {"label": "the weather or the place", "base": 5, "short": 0.8, "clocks": [["storm_front", 2.0], ["supplies", 1.0]]},
+  "raid":        {"label": "boarders or a raid", "base": 3, "short": 0.5, "clocks": [["the free city_hunt", 3.0], ["admirals_reach", 2.0], ["lantern_guild", 1.0]]},
+  "sea":         {"label": "a sea event", "base": 4, "short": 0.7, "clocks": [["storm_front", 1.0], ["hull", 1.0], ["rigging", 0.8]]},
+  "sabotage":    {"label": "sabotage", "base": 2, "short": 0.4, "clocks": [["the free city_hunt", 1.5], ["crew_morale", 1.5], ["lantern_guild", 1.0]]},
+  "omen":        {"label": "a gift or an omen", "base": 4, "short": 0.5, "clocks": [["sunless_call", 0.8]]}
+ },
+ "short_rest": {"none_mult": 2.2, "interrupt_minutes_dice": "1d5", "note": "A short rest is one hour. A dream cannot happen in an hour. An interrupted short rest gives NO benefit (hit dice are not spent; the party may start again)."},
+ "long_rest": {"hours": 8, "interrupt_hour_dice": "1d8-1", "note": "Hours rested before a waking interruption = the roll (0..7). 2024 SRD 5.2.1 'Interrupting the Rest': if you rested at least 1 hour before the interruption you gain the benefits of a SHORT rest; fewer than 1 hour = nothing. Initiative, a spell above cantrip, any damage, or 1 hour of exertion interrupts."},
+ "cooldown": {"after_event_mult": 0.6, "quiet_nights_bonus": 0.08, "quiet_nights_cap": 4, "note": "After a night with an event the next night's event weights are x0.6; every quiet night in a row adds +8 percent to event weights (cap 4 nights): BG3 pacing, nothing every night but never a long silence."},
+ "watch": {"posted_mult": {"raid": 0.55, "sabotage": 0.5, "visitor": 0.85, "watch": 1.4}, "note": "A posted watch (rest --watch companion,the hand) makes ambushes less likely and watch events likelier. It never removes an event; it changes who sees it first."},
+ "camp_threat_map": {"boarders": "raid", "siege": "raid", "sabotage": "sabotage", "storm": "environment", "grounding": "sea", "mutiny": "crew", "desertion": "crew", "starvation": "environment"},
+ "camp_threat_step": 0.25,
+ "resume": {"enabled": true, "window_hours": 12, "note": "HOUSE RULE (the DM: 'unless resumed'). 2024 RAW: an interrupted Long Rest must be started anew. With rest long --resume the hours already slept are credited and only the remainder is charged. Only entries marked resumable allow it (no combat, no damage). Set enabled false for strict RAW."},
+ "generic_entries": [
+  {"id": "g_quiet_dream", "cat": "dream", "w": 6, "wake": "none", "player": "A dream of nothing in particular: a kitchen, a long table, someone laughing just out of sight. You wake rested.", "dm": "Pure texture. No clue."},
+  {"id": "g_sleepwalker", "cat": "watch", "w": 3, "wake": "wake", "resumable": true, "player": "A shout from the deck: the watch has found a hand sleepwalking at the rail.", "dm": "Harmless. A chance to learn who is not sleeping well (crew-motives)."},
+  {"id": "g_rain_squall", "cat": "environment", "w": 5, "wake": "restless", "locs": {"port_room": 0}, "player": "Rain drums the planks or the canvas for an hour; sleep comes in pieces.", "dm": "No exhaustion reduction this night; supplies unaffected."}
+ ]
+}

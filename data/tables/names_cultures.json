@@ -1,0 +1,263 @@
+{
+ "_comment": "EDITABLE NAME TABLES by culture (v2.1). Original, generic fantasy names (no book text). 'rashemi_dalelands' is a neutral Rashemi/Dalelands-flavoured set (given names are usable for any gender). Format: given = {masculine, feminine, neutral}; family = surnames or by-names.",
+ "default_culture": "rashemi_dalelands",
+ "cultures": {
+  "rashemi_dalelands": {
+   "label": "Rashemi / Dalelands (neutral)",
+   "given": {
+    "masculine": [
+     "Aldric",
+     "Borys",
+     "Dmitar",
+     "Evan",
+     "Fenwick",
+     "Alden",
+     "Hollis",
+     "Ivor",
+     "Joren",
+     "Kasimir",
+     "Leoran",
+     "Mirek"
+    ],
+    "feminine": [
+     "Anika",
+     "Brenna",
+     "Calla",
+     "Dessa",
+     "Elska",
+     "Freya",
+     "Galina",
+     "Hedda",
+     "Ilsa",
+     "a companion",
+     "Katya",
+     "Liora"
+    ],
+    "neutral": [
+     "Ash",
+     "Brook",
+     "Corin",
+     "Dale",
+     "Emric",
+     "Finch",
+     "Gray",
+     "Haven",
+     "Ivo",
+     "Jory",
+     "Kestrel",
+     "Linden",
+     "Morrow",
+     "Nico",
+     "Oak",
+     "Dunstan",
+     "Sample Artificer",
+     "Rowan",
+     "Sable",
+     "Tam",
+     "Vesper",
+     "Wren"
+    ]
+   },
+   "family": [
+    "Ashgrove",
+    "Blackbriar",
+    "Coldmere",
+    "Dunmoor",
+    "Elmstead",
+    "Frostholm",
+    "Marden",
+    "Hawksmoor",
+    "Ironwood",
+    "Kettleby",
+    "Marrowdale",
+    "Northcott",
+    "Oakenshaw",
+    "Pinecrest",
+    "Ravenscar",
+    "Stonebridge",
+    "Thornfield",
+    "Wolfsbane"
+   ]
+  },
+  "tethyrian": {
+   "label": "Tethyrian (southern, coastal)",
+   "given": {
+    "masculine": [
+     "Alvaro",
+     "Benedek",
+     "Castor",
+     "Dario",
+     "Emilio",
+     "Fabian",
+     "Gaspar",
+     "Hector"
+    ],
+    "feminine": [
+     "Amara",
+     "Bianca",
+     "Carmela",
+     "Delia",
+     "Rosalind",
+     "Fiora",
+     "Giralda",
+     "Helena"
+    ],
+    "neutral": [
+     "Adair",
+     "Beni",
+     "Cassian",
+     "Dani",
+     "Elio",
+     "Fenn",
+     "Gio",
+     "Hale"
+    ]
+   },
+   "family": [
+    "Alderwood",
+    "Beaumarche",
+    "Corvanti",
+    "Dellacorte",
+    "Esperanza",
+    "Falconer",
+    "Galvano",
+    "Harrowgate"
+   ]
+  },
+  "northlander": {
+   "label": "Northlander (hardy, cold coast)",
+   "given": {
+    "masculine": [
+     "Arnulf",
+     "Bjorn",
+     "Cnut",
+     "Dagfinn",
+     "Eirik",
+     "Fridgeir",
+     "Gunnar",
+     "Hallvard"
+    ],
+    "feminine": [
+     "Astrid",
+     "Bergdis",
+     "Dagny",
+     "Eira",
+     "Freydis",
+     "Gunnhild",
+     "Helga",
+     "Ingrid"
+    ],
+    "neutral": [
+     "Alrik",
+     "Brandr",
+     "Dag",
+     "Eyvind",
+     "Frey",
+     "Geir",
+     "Hakon",
+     "Ivar"
+    ]
+   },
+   "family": [
+    "Axebreaker",
+    "Bearsson",
+    "Coldhand",
+    "Deepfjord",
+    "Elkrunner",
+    "Frostbeard",
+    "Grimshaw",
+    "Ironhelm"
+   ]
+  },
+  "dwarven": {
+   "label": "Dwarven",
+   "given": {
+    "masculine": [
+     "Baern",
+     "Dorgrim",
+     "Eldeth",
+     "Gardain",
+     "Harbek",
+     "Kildrak",
+     "Morgran",
+     "Orsik"
+    ],
+    "feminine": [
+     "Amber",
+     "Bardryn",
+     "Dagnal",
+     "Eldeth",
+     "Gunnloda",
+     "Helja",
+     "Kathra",
+     "Mardred"
+    ],
+    "neutral": [
+     "Brottor",
+     "Dain",
+     "Falkrunn",
+     "Gurdis",
+     "Hlin",
+     "Riswynn",
+     "Thorin",
+     "Vistra"
+    ]
+   },
+   "family": [
+    "Battlehammer",
+    "Deepdelver",
+    "Fireforge",
+    "Gorunn",
+    "Holderhek",
+    "Ironfist",
+    "Loderr",
+    "Rumnaheim"
+   ]
+  },
+  "elven": {
+   "label": "Elven",
+   "given": {
+    "masculine": [
+     "Aelar",
+     "Berrian",
+     "Carric",
+     "Erevan",
+     "Faelar",
+     "Galinndan",
+     "Hadarai",
+     "Ivellios"
+    ],
+    "feminine": [
+     "Adrie",
+     "Birel",
+     "Caelynn",
+     "Dara",
+     "Enna",
+     "Filauria",
+     "Keyleth",
+     "Lia"
+    ],
+    "neutral": [
+     "Aelindra",
+     "Cael",
+     "Ellis",
+     "Fenian",
+     "Ilmar",
+     "Sylvar",
+     "Thamior",
+     "Varis"
+    ]
+   },
+   "family": [
+    "Amakiir",
+    "Galanodel",
+    "Holimion",
+    "Ilphelkiir",
+    "Liadon",
+    "Meliamne",
+    "Nailo",
+    "Siannodel"
+   ]
+  }
+ }
+}

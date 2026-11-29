@@ -1,0 +1,396 @@
+{
+ "_comment": "EDITABLE speech lexicon (v2.1 item E). `say` grades the player's transcribed words: each category is a list of phrases (word-boundary match) and optional regexes. category_vs_band / category_vs_attitude give the modifier a category earns against the NPC's rolled mood band and attitude (DM-only data). Fits: wants/fears/price hits add to the score. score -> modifiers/Advantage/Disadvantage/tier in social.py (documented in dm_loop.md).",
+ "categories": {
+  "offer": {
+   "phrases": [
+    "i'll give you",
+    "i will give you",
+    "i can offer",
+    "i offer",
+    "in exchange",
+    "in return",
+    "a deal",
+    "make a deal",
+    "trade",
+    "how about",
+    "i'll let you",
+    "you can have",
+    "safe passage",
+    "set you free",
+    "let you go",
+    "walk away",
+    "walk free",
+    "go free",
+    "your freedom",
+    "free you",
+    "i'll spare",
+    "we'll spare",
+    "spare your life"
+   ]
+  },
+  "threat": {
+   "phrases": [
+    "or else",
+    "i'll kill",
+    "i will kill",
+    "you die",
+    "i'll break",
+    "i will break",
+    "i'll hurt",
+    "gut you",
+    "burn you",
+    "last chance",
+    "lose my patience",
+    "i'll crush",
+    "you won't like",
+    "or i'll",
+    "or i will",
+    "break your",
+    "make you talk",
+    "make you regret",
+    "i'll end you",
+    "your last",
+    "hang you",
+    "i'll hang",
+    "i will hang",
+    "you will hang",
+    "you'll hang",
+    "or you will",
+    "or you'll",
+    "leave you out in",
+    "feed you to",
+    "cut you",
+    "i'll cut",
+    "i will cut"
+   ]
+  },
+  "promise": {
+   "phrases": [
+    "i promise",
+    "i swear",
+    "you have my word",
+    "my word",
+    "on my honor",
+    "on my honour",
+    "i vow",
+    "i guarantee",
+    "you have my oath"
+   ]
+  },
+  "flattery": {
+   "phrases": [
+    "you're clever",
+    "you are clever",
+    "you're brave",
+    "you are brave",
+    "smart",
+    "skilled",
+    "impressive",
+    "honorable",
+    "honourable",
+    "a good soldier",
+    "no fool",
+    "you seem like",
+    "reasonable person",
+    "sensible"
+   ]
+  },
+  "honesty": {
+   "phrases": [
+    "the truth",
+    "honestly",
+    "i won't lie",
+    "i will not lie",
+    "plainly",
+    "be straight",
+    "no tricks",
+    "mean no harm",
+    "not your enemy",
+    "i'm telling you straight",
+    "to be honest",
+    "i'll be honest"
+   ]
+  },
+  "pressure": {
+   "phrases": [
+    "your friends",
+    "they left you",
+    "no one is coming",
+    "nobody is coming",
+    "nobody will save",
+    "talk now",
+    "running out of time",
+    "time is running",
+    "won't come back",
+    "your captain is dead",
+    "your leader is dead",
+    "you're alone",
+    "you are alone",
+    "no one will help",
+    "they abandoned you",
+    "left you behind"
+   ]
+  },
+  "bribery": {
+   "phrases": [
+    "gold",
+    "coin",
+    "coins",
+    "silver",
+    "pay you",
+    "purse",
+    "reward",
+    "bribe",
+    "gp",
+    "sp",
+    "copper",
+    "money",
+    "payment"
+   ],
+   "regex": [
+    "\\b\\d+\\s*(?:gp|gold|sp|silver|cp|copper)\\b"
+   ]
+  },
+  "insult": {
+   "phrases": [
+    "coward",
+    "fool",
+    "pathetic",
+    "scum",
+    "worthless",
+    "filth",
+    "vermin"
+   ]
+  }
+ },
+ "asks": [
+  "tell me",
+  "where",
+  "who sent",
+  "who hired",
+  "who is",
+  "who are",
+  "what do you know",
+  "how many",
+  "why",
+  "what is",
+  "what are",
+  "talk",
+  "answer",
+  "where is",
+  "name",
+  "reveal",
+  "explain",
+  "give me",
+  "show me"
+ ],
+ "stoplist": [
+  "the",
+  "and",
+  "you",
+  "your",
+  "that",
+  "with",
+  "have",
+  "this",
+  "from",
+  "they",
+  "will",
+  "what",
+  "were",
+  "when",
+  "then",
+  "than",
+  "them",
+  "into",
+  "just",
+  "like",
+  "about",
+  "would",
+  "could",
+  "should",
+  "there",
+  "their",
+  "been",
+  "over",
+  "only",
+  "also",
+  "here",
+  "tell"
+ ],
+ "category_vs_band": {
+  "PANIC": {
+   "threat": 3,
+   "pressure": 3,
+   "offer": 2,
+   "promise": 2,
+   "honesty": 1,
+   "flattery": 0,
+   "bribery": 1,
+   "insult": -1
+  },
+  "COWARD": {
+   "threat": 2,
+   "pressure": 2,
+   "offer": 2,
+   "promise": 2,
+   "honesty": 1,
+   "flattery": 1,
+   "bribery": 1,
+   "insult": 0
+  },
+  "WARY": {
+   "threat": 0,
+   "pressure": 0,
+   "offer": 1,
+   "promise": 1,
+   "honesty": 2,
+   "flattery": -1,
+   "bribery": 1,
+   "insult": -2
+  },
+  "STEADY": {
+   "threat": -1,
+   "pressure": 0,
+   "offer": 1,
+   "promise": 1,
+   "honesty": 1,
+   "flattery": 0,
+   "bribery": 1,
+   "insult": -2
+  },
+  "AGGRESSIVE": {
+   "threat": -2,
+   "pressure": -1,
+   "offer": 0,
+   "promise": 0,
+   "honesty": 0,
+   "flattery": 0,
+   "bribery": 0,
+   "insult": -3
+  },
+  "FANATIC": {
+   "threat": -3,
+   "pressure": -2,
+   "offer": -2,
+   "promise": -1,
+   "honesty": 0,
+   "flattery": -1,
+   "bribery": -3,
+   "insult": -4
+  }
+ },
+ "category_vs_attitude": {
+  "hostile": {
+   "offer": -1,
+   "honesty": -1,
+   "promise": -1,
+   "flattery": -1,
+   "threat": -1
+  },
+  "unfriendly": {
+   "promise": -1
+  },
+  "neutral": {},
+  "friendly": {
+   "offer": 1,
+   "promise": 1,
+   "flattery": 1,
+   "honesty": 1,
+   "threat": -1
+  },
+  "helpful": {
+   "offer": 1,
+   "promise": 1,
+   "flattery": 1,
+   "honesty": 2,
+   "threat": -2
+  }
+ },
+ "fit": {
+  "hits_wants": 2,
+  "hits_fears_threat": 2,
+  "hits_fears_other": 1,
+  "bribe_meets_price": 3,
+  "bribe_below_price": -1,
+  "mixed_threat_flattery": -1,
+  "long_words": 1,
+  "very_short": -1
+ },
+ "score_to_roll": {
+  "adv_at": 6,
+  "dis_at": -6,
+  "tier_harder_at": -3,
+  "tier_easier_at": 3,
+  "bonus_divisor": 2,
+  "bonus_cap": 2
+ },
+ "synonym_groups": [
+  [
+   "free",
+   "freedom",
+   "release",
+   "let go",
+   "go free",
+   "spare",
+   "mercy",
+   "live",
+   "life",
+   "passage",
+   "walk away",
+   "walk free",
+   "safe"
+  ],
+  [
+   "coin",
+   "gold",
+   "silver",
+   "money",
+   "pay",
+   "ransom",
+   "purse",
+   "reward",
+   "share",
+   "coins",
+   "take"
+  ],
+  [
+   "captain",
+   "leader",
+   "boss",
+   "chief",
+   "master"
+  ],
+  [
+   "gallows",
+   "hang",
+   "hanged",
+   "rope",
+   "noose",
+   "gibbet"
+  ],
+  [
+   "cold",
+   "dark",
+   "night",
+   "pass",
+   "road",
+   "sleet"
+  ],
+  [
+   "friends",
+   "gang",
+   "allies",
+   "comrades",
+   "mates"
+  ],
+  [
+   "faith",
+   "god",
+   "rite",
+   "ritual",
+   "prayer",
+   "altar"
+  ]
+ ]
+}

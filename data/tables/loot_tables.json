@@ -1,0 +1,9 @@
+{
+ "_comment": "EDITABLE search/loot rules (v2.1). A search is ONE narrated beat the player commits to: a check, then what turns up. Contents come from npc_templates.json (coin, gear) and the pack's secrets/clues/loot tables, never invented. tiers are Difficulty Ladder names.",
+ "bodies": {"skill": "investigation", "tier": "easy", "default_time": "10 minutes", "label": "Search the bodies", "visible_hint": "purses, belts and packs are within reach"},
+ "scene": {"skill": "investigation", "tier": "medium", "default_time": "10 minutes", "label": "Search the area", "visible_hint": "a careful look around might turn something up"},
+ "frisk": {"skill": "investigation", "tier": "medium", "default_time": "5 minutes", "label": "Search a prisoner's person"},
+ "failure_text": "the rushed search turns up nothing worth carrying away",
+ "generic_template": {"coin": "1d6 sp", "gear": [["a worn belt knife", 1], ["a few trinkets", 1]]},
+ "clue_via_words": {"bodies": ["purse", "pouch", "body", "bodies", "corpse", "belt", "pocket"]}
+}

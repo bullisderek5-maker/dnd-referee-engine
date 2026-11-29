@@ -1,0 +1,53 @@
+{
+ "_comment": "EDITABLE. Mood is the PRIORITY FILTER: weight(action) = profile_base x mood_multiplier(category) x situation x expected_value, one logged weighted draw. Categories: ATTACK FOCUS CONTROL DEFEND SUPPORT POSITION FLEE PARLEY. See BLUEPRINT_v2 section 3b.",
+ "bands": ["PANIC", "COWARD", "WARY", "STEADY", "AGGRESSIVE", "FANATIC"],
+ "band_thresholds": {"PANIC": 3, "COWARD": 7, "WARY": 11, "STEADY": 15, "AGGRESSIVE": 19, "FANATIC": 99},
+ "categories": ["ATTACK", "FOCUS", "CONTROL", "DEFEND", "SUPPORT", "POSITION", "FLEE", "PARLEY"],
+ "matrix": {
+  "PANIC":      {"ATTACK": 0.1, "FOCUS": 0.1, "CONTROL": 0.2, "DEFEND": 0.5, "SUPPORT": 0.2, "POSITION": 0.3, "FLEE": 6.0, "PARLEY": 3.0},
+  "COWARD":     {"ATTACK": 0.5, "FOCUS": 0.4, "CONTROL": 0.7, "DEFEND": 1.5, "SUPPORT": 0.8, "POSITION": 1.0, "FLEE": 2.5, "PARLEY": 1.5},
+  "WARY":       {"ATTACK": 0.8, "FOCUS": 0.8, "CONTROL": 1.2, "DEFEND": 1.8, "SUPPORT": 1.3, "POSITION": 1.5, "FLEE": 1.0, "PARLEY": 1.5},
+  "STEADY":     {"ATTACK": 1.0, "FOCUS": 1.0, "CONTROL": 1.0, "DEFEND": 1.0, "SUPPORT": 1.0, "POSITION": 1.0, "FLEE": 1.0, "PARLEY": 1.0},
+  "AGGRESSIVE": {"ATTACK": 1.4, "FOCUS": 1.8, "CONTROL": 1.0, "DEFEND": 0.5, "SUPPORT": 0.7, "POSITION": 1.2, "FLEE": 0.2, "PARLEY": 0.3},
+  "FANATIC":    {"ATTACK": 1.8, "FOCUS": 2.2, "CONTROL": 1.2, "DEFEND": 0.2, "SUPPORT": 0.3, "POSITION": 1.0, "FLEE": 0.0, "PARLEY": 0.0}
+ },
+ "flee_modifiers": {
+  "COWARD": {"hp_below_pct": 75, "or_ally_fell": true, "mult": 4.0},
+  "WARY": {"hp_below_pct": 50, "mult": 3.0},
+  "AGGRESSIVE": {"hp_below_pct": 15, "mult": 2.0}
+ },
+ "base_weights": {"flee": 0.6, "parley": 0.3, "dodge": 0.4, "focus_share": 0.5},
+ "ev_factor": {"min": 0.75, "max": 1.25, "note": "factor = min + (max-min) * (expected_damage / best_expected_damage), only for ATTACK/FOCUS/CONTROL"},
+ "action_categories": {
+  "by_name": {"Dash": "POSITION", "Disengage": "POSITION", "Hold": "DEFEND", "Dodge": "DEFEND", "Divine Aid": "SUPPORT", "Flee": "FLEE", "Parley": "PARLEY", "Focus": "FOCUS",
+              "Acid Breath": "CONTROL"},
+  "by_kind": {"attack": "ATTACK", "multiattack": "ATTACK", "save": "CONTROL"}
+ },
+ "target_preference": {
+  "PANIC": "blockers_only", "COWARD": "weakest_or_isolated", "WARY": "nearest_ranged", "STEADY": "profile",
+  "AGGRESSIVE": "lowest_hp_pct_then_casters", "FANATIC": "last_attacker_else_biggest_threat"
+ },
+ "leans": {
+  "_comment": "first matching substring of the monster/template name wins; creature_type is also checked. Editable.",
+  "by_name": {"kobold": -2, "goblin": -1, "bandit": 0, "hobgoblin": 2, "soldier": 2, "guard": 1, "cultist": 4, "fanatic": 4, "ogre": 1, "wolf": 0, "rat": 0, "priest": 1, "scout": 0, "mimic": 3, "dragon": 3, "skeleton": 6, "zombie": 6, "ghoul": 6, "golem": 6, "construct": 6, "undead": 6},
+  "by_type": {"Undead": 6, "Construct": 6, "Ooze": 6},
+  "role": {"boss": 6, "npc": 0, "pc": 0},
+  "default": 0
+ },
+ "situation": {
+  "outnumbered": [{"ratio_ge": 1.5, "mod": -2}, {"ratio_ge": 2.5, "mod": -4}],
+  "ambushed": -3, "defending_home": 3, "leader_present": 2, "leader_absent": -2, "ally_down_each": -1, "terrifying_display": -2
+ },
+ "shifts": {
+  "_comment": "dynamic mood shifts, each a logged weighted draw {shift: chance, stay: 1-chance}; delta in bands (negative = more fearful).",
+  "ally_falls": {"chance": 0.35, "delta": -1},
+  "leader_dies": {"chance": 0.7, "delta": -2},
+  "self_bloodied": {"chance": 0.5, "delta": -1},
+  "big_crit": {"chance": 0.5, "delta": -1},
+  "party_member_drops": {"chance": 0.4, "delta": 1},
+  "rally": {"chance": 0.6, "delta": 1},
+  "intimidation_success": {"chance": 0.8, "delta": -1},
+  "surrender_offer": {"chance": 0.3, "delta": -1},
+  "fanatic_lean_overrides": {"leader_dies": {"chance": 0.3, "delta": 1}, "ally_falls": {"chance": 0.0, "delta": 0}}
+ }
+}

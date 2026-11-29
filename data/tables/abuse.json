@@ -1,0 +1,13 @@
+{
+ "_comment": "EDITABLE. FB-18.2 SOCIAL ABUSE / diminishing returns. Per NPC a small counter (dm_only.abuse). Cheap: add per act, decay by kindness and time, thresholds -> stage, one logged mood-pivot draw when a stage is crossed.",
+ "cap": 6,
+ "acts": {"intimidation": 1, "threat": 1, "slap": 1, "grab": 1, "throw": 2, "violence": 2, "kindness": -1},
+ "words": {"slap": ["slap", "smack", "backhand"], "grab": ["grab", "seize", "shake"], "throw": ["throw", "hurl", "toss"], "violence": ["punch", "kick", "stab", "hit ", "strike"], "threat": ["or else", "i'll kill", "i will kill", "hurt you", "cut you", "kill you"]},
+ "decay_s": 3600,
+ "stages": [[0, "fear"], [2, "resigned"], [4, "numb"], [6, "snap"]],
+ "stage_idx": {"fear": 0, "resigned": 1, "numb": 2, "snap": 3},
+ "dc_tier_shift": {"fear": 0, "resigned": 0, "numb": 1, "snap": 2},
+ "pivot": {"resigned": {"WARY": 3, "COWARD": 1}, "numb": {"STEADY": 3, "WARY": 1}, "snap": {"AGGRESSIVE": 3, "FANATIC": 1, "PANIC": 1}},
+ "says": {"fear": "", "resigned": "goes quiet and compliant, eyes down", "numb": "answers flatly, nothing left to frighten", "snap": "'I'm not taking it anymore' - the fear has curdled into defiance"},
+ "snap_refuses": true
+}

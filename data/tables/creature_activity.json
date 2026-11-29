@@ -1,0 +1,4348 @@
+{
+ "_comment": "CREATURE ECOLOGY / ACTIVITY TABLE (FB-65, 2026-11-03). Used by ecology.py. EDITABLE. Pure advisory weighting for the DM Director: it never rolls dice and never changes difficulty. VERIFIED facts come from the SRD 5.2.1 stat blocks in data/monsters_2024.json (sunlight rules, senses, amphibious, swim/fly) and are re-read live by ecology.py. Everything else (hour curves, season, moon, tide, weather, habitat, festival) is INFERRED/HOMEBREW and marked as such. The official library has no circadian or habitat-by-hour rules for creatures. Hour curves are expressed in six sun-relative buckets so they follow the real day length. No campaign-specific or DM-only names are used here: the pack-specific secrets stay in the pack's _dm_only files.",
+ "version": 1,
+ "buckets": {
+  "day": "sunrise+1h to sunset-1h",
+  "dawn": "sunrise-1h to sunrise+1h",
+  "dusk": "sunset-1h to sunset+1h",
+  "evening": "sunset+1h to 24:00",
+  "midnight": "00:00 to 03:00",
+  "predawn": "03:00 to sunrise-1h"
+ },
+ "witching": {
+  "windows": [
+   [
+    0,
+    1
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "mult": 1.25,
+  "note": "INFERRED folklore: the hour after midnight and the dead hour at 3. Only applies to archetypes with haunt=true."
+ },
+ "profiles": {
+  "diurnal": {
+   "day": 100,
+   "dawn": 70,
+   "dusk": 45,
+   "evening": 8,
+   "midnight": 3,
+   "predawn": 5,
+   "note": "active in daylight, bedded down at night"
+  },
+  "nocturnal": {
+   "day": 12,
+   "dawn": 50,
+   "dusk": 75,
+   "evening": 95,
+   "midnight": 100,
+   "predawn": 85,
+   "note": "active after dusk, resting by day"
+  },
+  "crepuscular": {
+   "day": 25,
+   "dawn": 100,
+   "dusk": 100,
+   "evening": 45,
+   "midnight": 18,
+   "predawn": 45,
+   "note": "peaks at dawn and dusk"
+  },
+  "cathemeral": {
+   "day": 70,
+   "dawn": 80,
+   "dusk": 80,
+   "evening": 70,
+   "midnight": 60,
+   "predawn": 65,
+   "note": "active round the clock in short bouts"
+  },
+  "flat": {
+   "day": 50,
+   "dawn": 50,
+   "dusk": 50,
+   "evening": 50,
+   "midnight": 50,
+   "predawn": 50,
+   "note": "no rhythm (constructs, oozes, elementals, anything that does not sleep)"
+  },
+  "haunt": {
+   "day": 6,
+   "dawn": 25,
+   "dusk": 45,
+   "evening": 80,
+   "midnight": 100,
+   "predawn": 95,
+   "note": "spirits: strongest from midnight to first light, faint by day"
+  },
+  "haunt_sun_averse": {
+   "day": 2,
+   "dawn": 15,
+   "dusk": 40,
+   "evening": 85,
+   "midnight": 100,
+   "predawn": 95,
+   "note": "spirits with the official Sunlight Sensitivity trait: near-absent in sunlight"
+  },
+  "vampire": {
+   "day": 1,
+   "dawn": 8,
+   "dusk": 40,
+   "evening": 95,
+   "midnight": 100,
+   "predawn": 70,
+   "note": "dormant in the coffin by day (Sunlight 20 Radiant); wakes at dusk, hunts the night, retreats before first light"
+  },
+  "ghoul": {
+   "day": 8,
+   "dawn": 30,
+   "dusk": 65,
+   "evening": 95,
+   "midnight": 100,
+   "predawn": 90,
+   "note": "carrion eaters: after dark, at graves and battlefields"
+  },
+  "fey_twilight": {
+   "day": 35,
+   "dawn": 90,
+   "dusk": 100,
+   "evening": 60,
+   "midnight": 50,
+   "predawn": 40,
+   "note": "the in-between hours; dusk and dawn"
+  },
+  "raider": {
+   "day": 70,
+   "dawn": 90,
+   "dusk": 55,
+   "evening": 35,
+   "midnight": 22,
+   "predawn": 60,
+   "note": "humanoid raiders strike at first light and in the working day"
+  },
+  "pirate": {
+   "day": 75,
+   "dawn": 90,
+   "dusk": 70,
+   "evening": 50,
+   "midnight": 35,
+   "predawn": 70,
+   "note": "sea raiders: dawn attacks out of the haze, dusk shadowing, few at midnight"
+  },
+  "pack_predator": {
+   "day": 20,
+   "dawn": 85,
+   "dusk": 95,
+   "evening": 75,
+   "midnight": 55,
+   "predawn": 70,
+   "note": "hunts at dusk and before dawn"
+  },
+  "aquatic": {
+   "day": 65,
+   "dawn": 85,
+   "dusk": 85,
+   "evening": 65,
+   "midnight": 55,
+   "predawn": 60,
+   "note": "sea fauna: feeds at the light changes, never fully still"
+  },
+  "deep_dark": {
+   "day": 55,
+   "dawn": 55,
+   "dusk": 55,
+   "evening": 60,
+   "midnight": 65,
+   "predawn": 60,
+   "note": "lives where there is no sun; barely tracks the surface day"
+  },
+  "celestial_day": {
+   "day": 100,
+   "dawn": 100,
+   "dusk": 70,
+   "evening": 35,
+   "midnight": 20,
+   "predawn": 40,
+   "note": "keeps the light"
+  },
+  "devil_dusk": {
+   "day": 30,
+   "dawn": 40,
+   "dusk": 95,
+   "evening": 90,
+   "midnight": 100,
+   "predawn": 60,
+   "note": "bargains at dusk and midnight"
+  },
+  "demon_night": {
+   "day": 35,
+   "dawn": 30,
+   "dusk": 60,
+   "evening": 85,
+   "midnight": 100,
+   "predawn": 80,
+   "note": "chaos favours the dark but does not need it"
+  },
+  "dragon": {
+   "day": 80,
+   "dawn": 70,
+   "dusk": 60,
+   "evening": 45,
+   "midnight": 35,
+   "predawn": 50,
+   "note": "mostly day hunters; sleeps long and lightly"
+  },
+  "giant_day": {
+   "day": 90,
+   "dawn": 70,
+   "dusk": 60,
+   "evening": 35,
+   "midnight": 20,
+   "predawn": 35,
+   "note": "works and raids by day"
+  },
+  "troll_night": {
+   "day": 10,
+   "dawn": 45,
+   "dusk": 80,
+   "evening": 95,
+   "midnight": 95,
+   "predawn": 80,
+   "note": "folk belief puts trolls out at night (the 2024 SRD stat block has no sunlight rule: homebrew)"
+  },
+  "ambusher_night": {
+   "day": 15,
+   "dawn": 55,
+   "dusk": 85,
+   "evening": 95,
+   "midnight": 90,
+   "predawn": 75,
+   "note": "ambush hunters"
+  },
+  "storm_flat": {
+   "day": 50,
+   "dawn": 50,
+   "dusk": 50,
+   "evening": 50,
+   "midnight": 50,
+   "predawn": 50,
+   "note": "weather-driven; the hour barely matters"
+  }
+ },
+ "places": {
+  "open_sea": {
+   "label": "open sea",
+   "tidal": false,
+   "shelter": 0.0,
+   "rest_location": "ship_at_sea"
+  },
+  "ship_sea": {
+   "label": "aboard ship at sea",
+   "tidal": false,
+   "shelter": 0.0,
+   "rest_location": "ship_at_sea"
+  },
+  "reef": {
+   "label": "reef and shoals",
+   "tidal": true,
+   "shelter": 0.0
+  },
+  "coast": {
+   "label": "coast, beach, cliffs",
+   "tidal": true,
+   "shelter": 0.0,
+   "rest_location": "wilderness"
+  },
+  "harbor": {
+   "label": "harbour, anchorage or quay",
+   "tidal": true,
+   "shelter": 0.1,
+   "rest_location": "ship_anchor"
+  },
+  "sea_cave": {
+   "label": "sea cave (tidal)",
+   "tidal": true,
+   "shelter": 0.9
+  },
+  "cave": {
+   "label": "dry cave",
+   "tidal": false,
+   "shelter": 0.95
+  },
+  "underground": {
+   "label": "deep underground",
+   "tidal": false,
+   "shelter": 1.0
+  },
+  "ruin": {
+   "label": "ruin, shrine or temple",
+   "tidal": false,
+   "shelter": 0.5,
+   "rest_location": "ruin"
+  },
+  "wreck": {
+   "label": "wreck (above and below decks)",
+   "tidal": true,
+   "shelter": 0.4,
+   "rest_location": "ruin"
+  },
+  "graveyard": {
+   "label": "graveyard, barrow, crypt",
+   "tidal": false,
+   "shelter": 0.2
+  },
+  "island_shrine": {
+   "label": "island shrine or sacred rock",
+   "tidal": true,
+   "shelter": 0.3,
+   "rest_location": "ruin"
+  },
+  "swamp": {
+   "label": "swamp and marsh",
+   "tidal": false,
+   "shelter": 0.1
+  },
+  "forest": {
+   "label": "forest",
+   "tidal": false,
+   "shelter": 0.3,
+   "rest_location": "wilderness"
+  },
+  "plain": {
+   "label": "plain and farmland",
+   "tidal": false,
+   "shelter": 0.0
+  },
+  "mountain": {
+   "label": "mountain and hills",
+   "tidal": false,
+   "shelter": 0.1
+  },
+  "desert": {
+   "label": "desert",
+   "tidal": false,
+   "shelter": 0.0
+  },
+  "arctic": {
+   "label": "arctic and tundra",
+   "tidal": false,
+   "shelter": 0.0
+  },
+  "town": {
+   "label": "town, port room, village",
+   "tidal": false,
+   "shelter": 0.5,
+   "rest_location": "port_room"
+  }
+ },
+ "aliases": {
+  "sea": "open_sea",
+  "ocean": "open_sea",
+  "ship": "ship_sea",
+  "deck": "ship_sea",
+  "at_sea": "ship_sea",
+  "beach": "coast",
+  "shore": "coast",
+  "port": "town",
+  "quay": "harbor",
+  "anchor": "harbor",
+  "anchorage": "harbor",
+  "dock": "harbor",
+  "tomb": "graveyard",
+  "crypt": "graveyard",
+  "barrow": "graveyard",
+  "cemetery": "graveyard",
+  "shipwreck": "wreck",
+  "marsh": "swamp",
+  "bog": "swamp",
+  "hills": "mountain",
+  "mountains": "mountain",
+  "dungeon": "underground",
+  "underdark": "underground",
+  "shrine": "island_shrine",
+  "temple": "ruin",
+  "ruins": "ruin",
+  "woods": "forest",
+  "field": "plain",
+  "farm": "plain",
+  "village": "town",
+  "caves": "cave",
+  "lagoon": "reef",
+  "shoal": "reef",
+  "skerry": "island_shrine",
+  "island": "island_shrine"
+ },
+ "festivals": {
+  "Midwinter": {
+   "tags": {
+    "veil": 0.6,
+    "long_night": 0.8
+   },
+   "note": "Midwinter feast: old year's dead toasted (calendar blurb, UNVERIFIED lore)"
+  },
+  "Greengrass": {
+   "tags": {
+    "fey": 0.6,
+    "growth": 1.0
+   },
+   "note": "first day of true spring"
+  },
+  "Midsummer": {
+   "tags": {
+    "fey": 1.0,
+    "growth": 0.6
+   },
+   "note": "long-light festival; fey are loudest"
+  },
+  "Shieldmeet": {
+   "tags": {
+    "veil": 0.5
+   },
+   "note": "leap-year day after Midsummer (not inserted by the 365-day engine calendar; pass --festival Shieldmeet)"
+  },
+  "Highharvestide": {
+   "tags": {
+    "veil": 0.6,
+    "harvest": 1.0
+   },
+   "note": "harvest fair; the year turns toward the dark"
+  },
+  "Feast of the Moon": {
+   "tags": {
+    "veil": 1.0,
+    "long_night": 0.5
+   },
+   "note": "a night for ancestors and the lost (calendar blurb, UNVERIFIED lore): the thinnest veil of the year"
+  }
+ },
+ "festival_eve_strength": 0.5,
+ "solstice_tags": {
+  "summer_solstice": {
+   "fey": 0.8,
+   "short_night": 1.0
+  },
+  "winter_solstice": {
+   "long_night": 1.0,
+   "veil": 0.4
+  },
+  "spring_equinox": {
+   "growth": 0.5
+  },
+  "autumn_equinox": {
+   "veil": 0.4
+  }
+ },
+ "anniversary": {
+  "haunt_mult": 2.5,
+  "death_hour_mult": 1.6,
+  "note": "INFERRED: pass --anniversary when tonight is the date of the spirit's death; --death-hour H boosts the hour of death within 1h."
+ },
+ "odd_thresholds": {
+  "uncommon": 0.5,
+  "odd": 0.2,
+  "very_odd": 0.08,
+  "note": "ratio = this hour's weight / the profile peak weight, adjusted for sheltered places. Sunlight-damaging creatures in open sunlight are degree 3 regardless."
+ },
+ "state_thresholds": {
+  "peak": 0.8,
+  "active": 0.4,
+  "low": 0.15
+ },
+ "archetypes": {
+  "ghost_spirit": {
+   "label": "Ghosts and bound spirits",
+   "group": "ghost_spirit",
+   "profile": "haunt",
+   "habitat": {
+    "graveyard": 1.0,
+    "ruin": 1.0,
+    "wreck": 1.0,
+    "island_shrine": 1.0,
+    "ship_sea": 0.6,
+    "harbor": 0.7,
+    "coast": 0.7,
+    "sea_cave": 0.7,
+    "open_sea": 0.3,
+    "swamp": 0.5,
+    "town": 0.4,
+    "cave": 0.4,
+    "underground": 0.4,
+    "forest": 0.2,
+    "plain": 0.2,
+    "mountain": 0.2
+   },
+   "rest_cats": {
+    "omen": 0.5,
+    "nightmare": 0.25,
+    "visitor": 0.25
+   },
+   "omen_family": "spirit",
+   "moon": {
+    "new": 1.4,
+    "full": 1.25
+   },
+   "tide": {
+    "low": 1.25,
+    "high": 1.0,
+    "spring": 1.1
+   },
+   "weather": {
+    "fog": 1.9,
+    "storm": 1.3,
+    "rain": 1.2,
+    "drizzle": 1.2,
+    "clear": 0.9
+   },
+   "season": {
+    "winter": 1.2,
+    "autumn": 1.3,
+    "spring": 0.9,
+    "summer": 0.8
+   },
+   "festival": {
+    "veil": 2.5,
+    "long_night": 1.6
+   },
+   "haunt": true,
+   "sunlight": null,
+   "odd": {
+    "signal": "daylight_apparition",
+    "meaning": "A spirit that walks in full sun is held there by something stronger than habit: a living anchor (its bones, its killer or its debt), an unfinished act that is happening NOW, a place whose boundary has just been broken, or a power feeding it.",
+    "hooks": [
+     "its remains were disturbed in the last day or two",
+     "the person it is bound to is nearby and in danger",
+     "the wrong was repeated today",
+     "a necromancer, relic or oath is feeding it",
+     "it is a warning rather than a haunting"
+    ]
+   },
+   "basis": {
+    "Ghost official": "Ghost (CR 4): Incorporeal Movement and Ethereal Sight verified; NO sunlight trait in the 2024 SRD, so a daylight ghost is legal, merely out of pattern (verified (SRD 5.2.1 stat block / library)).",
+    "haunt windows": "midnight to first light, witching hour, veil festivals, fog, new moon, wrecks and graves: inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": "The unpaid dead are a question before they are a fight."
+  },
+  "sun_averse_spirit": {
+   "label": "Specters, wraiths and shadows (sunlight-weakened spirits)",
+   "group": "sun_averse_spirit",
+   "profile": "haunt_sun_averse",
+   "habitat": {
+    "graveyard": 1.0,
+    "ruin": 1.0,
+    "wreck": 1.0,
+    "island_shrine": 1.0,
+    "ship_sea": 0.6,
+    "harbor": 0.7,
+    "coast": 0.7,
+    "sea_cave": 0.7,
+    "open_sea": 0.3,
+    "swamp": 0.5,
+    "town": 0.4,
+    "cave": 0.4,
+    "underground": 0.4,
+    "forest": 0.2,
+    "plain": 0.2,
+    "mountain": 0.2
+   },
+   "rest_cats": {
+    "omen": 0.35,
+    "nightmare": 0.25,
+    "visitor": 0.2,
+    "raid": 0.2
+   },
+   "omen_family": "spirit",
+   "moon": {
+    "new": 1.5,
+    "full": 1.1
+   },
+   "tide": {
+    "low": 1.2
+   },
+   "weather": {
+    "fog": 1.8,
+    "storm": 1.3,
+    "rain": 1.1,
+    "clear": 0.9
+   },
+   "season": {
+    "winter": 1.3,
+    "autumn": 1.2,
+    "summer": 0.7
+   },
+   "festival": {
+    "veil": 2.2,
+    "long_night": 1.6
+   },
+   "haunt": true,
+   "sunlight": "sensitivity",
+   "odd": {
+    "signal": "daylight_shade",
+    "meaning": "Specters, wraiths and shadows suffer Disadvantage in sunlight (official). One abroad at noon is shielded from the sun (a dark room, a storm, an eclipse, a cloak of magical shadow) or is being driven by a will that does not care what it costs the creature.",
+    "hooks": [
+     "magical darkness or storm-black sky around it",
+     "it is guarding something and cannot leave",
+     "someone sent it, in daylight, deliberately",
+     "it is already dying or already freed"
+    ]
+   },
+   "basis": {
+    "sunlight": "Specter, Wraith: 'Sunlight Sensitivity. While in sunlight, ... Disadvantage on ability checks and attack rolls.' Shadow: 'Sunlight Weakness ... Disadvantage on D20 Tests.' (verified (SRD 5.2.1 stat block / library))"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "vampire": {
+   "label": "Vampires and their spawn",
+   "group": "vampire",
+   "profile": "vampire",
+   "habitat": {
+    "graveyard": 1.0,
+    "ruin": 1.0,
+    "wreck": 0.8,
+    "sea_cave": 0.5,
+    "island_shrine": 1.0,
+    "cave": 0.5,
+    "underground": 0.6,
+    "coast": 0.4,
+    "ship_sea": 0.5,
+    "harbor": 0.4,
+    "town": 0.3,
+    "open_sea": 0.3,
+    "swamp": 0.5
+   },
+   "rest_cats": {
+    "visitor": 0.6,
+    "raid": 0.2,
+    "nightmare": 0.2
+   },
+   "omen_family": "vampire",
+   "moon": {
+    "new": 1.25,
+    "full": 0.95
+   },
+   "tide": {},
+   "weather": {
+    "fog": 1.5,
+    "storm": 1.3,
+    "rain": 1.1,
+    "clear": 0.95
+   },
+   "season": {
+    "winter": 1.3,
+    "summer": 0.8
+   },
+   "festival": {
+    "veil": 1.5,
+    "long_night": 1.8
+   },
+   "haunt": true,
+   "sunlight": "radiant_damage",
+   "odd": {
+    "signal": "daylight_vampire",
+    "meaning": "A vampire starts its turn in sunlight and takes 20 Radiant damage (official). Seeing one by day means it is sheltered (shuttered room, below decks, a cave mouth), is wearing a daywalker's protection (an artifact, a ritual, a bargain), or is a servant, a familiar or a thrall acting for it. A true vampire in open sun is dying or desperate.",
+    "hooks": [
+     "a thrall or familiar speaks for it by day",
+     "it has a daylight ward: ring, pact, ritual",
+     "the sun is blocked: storm, fog bank, eclipse, magical darkness",
+     "its resting place is near: look under the floor"
+    ]
+   },
+   "basis": {
+    "Sunlight": "Vampire / Vampire Spawn: 'Sunlight. The vampire takes 20 Radiant damage if it starts its turn in sunlight. While in sunlight, it has Disadvantage on attack rolls and ability checks.' Forbiddance (no residence without invitation) and Running Water (20 Acid at turn end) also verified. 'Sunlight Hypersensitivity' is the 2014 name; the 2024 library calls it Sunlight / Sunlight Sensitivity. (verified (SRD 5.2.1 stat block / library))",
+    "dusk wake / pre-dawn retreat": "inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "ghoul_carrion": {
+   "label": "Ghouls and ghasts",
+   "group": "ghoul_carrion",
+   "profile": "ghoul",
+   "habitat": {
+    "graveyard": 1.0,
+    "ruin": 1.0,
+    "wreck": 0.8,
+    "sea_cave": 0.5,
+    "island_shrine": 1.0,
+    "cave": 0.5,
+    "underground": 0.6,
+    "coast": 0.4,
+    "ship_sea": 0.5,
+    "harbor": 0.4,
+    "town": 0.3,
+    "open_sea": 0.3,
+    "swamp": 0.5
+   },
+   "rest_cats": {
+    "visitor": 0.4,
+    "raid": 0.3,
+    "omen": 0.2,
+    "nightmare": 0.1
+   },
+   "omen_family": "grave",
+   "moon": {
+    "new": 1.3
+   },
+   "tide": {},
+   "weather": {
+    "fog": 1.4,
+    "rain": 1.1
+   },
+   "season": {
+    "winter": 1.2
+   },
+   "festival": {},
+   "haunt": true,
+   "sunlight": null,
+   "odd": {
+    "signal": "daylight_ghoul",
+    "meaning": "No sunlight rule exists in the 2024 SRD for ghouls; one abroad by day is starving, has been driven from cover, or is being led by someone.",
+    "hooks": [
+     "a ghast pack-leader is stirring",
+     "a fresh battlefield or mass grave",
+     "a master herding them"
+    ]
+   },
+   "basis": {
+    "profile": "No sunlight trait in the SRD 5.2.1 stat block for Ghoul/Ghast (verified (SRD 5.2.1 stat block / library)); night bias is inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "tomb_dead": {
+   "label": "Wights, mummies and the mighty dead",
+   "group": "tomb_dead",
+   "profile": "haunt",
+   "habitat": {
+    "graveyard": 1.0,
+    "ruin": 1.0,
+    "underground": 0.8,
+    "cave": 0.5,
+    "desert": 0.6,
+    "island_shrine": 0.8,
+    "wreck": 0.5
+   },
+   "rest_cats": {
+    "visitor": 0.4,
+    "omen": 0.3,
+    "raid": 0.3
+   },
+   "omen_family": "grave",
+   "moon": {
+    "new": 1.2
+   },
+   "tide": {},
+   "weather": {},
+   "season": {},
+   "festival": {
+    "veil": 1.8,
+    "long_night": 1.5
+   },
+   "haunt": true,
+   "sunlight": "sensitivity",
+   "odd": {
+    "signal": "tomb_stirring",
+    "meaning": "A tomb-bound dead thing that is abroad away from its tomb or by day has been woken (a seal broken, a grave robbed, an heir returned) or is hunting.",
+    "hooks": [
+     "a seal or ward failed",
+     "someone took something from the tomb",
+     "the heir has come home"
+    ]
+   },
+   "basis": {
+    "Wight": "Sunlight Sensitivity verified on Wight (verified (SRD 5.2.1 stat block / library)); mummies carry no sunlight trait."
+   },
+   "rarity": 0.6,
+   "note": ""
+  },
+  "risen_dead": {
+   "label": "Zombies, skeletons and animated dead",
+   "group": "risen_dead",
+   "profile": "ambusher_night",
+   "habitat": {
+    "graveyard": 1.0,
+    "ruin": 1.0,
+    "wreck": 0.8,
+    "sea_cave": 0.5,
+    "island_shrine": 1.0,
+    "cave": 0.5,
+    "underground": 0.6,
+    "coast": 0.4,
+    "ship_sea": 0.5,
+    "harbor": 0.4,
+    "town": 0.3,
+    "open_sea": 0.3,
+    "swamp": 0.5
+   },
+   "rest_cats": {
+    "raid": 0.5,
+    "visitor": 0.3,
+    "omen": 0.2
+   },
+   "omen_family": "grave",
+   "moon": {},
+   "tide": {},
+   "weather": {},
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "directed_dead",
+    "meaning": "Mindless undead keep no hours of their own; they are where, and when, a will sends them. Pattern is the controller's pattern.",
+    "hooks": [
+     "a necromancer, cursed ground or a ship's curse",
+     "they were set as guards"
+    ]
+   },
+   "basis": {
+    "mindless": "Zombie, Skeleton and kin have no sunlight rule in the SRD (verified (SRD 5.2.1 stat block / library)); night bias only because the controller prefers it (inferred (folklore or homebrew, not in the official library))"
+   },
+   "rarity": 0.8,
+   "note": ""
+  },
+  "wisp_light": {
+   "label": "Will-o'-wisps",
+   "group": "wisp_light",
+   "profile": "nocturnal",
+   "habitat": {
+    "swamp": 1.0,
+    "coast": 0.6,
+    "forest": 0.5,
+    "wreck": 0.6,
+    "open_sea": 0.3,
+    "ship_sea": 0.3,
+    "ruin": 0.5,
+    "graveyard": 0.7,
+    "reef": 0.5
+   },
+   "rest_cats": {
+    "environment": 0.5,
+    "omen": 0.3,
+    "nightmare": 0.2
+   },
+   "omen_family": "light",
+   "moon": {
+    "new": 1.5,
+    "full": 0.6
+   },
+   "tide": {
+    "low": 1.2
+   },
+   "weather": {
+    "fog": 2.0,
+    "drizzle": 1.4,
+    "rain": 1.0,
+    "clear": 0.9,
+    "storm": 0.7
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "wisp_at_noon",
+    "meaning": "Lights that lure are a trap; one seen in daylight means the lure is aimed at something that does not need the dark.",
+    "hooks": [
+     "someone is being led off a path",
+     "a hidden channel or sandbar",
+     "treasure marked by the lure"
+    ]
+   },
+   "basis": {
+    "Will-o'-Wisp": "Variable Illumination, Incorporeal Movement verified (verified (SRD 5.2.1 stat block / library)); fog/new-moon preference is inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "kraken_titan": {
+   "label": "Kraken and sea titans",
+   "group": "kraken_titan",
+   "profile": "deep_dark",
+   "habitat": {
+    "open_sea": 1.0,
+    "ship_sea": 1.0,
+    "reef": 0.2,
+    "wreck": 0.5,
+    "sea_cave": 0.3
+   },
+   "rest_cats": {
+    "sea": 0.8,
+    "environment": 0.2
+   },
+   "omen_family": "sea_deep",
+   "moon": {
+    "new": 1.2
+   },
+   "tide": {},
+   "weather": {
+    "storm": 1.8,
+    "fog": 1.3,
+    "clear": 0.8
+   },
+   "season": {
+    "winter": 1.2,
+    "summer": 0.9
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "titan_in_shallows",
+    "meaning": "A kraken near a coast or in plain daylight in shallow water is hunting a specific thing or answering a call.",
+    "hooks": [
+     "a summoning, a stolen treasure, a bargain",
+     "it is wounded and driven up",
+     "it follows a ship that took something"
+    ]
+   },
+   "basis": {
+    "Kraken": "CR 23, Amphibious, Truesight 120 ft (no light dependence), swim 120 ft verified (verified (SRD 5.2.1 stat block / library)); depth/storm links inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 0.15,
+   "note": ""
+  },
+  "dragon_turtle": {
+   "label": "Dragon turtles",
+   "group": "dragon_turtle",
+   "profile": "aquatic",
+   "habitat": {
+    "open_sea": 1.0,
+    "ship_sea": 1.0,
+    "reef": 0.7,
+    "coast": 0.6,
+    "harbor": 0.1,
+    "sea_cave": 0.2,
+    "desert": 0.1
+   },
+   "rest_cats": {
+    "sea": 0.8,
+    "environment": 0.2
+   },
+   "omen_family": "sea_deep",
+   "moon": {},
+   "tide": {
+    "high": 1.2,
+    "ebb": 1.0
+   },
+   "weather": {
+    "storm": 1.4,
+    "clear": 1.1,
+    "fog": 0.9
+   },
+   "season": {
+    "summer": 1.2,
+    "winter": 0.8
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "turtle_aground",
+    "meaning": "A dragon turtle rises to bask or lay near shore; out of pattern when it comes at night or into harbour.",
+    "hooks": [
+     "its hoard was raided",
+     "it is hunting a particular ship's treasure"
+    ]
+   },
+   "basis": {
+    "Dragon Turtle": "Gargantuan Dragon, Amphibious, swim 50 verified (verified (SRD 5.2.1 stat block / library)); basking/rising habits inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 0.25,
+   "note": ""
+  },
+  "sahuagin": {
+   "label": "Sahuagin (sea devils)",
+   "group": "sea_raiders",
+   "profile": "pack_predator",
+   "habitat": {
+    "open_sea": 1.0,
+    "ship_sea": 1.0,
+    "reef": 0.8,
+    "wreck": 0.8,
+    "coast": 0.5,
+    "harbor": 0.3,
+    "sea_cave": 0.4
+   },
+   "rest_cats": {
+    "raid": 0.5,
+    "sea": 0.4,
+    "nightmare": 0.1
+   },
+   "omen_family": "sea_raider",
+   "moon": {
+    "new": 1.3,
+    "full": 1.0
+   },
+   "tide": {
+    "high": 1.35,
+    "flood": 1.25,
+    "spring": 1.3,
+    "low": 0.7,
+    "neap": 0.9
+   },
+   "weather": {
+    "storm": 1.4,
+    "fog": 1.4,
+    "clear": 0.9
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "daylight_raid",
+    "meaning": "Sahuagin raid on a flood tide at night; a daylight raid means a very large force, a ship caught in their waters, or a leader pushing them.",
+    "hooks": [
+     "a baron/priestess driving them",
+     "a rival tribe pushing them inshore",
+     "a sacred site disturbed"
+    ]
+   },
+   "basis": {
+    "Sahuagin": "Limited Amphibiousness (submerge once per 4 hours), darkvision 120 ft verified (verified (SRD 5.2.1 stat block / library)); tide/dusk raiding pattern inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "merrow": {
+   "label": "Merrow and brackish raiders",
+   "group": "sea_raiders",
+   "profile": "ambusher_night",
+   "habitat": {
+    "coast": 1.0,
+    "reef": 0.9,
+    "harbor": 0.5,
+    "sea_cave": 0.8,
+    "swamp": 0.6,
+    "wreck": 0.7,
+    "open_sea": 0.5,
+    "ship_sea": 0.5
+   },
+   "rest_cats": {
+    "raid": 0.5,
+    "sea": 0.4,
+    "environment": 0.1
+   },
+   "omen_family": "sea_raider",
+   "moon": {},
+   "tide": {
+    "low": 1.2,
+    "ebb": 1.2,
+    "high": 0.9
+   },
+   "weather": {
+    "fog": 1.5,
+    "storm": 1.2
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "Merrow": "Large Monstrosity, Amphibious, swim 40, walk 10 verified (verified (SRD 5.2.1 stat block / library)); inshore, tide-low ambush inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "merfolk": {
+   "label": "Merfolk",
+   "group": "merfolk",
+   "profile": "aquatic",
+   "habitat": {
+    "reef": 1.0,
+    "coast": 0.8,
+    "open_sea": 0.5,
+    "ship_sea": 0.4,
+    "harbor": 0.3,
+    "sea_cave": 0.6,
+    "wreck": 0.4
+   },
+   "rest_cats": {
+    "visitor": 0.4,
+    "dream": 0.3,
+    "sea": 0.3
+   },
+   "omen_family": "sea_fey",
+   "moon": {
+    "full": 1.3
+   },
+   "tide": {
+    "high": 1.15,
+    "spring": 1.2
+   },
+   "weather": {
+    "clear": 1.1,
+    "fog": 0.9,
+    "storm": 0.6
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "Merfolk": "Merfolk, Merfolk Skirmisher present in the library (verified (SRD 5.2.1 stat block / library)); moonlight/spring tide gatherings inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "sea_hag": {
+   "label": "Sea hags",
+   "group": "hags",
+   "profile": "ambusher_night",
+   "habitat": {
+    "coast": 1.0,
+    "reef": 0.8,
+    "sea_cave": 1.0,
+    "wreck": 0.9,
+    "harbor": 0.4,
+    "swamp": 0.7,
+    "open_sea": 0.4,
+    "ship_sea": 0.4
+   },
+   "rest_cats": {
+    "visitor": 0.35,
+    "omen": 0.3,
+    "nightmare": 0.35
+   },
+   "omen_family": "hag",
+   "moon": {
+    "new": 1.6,
+    "full": 1.0
+   },
+   "tide": {
+    "low": 1.4,
+    "ebb": 1.2,
+    "spring": 1.1
+   },
+   "weather": {
+    "fog": 1.9,
+    "storm": 1.2,
+    "clear": 0.7
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "hag_by_day",
+    "meaning": "A sea hag walking a quay by day is wearing a borrowed face to bargain; her coven needs a third, or a curse is due.",
+    "hooks": [
+     "a coven is missing a third",
+     "a bargain is being collected",
+     "a drowned man's debt"
+    ]
+   },
+   "basis": {
+    "Sea Hag": "Fey, Amphibious, Vile Appearance, Coven Magic verified (verified (SRD 5.2.1 stat block / library)); new-moon/low-tide/fog is inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 0.5,
+   "note": ""
+  },
+  "sea_predator": {
+   "label": "Sharks, killer whales and hunting fish",
+   "group": "sea_beasts",
+   "profile": "aquatic",
+   "habitat": {
+    "open_sea": 1.0,
+    "ship_sea": 0.9,
+    "reef": 1.0,
+    "coast": 0.5,
+    "harbor": 0.2,
+    "wreck": 0.7,
+    "sea_cave": 0.1
+   },
+   "rest_cats": {
+    "sea": 0.8,
+    "environment": 0.2
+   },
+   "omen_family": "sea_beast",
+   "moon": {
+    "full": 1.1,
+    "new": 1.1
+   },
+   "tide": {
+    "flood": 1.2,
+    "high": 1.15,
+    "ebb": 1.0,
+    "low": 0.8
+   },
+   "weather": {
+    "storm": 0.7,
+    "clear": 1.0
+   },
+   "season": {
+    "summer": 1.2,
+    "winter": 0.8
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "fauna": "Reef Shark, Hunter Shark, Giant Shark, Killer Whale, Piranha, Quipper present (verified (SRD 5.2.1 stat block / library)); crepuscular-feeding and blood-in-water habits are real-world biology applied as inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "sea_grazer": {
+   "label": "Cephalopods, crabs, turtles and small sea fauna",
+   "group": "sea_beasts",
+   "profile": "aquatic",
+   "habitat": {
+    "reef": 1.0,
+    "coast": 1.0,
+    "open_sea": 0.4,
+    "ship_sea": 0.3,
+    "sea_cave": 0.9,
+    "wreck": 0.9,
+    "harbor": 0.5
+   },
+   "rest_cats": {
+    "sea": 0.5,
+    "environment": 0.5
+   },
+   "omen_family": "sea_beast",
+   "moon": {
+    "new": 1.1
+   },
+   "tide": {
+    "low": 1.3,
+    "ebb": 1.2,
+    "high": 0.9
+   },
+   "weather": {
+    "storm": 0.6
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "fauna": "Octopus, Giant Octopus, Crab, Giant Crab, Archelon, Sea Horse in library (verified (SRD 5.2.1 stat block / library)); behaviour inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "sea_serpent": {
+   "label": "Plesiosaurs and sea serpents",
+   "group": "sea_beasts",
+   "profile": "aquatic",
+   "habitat": {
+    "open_sea": 1.0,
+    "ship_sea": 1.0,
+    "reef": 0.2,
+    "wreck": 0.5,
+    "sea_cave": 0.3
+   },
+   "rest_cats": {
+    "sea": 0.8,
+    "environment": 0.2
+   },
+   "omen_family": "sea_deep",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "fog": 1.4,
+    "storm": 1.2,
+    "clear": 1.0
+   },
+   "season": {
+    "summer": 1.1
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "Plesiosaurus": "Plesiosaurus in library (verified (SRD 5.2.1 stat block / library)); habits inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 0.4,
+   "note": ""
+  },
+  "water_spirit": {
+   "label": "Water elementals and storm-water things",
+   "group": "elementals",
+   "profile": "storm_flat",
+   "habitat": {
+    "open_sea": 1.0,
+    "ship_sea": 1.0,
+    "coast": 0.7,
+    "reef": 0.7,
+    "harbor": 0.4,
+    "swamp": 0.5
+   },
+   "rest_cats": {
+    "environment": 0.6,
+    "sea": 0.4
+   },
+   "omen_family": "storm",
+   "moon": {},
+   "tide": {
+    "spring": 1.3
+   },
+   "weather": {
+    "storm": 2.0,
+    "rain": 1.6,
+    "drizzle": 1.3,
+    "fog": 1.2,
+    "clear": 0.6
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "Water Elemental": "in library (verified (SRD 5.2.1 stat block / library)); weather link inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 0.6,
+   "note": ""
+  },
+  "storm_power": {
+   "label": "Storm creatures (air elementals, djinn, storm and cloud giants, rocs)",
+   "group": "storm_power",
+   "profile": "storm_flat",
+   "habitat": {
+    "open_sea": 1.0,
+    "ship_sea": 1.0,
+    "mountain": 0.9,
+    "coast": 0.8,
+    "plain": 0.5,
+    "reef": 0.5
+   },
+   "rest_cats": {
+    "environment": 0.7,
+    "sea": 0.3
+   },
+   "omen_family": "storm",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "storm": 2.5,
+    "windy": 1.8,
+    "rain": 1.3,
+    "cloudy": 1.1,
+    "clear": 0.7,
+    "fog": 0.6
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "storm": "Air Elemental, Djinni, Cloud Giant, Storm Giant carry Thunder/Lightning/storm text in the library (verified (SRD 5.2.1 stat block / library)); storm presence is inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 0.5,
+   "note": ""
+  },
+  "fey_twilight": {
+   "label": "Sprites, dryads, satyrs and other fey",
+   "group": "fey_twilight",
+   "profile": "fey_twilight",
+   "habitat": {
+    "forest": 1.0,
+    "plain": 0.6,
+    "swamp": 0.6,
+    "coast": 0.4,
+    "mountain": 0.3,
+    "island_shrine": 0.8,
+    "ruin": 0.4
+   },
+   "rest_cats": {
+    "dream": 0.4,
+    "visitor": 0.4,
+    "omen": 0.2
+   },
+   "omen_family": "fey",
+   "moon": {
+    "full": 1.4,
+    "new": 0.8
+   },
+   "tide": {},
+   "weather": {
+    "clear": 1.2,
+    "fog": 1.3,
+    "storm": 0.5,
+    "rain": 0.7
+   },
+   "season": {
+    "winter": 0.6,
+    "spring": 1.4,
+    "summer": 1.5,
+    "autumn": 1.0
+   },
+   "festival": {
+    "fey": 2.5,
+    "growth": 1.6
+   },
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "fey_at_noon_in_winter",
+    "meaning": "Fey keep to twilight and the green seasons. One abroad in deep winter or in bare noon light has crossed over on purpose: a bargain, a debt, a hunt, or a gate that has opened.",
+    "hooks": [
+     "a gate or ring has opened",
+     "someone owes the fey",
+     "a changeling or bargain",
+     "a hunt is riding"
+    ]
+   },
+   "basis": {
+    "Sprite": "Tiny Fey; Dryad, Satyr, Blink Dog in library (verified (SRD 5.2.1 stat block / library)); twilight/midsummer affinity from Midsummer/Greengrass festival lore inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "green_hag": {
+   "label": "Green and night hags (swamp and dream hags)",
+   "group": "hags",
+   "profile": "ambusher_night",
+   "habitat": {
+    "swamp": 1.0,
+    "forest": 0.8,
+    "ruin": 0.6,
+    "cave": 0.5,
+    "town": 0.3,
+    "graveyard": 0.5,
+    "coast": 0.3
+   },
+   "rest_cats": {
+    "nightmare": 0.4,
+    "visitor": 0.3,
+    "omen": 0.3
+   },
+   "omen_family": "hag",
+   "moon": {
+    "new": 1.5,
+    "full": 1.0
+   },
+   "tide": {},
+   "weather": {
+    "fog": 1.7,
+    "rain": 1.2,
+    "clear": 0.8
+   },
+   "season": {
+    "autumn": 1.3,
+    "winter": 1.1
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "Night Hag": "Night Hag: Nightmare Haunting acts on sleeping creatures, Soul Bag verified (verified (SRD 5.2.1 stat block / library)); Green Hag in library; the rest inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 0.5,
+   "note": ""
+  },
+  "deep_aberration": {
+   "label": "Aboleths, chuul, nothics and other deep things",
+   "group": "deep_aberration",
+   "profile": "deep_dark",
+   "habitat": {
+    "underground": 1.0,
+    "sea_cave": 0.8,
+    "open_sea": 0.5,
+    "ship_sea": 0.3,
+    "cave": 0.9,
+    "wreck": 0.6,
+    "swamp": 0.5,
+    "reef": 0.4,
+    "ruin": 0.7,
+    "coast": 0.3
+   },
+   "rest_cats": {
+    "nightmare": 0.5,
+    "dream": 0.3,
+    "sea": 0.2
+   },
+   "omen_family": "deep_thing",
+   "moon": {
+    "new": 1.2
+   },
+   "tide": {},
+   "weather": {
+    "fog": 1.2,
+    "storm": 1.1
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "deep_thing_surfaced",
+    "meaning": "Aberrations of the deep rise only when something above reaches them: a ritual, a stolen thing, a dream-call, a ship passing over what it guards.",
+    "hooks": [
+     "a dream-call that others share",
+     "a relic raised from the deep",
+     "an aboleth's thrall ashore"
+    ]
+   },
+   "basis": {
+    "Aboleth": "Large Aberration, Amphibious, Mucus Cloud verified (verified (SRD 5.2.1 stat block / library)); dark-water habit inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 0.35,
+   "note": ""
+  },
+  "cave_aberration": {
+   "label": "Cave lurkers (grimlocks, cloakers, grick, darkmantles, ropers, otyugh)",
+   "group": "cave_aberration",
+   "profile": "deep_dark",
+   "habitat": {
+    "underground": 1.0,
+    "cave": 1.0,
+    "sea_cave": 0.4,
+    "ruin": 0.6,
+    "mountain": 0.3
+   },
+   "rest_cats": {
+    "raid": 0.3,
+    "environment": 0.4,
+    "nightmare": 0.3
+   },
+   "omen_family": "underdark",
+   "moon": {},
+   "tide": {},
+   "weather": {},
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "up_from_below",
+    "meaning": "Underground things keep to the dark; one on the surface by day was driven up by a flood, a collapse or something bigger below.",
+    "hooks": [
+     "a collapse or flood below",
+     "a larger predator below",
+     "a drained cave network"
+    ]
+   },
+   "basis": {
+    "library": "Grimlock, Cloaker, Grick, Darkmantle, Roper, Otyugh present (verified (SRD 5.2.1 stat block / library)); grimlocks etc. have no sunlight rule in this edition's SRD."
+   },
+   "rarity": 0.8,
+   "note": ""
+  },
+  "sunless_folk": {
+   "label": "Sunlight-sensitive underfolk (drow, duergar, drider, kobolds)",
+   "group": "sunless_folk",
+   "profile": "ambusher_night",
+   "habitat": {
+    "underground": 1.0,
+    "cave": 1.0,
+    "ruin": 0.6,
+    "mountain": 0.4,
+    "forest": 0.1,
+    "sea_cave": 0.3,
+    "plain": 0.1
+   },
+   "rest_cats": {
+    "raid": 0.6,
+    "visitor": 0.2,
+    "environment": 0.2
+   },
+   "omen_family": "underdark",
+   "moon": {
+    "new": 1.2
+   },
+   "tide": {},
+   "weather": {
+    "cloudy": 1.2,
+    "storm": 1.2,
+    "clear": 0.8
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": "sensitivity",
+   "odd": {
+    "signal": "daylight_raid_underfolk",
+    "meaning": "Drow, duergar, drider and kobolds have Sunlight Sensitivity (Disadvantage on checks and attacks). A surface raid by day means desperation, magical shade, or a goal worth the penalty.",
+    "hooks": [
+     "a prize on the surface",
+     "driven out by a worse thing",
+     "a rite that needs the sun's absence: eclipse, storm"
+    ]
+   },
+   "basis": {
+    "Sunlight Sensitivity": "Drider, Kobold, Kobold Warrior, Drow, Duergar: 'While in sunlight, ... Disadvantage on ability checks and attack rolls.' (verified (SRD 5.2.1 stat block / library))"
+   },
+   "rarity": 0.8,
+   "note": ""
+  },
+  "devil": {
+   "label": "Devils",
+   "group": "devil",
+   "profile": "devil_dusk",
+   "habitat": {
+    "town": 0.8,
+    "ruin": 0.8,
+    "graveyard": 0.6,
+    "ship_sea": 0.3,
+    "coast": 0.3,
+    "island_shrine": 0.7,
+    "underground": 0.5,
+    "harbor": 0.6
+   },
+   "rest_cats": {
+    "visitor": 0.6,
+    "dream": 0.2,
+    "omen": 0.2
+   },
+   "omen_family": "fiend",
+   "moon": {
+    "new": 1.3
+   },
+   "tide": {},
+   "weather": {
+    "storm": 1.2
+   },
+   "season": {},
+   "festival": {
+    "veil": 1.4
+   },
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "devil_at_noon",
+    "meaning": "Devils keep contracts, not hours. One walking at noon is collecting a due debt.",
+    "hooks": [
+     "a contract falls due",
+     "a soul is being claimed",
+     "a summoner is bargaining in public"
+    ]
+   },
+   "basis": {
+    "profile": "Devils in library (verified (SRD 5.2.1 stat block / library)); crossroads/dusk bargaining is inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 0.3,
+   "note": ""
+  },
+  "demon": {
+   "label": "Demons",
+   "group": "demon",
+   "profile": "demon_night",
+   "habitat": {
+    "ruin": 0.8,
+    "graveyard": 0.6,
+    "underground": 0.8,
+    "cave": 0.6,
+    "island_shrine": 0.7,
+    "swamp": 0.5,
+    "wreck": 0.5,
+    "town": 0.3
+   },
+   "rest_cats": {
+    "raid": 0.4,
+    "nightmare": 0.3,
+    "visitor": 0.3
+   },
+   "omen_family": "fiend",
+   "moon": {
+    "new": 1.5,
+    "full": 1.1
+   },
+   "tide": {},
+   "weather": {
+    "storm": 1.4
+   },
+   "season": {},
+   "festival": {
+    "veil": 1.5
+   },
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "demon_loose",
+    "meaning": "Demons keep no schedule; a demon present at all is a rift, a summoning or a broken seal.",
+    "hooks": [
+     "a rift or ritual",
+     "a cult's sacrifice night",
+     "a broken seal"
+    ]
+   },
+   "basis": {
+    "profile": "Demons in library (verified (SRD 5.2.1 stat block / library))"
+   },
+   "rarity": 0.25,
+   "note": ""
+  },
+  "fiend_minor": {
+   "label": "Imps, quasits, hell hounds, succubi and incubi",
+   "group": "fiend_minor",
+   "profile": "devil_dusk",
+   "habitat": {
+    "town": 0.9,
+    "harbor": 0.5,
+    "ruin": 0.6,
+    "ship_sea": 0.3,
+    "graveyard": 0.5,
+    "coast": 0.3,
+    "plain": 0.3,
+    "forest": 0.2
+   },
+   "rest_cats": {
+    "visitor": 0.6,
+    "dream": 0.3,
+    "nightmare": 0.1
+   },
+   "omen_family": "fiend",
+   "moon": {
+    "new": 1.2
+   },
+   "tide": {},
+   "weather": {
+    "storm": 1.1
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "library": "Imp, Quasit, Succubus/Incubus, Hell Hound in library (verified (SRD 5.2.1 stat block / library))"
+   },
+   "rarity": 0.6,
+   "note": ""
+  },
+  "celestial": {
+   "label": "Celestials (angels, couatl, sphinxes)",
+   "group": "celestial",
+   "profile": "celestial_day",
+   "habitat": {
+    "mountain": 0.8,
+    "plain": 0.6,
+    "ruin": 0.5,
+    "island_shrine": 1.0,
+    "coast": 0.4,
+    "forest": 0.5,
+    "town": 0.3,
+    "ship_sea": 0.2
+   },
+   "rest_cats": {
+    "dream": 0.5,
+    "visitor": 0.5
+   },
+   "omen_family": "celestial",
+   "moon": {
+    "full": 1.2
+   },
+   "tide": {},
+   "weather": {
+    "clear": 1.3,
+    "storm": 0.7,
+    "fog": 0.7
+   },
+   "season": {
+    "spring": 1.1
+   },
+   "festival": {
+    "growth": 1.3
+   },
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "celestial_in_the_dark",
+    "meaning": "Celestials keep the light. One abroad in deep night is answering a prayer, a crisis or a vow.",
+    "hooks": [
+     "a prayer answered",
+     "a vow being tested",
+     "a cursed place being pushed back"
+    ]
+   },
+   "basis": {
+    "library": "Deva, Planetar, Solar, Couatl, Sphinx in library (verified (SRD 5.2.1 stat block / library))"
+   },
+   "rarity": 0.15,
+   "note": ""
+  },
+  "sylvan_celestial": {
+   "label": "Unicorns, pegasi and moon-touched beasts",
+   "group": "sylvan_celestial",
+   "profile": "fey_twilight",
+   "habitat": {
+    "forest": 1.0,
+    "plain": 0.8,
+    "mountain": 0.6,
+    "island_shrine": 0.7,
+    "coast": 0.4
+   },
+   "rest_cats": {
+    "dream": 0.5,
+    "visitor": 0.5
+   },
+   "omen_family": "fey",
+   "moon": {
+    "full": 1.5,
+    "new": 0.7
+   },
+   "tide": {},
+   "weather": {
+    "clear": 1.2,
+    "storm": 0.5
+   },
+   "season": {
+    "spring": 1.3,
+    "summer": 1.2,
+    "winter": 0.7
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "library": "Unicorn, Pegasus (Celestial) in library (verified (SRD 5.2.1 stat block / library)); lunar link inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 0.3,
+   "note": ""
+  },
+  "construct": {
+   "label": "Constructs (golems, animated objects, guardians)",
+   "group": "construct",
+   "profile": "flat",
+   "habitat": {
+    "ruin": 1.0,
+    "underground": 0.8,
+    "town": 0.5,
+    "cave": 0.4,
+    "island_shrine": 0.7,
+    "wreck": 0.4,
+    "mountain": 0.3
+   },
+   "rest_cats": {
+    "raid": 0.4,
+    "environment": 0.3,
+    "watch": 0.3
+   },
+   "omen_family": "construct",
+   "moon": {},
+   "tide": {},
+   "weather": {},
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "construct_loose",
+    "meaning": "Constructs keep no rhythm. One abroad is a command running, a ward failing, or a guardian that lost its purpose.",
+    "hooks": [
+     "its master is dead or absent",
+     "a trigger was tripped",
+     "a ward is failing"
+    ]
+   },
+   "basis": {
+    "constructs": "no sleep and no circadian trait in stat blocks (verified (SRD 5.2.1 stat block / library)); flat profile follows (verified (SRD 5.2.1 stat block / library))"
+   },
+   "rarity": 0.7,
+   "note": ""
+  },
+  "elemental_fire": {
+   "label": "Fire elementals, magmin, azer, salamanders, efreeti",
+   "group": "elementals",
+   "profile": "flat",
+   "habitat": {
+    "mountain": 0.8,
+    "desert": 0.8,
+    "underground": 0.7,
+    "ruin": 0.4,
+    "cave": 0.5,
+    "ship_sea": 0.1,
+    "island_shrine": 0.3
+   },
+   "rest_cats": {
+    "environment": 0.7,
+    "raid": 0.3
+   },
+   "omen_family": "fire",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "clear": 1.3,
+    "heat_wave": 1.8,
+    "rain": 0.4,
+    "storm": 0.5,
+    "snow": 0.3,
+    "blizzard": 0.1
+   },
+   "season": {
+    "summer": 1.4,
+    "winter": 0.7
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.6,
+   "note": ""
+  },
+  "elemental_earth": {
+   "label": "Earth elementals, xorn, dust mephits, gargoyles",
+   "group": "elementals",
+   "profile": "flat",
+   "habitat": {
+    "mountain": 1.0,
+    "underground": 1.0,
+    "cave": 0.9,
+    "ruin": 0.8,
+    "desert": 0.6,
+    "town": 0.2
+   },
+   "rest_cats": {
+    "environment": 0.7,
+    "raid": 0.3
+   },
+   "omen_family": "earth",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "sandstorm": 1.8
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.6,
+   "note": ""
+  },
+  "elemental_cold": {
+   "label": "Ice mephits and winter-bound elementals",
+   "group": "elementals",
+   "profile": "flat",
+   "habitat": {
+    "arctic": 1.0,
+    "mountain": 0.7,
+    "underground": 0.3
+   },
+   "rest_cats": {
+    "environment": 1.0
+   },
+   "omen_family": "storm",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "snow": 1.8,
+    "blizzard": 2.0,
+    "clear": 0.8
+   },
+   "season": {
+    "winter": 1.8,
+    "summer": 0.2
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.6,
+   "note": ""
+  },
+  "invisible_stalker": {
+   "label": "Invisible stalkers and air-bound servitors",
+   "group": "elementals",
+   "profile": "flat",
+   "habitat": {
+    "ruin": 0.6,
+    "town": 0.5,
+    "mountain": 0.5,
+    "plain": 0.4,
+    "ship_sea": 0.3
+   },
+   "rest_cats": {
+    "visitor": 0.5,
+    "raid": 0.3,
+    "watch": 0.2
+   },
+   "omen_family": "air",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "windy": 1.4
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.3,
+   "note": ""
+  },
+  "ooze": {
+   "label": "Oozes",
+   "group": "ooze",
+   "profile": "flat",
+   "habitat": {
+    "underground": 1.0,
+    "cave": 1.0,
+    "sea_cave": 0.6,
+    "ruin": 0.8,
+    "swamp": 0.6,
+    "wreck": 0.5
+   },
+   "rest_cats": {
+    "environment": 0.6,
+    "raid": 0.4
+   },
+   "omen_family": "ooze",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "rain": 1.3,
+    "drizzle": 1.2
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "ooze": "no sleep/senses of day in stat blocks (verified (SRD 5.2.1 stat block / library))"
+   },
+   "rarity": 0.8,
+   "note": ""
+  },
+  "plant_forest": {
+   "label": "Awakened trees, treants, shambling mounds, fungi",
+   "group": "plant_forest",
+   "profile": "diurnal",
+   "habitat": {
+    "forest": 1.0,
+    "swamp": 0.9,
+    "plain": 0.3,
+    "ruin": 0.3,
+    "cave": 0.3,
+    "coast": 0.2,
+    "underground": 0.3
+   },
+   "rest_cats": {
+    "environment": 0.7,
+    "watch": 0.3
+   },
+   "omen_family": "plant",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "rain": 1.3,
+    "storm": 1.4,
+    "drizzle": 1.2
+   },
+   "season": {
+    "spring": 1.5,
+    "summer": 1.4,
+    "autumn": 0.9,
+    "winter": 0.4
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "plants": "Awakened Shrub/Tree, Treant, Shambling Mound, Violet Fungus, Shrieker in library (verified (SRD 5.2.1 stat block / library)); seasonal activity inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "dragon_red": {
+   "label": "Red dragons",
+   "group": "dragons",
+   "profile": "dragon",
+   "habitat": {
+    "mountain": 1.0,
+    "desert": 0.6,
+    "underground": 0.4,
+    "ruin": 0.3
+   },
+   "rest_cats": {
+    "raid": 0.4,
+    "environment": 0.4,
+    "omen": 0.2
+   },
+   "omen_family": "dragon",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "clear": 1.2,
+    "rain": 0.7
+   },
+   "season": {
+    "winter": 0.8
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.2,
+   "note": ""
+  },
+  "dragon_black": {
+   "label": "Black dragons (swamp)",
+   "group": "dragons",
+   "profile": "dragon",
+   "habitat": {
+    "swamp": 1.0,
+    "ruin": 0.5,
+    "coast": 0.5,
+    "wreck": 0.4
+   },
+   "rest_cats": {
+    "raid": 0.4,
+    "environment": 0.4,
+    "omen": 0.2
+   },
+   "omen_family": "dragon",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "fog": 1.4,
+    "rain": 1.2
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.2,
+   "note": ""
+  },
+  "dragon_green": {
+   "label": "Green dragons (forest)",
+   "group": "dragons",
+   "profile": "dragon",
+   "habitat": {
+    "forest": 1.0,
+    "swamp": 0.4,
+    "ruin": 0.4
+   },
+   "rest_cats": {
+    "raid": 0.4,
+    "environment": 0.4,
+    "omen": 0.2
+   },
+   "omen_family": "dragon",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "fog": 1.3
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.2,
+   "note": ""
+  },
+  "dragon_blue": {
+   "label": "Blue dragons (coast and desert, lightning)",
+   "group": "dragons",
+   "profile": "dragon",
+   "habitat": {
+    "desert": 1.0,
+    "coast": 0.8,
+    "plain": 0.4,
+    "open_sea": 0.3,
+    "ship_sea": 0.3,
+    "reef": 0.3
+   },
+   "rest_cats": {
+    "raid": 0.4,
+    "environment": 0.4,
+    "omen": 0.2
+   },
+   "omen_family": "dragon",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "storm": 1.6,
+    "sandstorm": 1.3
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.2,
+   "note": ""
+  },
+  "dragon_white": {
+   "label": "White dragons (cold)",
+   "group": "dragons",
+   "profile": "dragon",
+   "habitat": {
+    "arctic": 1.0,
+    "mountain": 0.7
+   },
+   "rest_cats": {
+    "raid": 0.4,
+    "environment": 0.4,
+    "omen": 0.2
+   },
+   "omen_family": "dragon",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "snow": 1.4,
+    "blizzard": 1.6
+   },
+   "season": {
+    "winter": 1.4,
+    "summer": 0.6
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.2,
+   "note": ""
+  },
+  "dragon_metallic": {
+   "label": "Metallic dragons (brass, bronze, copper, gold, silver)",
+   "group": "dragons",
+   "profile": "dragon",
+   "habitat": {
+    "coast": 0.7,
+    "mountain": 0.7,
+    "desert": 0.6,
+    "plain": 0.6,
+    "open_sea": 0.4,
+    "ship_sea": 0.4,
+    "ruin": 0.3,
+    "island_shrine": 0.3
+   },
+   "rest_cats": {
+    "visitor": 0.4,
+    "omen": 0.3,
+    "environment": 0.3
+   },
+   "omen_family": "dragon",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "clear": 1.2
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.2,
+   "note": ""
+  },
+  "dragon_small": {
+   "label": "Wyrmlings, pseudodragons, wyverns, half-dragons",
+   "group": "dragons",
+   "profile": "dragon",
+   "habitat": {
+    "mountain": 0.8,
+    "coast": 0.7,
+    "forest": 0.6,
+    "plain": 0.5,
+    "ruin": 0.4,
+    "cave": 0.6,
+    "swamp": 0.4,
+    "desert": 0.4
+   },
+   "rest_cats": {
+    "raid": 0.5,
+    "environment": 0.3,
+    "omen": 0.2
+   },
+   "omen_family": "beast",
+   "moon": {},
+   "tide": {},
+   "weather": {},
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.6,
+   "note": ""
+  },
+  "giant": {
+   "label": "Hill, stone, frost, fire giants; ogres, ettins",
+   "group": "giant",
+   "profile": "giant_day",
+   "habitat": {
+    "mountain": 1.0,
+    "plain": 0.8,
+    "forest": 0.6,
+    "arctic": 0.5,
+    "cave": 0.6,
+    "coast": 0.4,
+    "ruin": 0.3
+   },
+   "rest_cats": {
+    "raid": 0.6,
+    "environment": 0.3,
+    "watch": 0.1
+   },
+   "omen_family": "giant",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "clear": 1.1
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.6,
+   "note": ""
+  },
+  "troll": {
+   "label": "Trolls and troll limbs",
+   "group": "giants",
+   "profile": "troll_night",
+   "habitat": {
+    "swamp": 0.8,
+    "forest": 0.8,
+    "mountain": 0.7,
+    "cave": 0.8,
+    "plain": 0.4,
+    "ruin": 0.5,
+    "coast": 0.3
+   },
+   "rest_cats": {
+    "raid": 0.7,
+    "environment": 0.3
+   },
+   "omen_family": "giant",
+   "moon": {
+    "new": 1.2
+   },
+   "tide": {},
+   "weather": {
+    "fog": 1.3,
+    "rain": 1.2
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.7,
+   "note": ""
+  },
+  "npc_folk": {
+   "label": "Ordinary folk (commoners, guards, nobles, priests, scouts, spies)",
+   "group": "npc_folk",
+   "profile": "diurnal",
+   "habitat": {
+    "town": 1.0,
+    "harbor": 0.8,
+    "coast": 0.3,
+    "plain": 0.4,
+    "forest": 0.2,
+    "ship_sea": 0.2
+   },
+   "rest_cats": {
+    "visitor": 0.6,
+    "watch": 0.4
+   },
+   "omen_family": "folk",
+   "moon": {},
+   "tide": {},
+   "weather": {},
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "folk": "Commoner, Guard, Noble, Priest, Scout, Spy in library (verified (SRD 5.2.1 stat block / library)); day schedule inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "pirate_raider": {
+   "label": "Pirates, bandits, thugs and cutthroats",
+   "group": "raiders",
+   "profile": "pirate",
+   "habitat": {
+    "open_sea": 0.9,
+    "ship_sea": 1.0,
+    "coast": 0.8,
+    "harbor": 0.6,
+    "reef": 0.5,
+    "wreck": 0.5,
+    "sea_cave": 0.5,
+    "town": 0.3,
+    "island_shrine": 0.3,
+    "forest": 0.4,
+    "plain": 0.4
+   },
+   "rest_cats": {
+    "raid": 0.7,
+    "sabotage": 0.2,
+    "watch": 0.1
+   },
+   "omen_family": "raider",
+   "moon": {
+    "new": 1.4,
+    "full": 0.8
+   },
+   "tide": {
+    "high": 1.1,
+    "flood": 1.1
+   },
+   "weather": {
+    "fog": 1.6,
+    "storm": 0.6,
+    "clear": 1.0,
+    "rain": 1.1,
+    "drizzle": 1.2
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "raiders_in_full_moon_calm",
+    "meaning": "Raiders favour fog, new moon and dawn. A bold raid in bright calm daylight means they hold a force edge or have inside information.",
+    "hooks": [
+     "inside information",
+     "overwhelming numbers",
+     "a prize worth risk"
+    ]
+   },
+   "basis": {
+    "profile": "Pirate, Pirate Captain, Bandit, Thug in library (verified (SRD 5.2.1 stat block / library)); dawn/fog raiding inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "raider_land": {
+   "label": "Orcs, goblins, bugbears, gnolls, hobgoblins and tribal warriors",
+   "group": "raiders",
+   "profile": "raider",
+   "habitat": {
+    "forest": 1.0,
+    "plain": 0.9,
+    "mountain": 0.8,
+    "cave": 0.8,
+    "swamp": 0.5,
+    "ruin": 0.7,
+    "coast": 0.5,
+    "desert": 0.3
+   },
+   "rest_cats": {
+    "raid": 0.7,
+    "watch": 0.3
+   },
+   "omen_family": "raider",
+   "moon": {
+    "new": 1.3,
+    "full": 1.0
+   },
+   "tide": {},
+   "weather": {
+    "fog": 1.5,
+    "rain": 1.1
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 1.0,
+   "note": ""
+  },
+  "lizardfolk_bog": {
+   "label": "Lizardfolk and bullywugs",
+   "group": "lizardfolk_bog",
+   "profile": "diurnal",
+   "habitat": {
+    "swamp": 1.0,
+    "coast": 0.5,
+    "forest": 0.3,
+    "ruin": 0.3,
+    "reef": 0.2
+   },
+   "rest_cats": {
+    "raid": 0.5,
+    "environment": 0.3,
+    "watch": 0.2
+   },
+   "omen_family": "swamp",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "clear": 1.2,
+    "rain": 1.1,
+    "snow": 0.2,
+    "blizzard": 0.1
+   },
+   "season": {
+    "summer": 1.4,
+    "winter": 0.4,
+    "spring": 1.1
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 1.0,
+   "note": ""
+  },
+  "cult_cabal": {
+   "label": "Cultists, mages, druids and necromancers",
+   "group": "humanoid_casters",
+   "profile": "demon_night",
+   "habitat": {
+    "ruin": 1.0,
+    "graveyard": 0.9,
+    "island_shrine": 1.0,
+    "cave": 0.8,
+    "sea_cave": 0.8,
+    "wreck": 0.6,
+    "town": 0.5,
+    "coast": 0.5,
+    "forest": 0.4,
+    "ship_sea": 0.3
+   },
+   "rest_cats": {
+    "visitor": 0.4,
+    "omen": 0.3,
+    "raid": 0.3
+   },
+   "omen_family": "ritual",
+   "moon": {
+    "new": 1.5,
+    "full": 1.4
+   },
+   "tide": {},
+   "weather": {
+    "storm": 1.2,
+    "fog": 1.2
+   },
+   "season": {},
+   "festival": {
+    "veil": 1.8,
+    "long_night": 1.6,
+    "fey": 1.4
+   },
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "rite_by_day",
+    "meaning": "A cult that meets by day is public (a procession or a mask) or in a hurry.",
+    "hooks": [
+     "a deadline rite",
+     "a hostage",
+     "a mask for an open act"
+    ]
+   },
+   "basis": {
+    "calendar": "rituals keyed to dark moon, full moon and veil days: inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 1.0,
+   "note": ""
+  },
+  "warband": {
+   "label": "Knights, veterans, gladiators, assassins and other trained fighters",
+   "group": "raiders",
+   "profile": "raider",
+   "habitat": {
+    "town": 0.6,
+    "harbor": 0.5,
+    "plain": 0.5,
+    "forest": 0.4,
+    "ship_sea": 0.3,
+    "coast": 0.4,
+    "ruin": 0.3
+   },
+   "rest_cats": {
+    "raid": 0.5,
+    "watch": 0.3,
+    "visitor": 0.2
+   },
+   "omen_family": "raider",
+   "moon": {},
+   "tide": {},
+   "weather": {},
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.8,
+   "note": ""
+  },
+  "lycanthrope": {
+   "label": "Lycanthropes",
+   "group": "lycanthrope",
+   "profile": "nocturnal",
+   "habitat": {
+    "forest": 1.0,
+    "town": 0.5,
+    "plain": 0.6,
+    "swamp": 0.4,
+    "mountain": 0.4,
+    "coast": 0.3,
+    "harbor": 0.3
+   },
+   "rest_cats": {
+    "visitor": 0.4,
+    "raid": 0.4,
+    "omen": 0.2
+   },
+   "omen_family": "beast",
+   "moon": {
+    "full": 2.4,
+    "new": 0.7,
+    "crescent": 0.9,
+    "quarter": 1.0,
+    "gibbous": 1.5
+   },
+   "tide": {},
+   "weather": {
+    "clear": 1.2,
+    "fog": 1.1
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {
+    "signal": "were_off_moon",
+    "meaning": "Folklore binds lycanthropes to the full moon; the 2024 SRD stat blocks do not (Werewolf has only Pack Tactics in the text we have). One in beast form off-moon is a controlling lycanthrope or a curse gone wrong.",
+    "hooks": [
+     "a curse going wrong",
+     "a hybrid in control",
+     "a victim just bitten"
+    ]
+   },
+   "basis": {
+    "moon": "NOT in the SRD stat block text (verified absent); full-moon bias is folklore inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 0.5,
+   "note": ""
+  },
+  "flying_hunter": {
+   "label": "Griffons, hippogriffs, rocs, giant eagles and owls",
+   "group": "beasts",
+   "profile": "diurnal",
+   "habitat": {
+    "mountain": 1.0,
+    "coast": 0.8,
+    "plain": 0.7,
+    "forest": 0.4,
+    "open_sea": 0.3,
+    "ship_sea": 0.3,
+    "island_shrine": 0.3
+   },
+   "rest_cats": {
+    "environment": 0.6,
+    "watch": 0.4
+   },
+   "omen_family": "beast",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "clear": 1.2,
+    "storm": 0.4,
+    "windy": 0.8,
+    "fog": 0.5,
+    "rain": 0.6
+   },
+   "season": {
+    "winter": 0.8,
+    "spring": 1.1
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 1.0,
+   "note": ""
+  },
+  "harpy_siren": {
+   "label": "Harpies and luring monstrosities",
+   "group": "harpy_siren",
+   "profile": "crepuscular",
+   "habitat": {
+    "coast": 1.0,
+    "reef": 0.9,
+    "sea_cave": 0.8,
+    "mountain": 0.7,
+    "island_shrine": 0.6,
+    "open_sea": 0.5,
+    "ship_sea": 0.5,
+    "wreck": 0.6,
+    "swamp": 0.4
+   },
+   "rest_cats": {
+    "visitor": 0.3,
+    "omen": 0.3,
+    "sea": 0.4
+   },
+   "omen_family": "song",
+   "moon": {
+    "full": 1.2
+   },
+   "tide": {},
+   "weather": {
+    "fog": 1.7,
+    "clear": 1.0,
+    "storm": 0.8
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {
+    "Harpy": "Harpy present in library (verified (SRD 5.2.1 stat block / library)); song-on-the-wind at light changes inferred (folklore or homebrew, not in the official library)"
+   },
+   "rarity": 0.7,
+   "note": ""
+  },
+  "land_predator_monster": {
+   "label": "Owlbears, manticores, chimeras, hydras, wyverns and apex monstrosities",
+   "group": "land_predator_monster",
+   "profile": "pack_predator",
+   "habitat": {
+    "forest": 1.0,
+    "plain": 1.0,
+    "mountain": 0.6,
+    "swamp": 0.5,
+    "coast": 0.5,
+    "desert": 0.3,
+    "arctic": 0.2,
+    "ruin": 0.3,
+    "town": 0.2
+   },
+   "rest_cats": {
+    "raid": 0.5,
+    "environment": 0.4,
+    "watch": 0.1
+   },
+   "omen_family": "beast",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "clear": 1.0,
+    "storm": 0.7
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.6,
+   "note": ""
+  },
+  "ambush_monster": {
+   "label": "Basilisks, cockatrices, medusae, lamias, mimics and sit-and-wait monsters",
+   "group": "ambush_monster",
+   "profile": "ambusher_night",
+   "habitat": {
+    "ruin": 1.0,
+    "cave": 0.9,
+    "underground": 0.8,
+    "desert": 0.7,
+    "mountain": 0.6,
+    "swamp": 0.6,
+    "town": 0.3,
+    "wreck": 0.4,
+    "island_shrine": 0.5
+   },
+   "rest_cats": {
+    "raid": 0.3,
+    "environment": 0.3,
+    "visitor": 0.2,
+    "nightmare": 0.2
+   },
+   "omen_family": "beast",
+   "moon": {},
+   "tide": {},
+   "weather": {},
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.6,
+   "note": ""
+  },
+  "burrower": {
+   "label": "Bulettes, ankhegs, purple worms, remorhazes",
+   "group": "burrower",
+   "profile": "cathemeral",
+   "habitat": {
+    "plain": 1.0,
+    "desert": 0.9,
+    "mountain": 0.7,
+    "underground": 0.8,
+    "arctic": 0.4,
+    "swamp": 0.3
+   },
+   "rest_cats": {
+    "environment": 0.7,
+    "raid": 0.3
+   },
+   "omen_family": "earth",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "rain": 1.2
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.6,
+   "note": ""
+  },
+  "swarm_bats_stirge": {
+   "label": "Stirges and bat-like blood-feeders",
+   "group": "swarm_bats_stirge",
+   "profile": "nocturnal",
+   "habitat": {
+    "cave": 1.0,
+    "ruin": 0.9,
+    "swamp": 0.6,
+    "forest": 0.5,
+    "coast": 0.3,
+    "sea_cave": 0.7,
+    "underground": 0.8,
+    "wreck": 0.4,
+    "ship_sea": 0.2
+   },
+   "rest_cats": {
+    "raid": 0.3,
+    "environment": 0.4,
+    "watch": 0.3
+   },
+   "omen_family": "beast",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "clear": 1.1,
+    "storm": 0.4
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 1.0,
+   "note": ""
+  },
+  "beast_diurnal": {
+   "label": "Diurnal beasts (apes, goats, lizards, dinosaurs, large herbivores)",
+   "group": "beasts",
+   "profile": "diurnal",
+   "habitat": {
+    "forest": 1.0,
+    "plain": 1.0,
+    "mountain": 0.6,
+    "swamp": 0.5,
+    "coast": 0.5,
+    "desert": 0.3,
+    "arctic": 0.2,
+    "ruin": 0.3,
+    "town": 0.2
+   },
+   "rest_cats": {
+    "environment": 0.6,
+    "watch": 0.4
+   },
+   "omen_family": "beast",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "clear": 1.2,
+    "storm": 0.5
+   },
+   "season": {
+    "winter": 0.7
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 1.0,
+   "note": ""
+  },
+  "beast_nocturnal": {
+   "label": "Nocturnal beasts (bats, owls, rats, badgers, weasels, scorpions, spiders)",
+   "group": "beasts",
+   "profile": "nocturnal",
+   "habitat": {
+    "forest": 1.0,
+    "plain": 1.0,
+    "mountain": 0.6,
+    "swamp": 0.5,
+    "coast": 0.5,
+    "desert": 0.3,
+    "arctic": 0.2,
+    "ruin": 0.3,
+    "town": 0.2
+   },
+   "rest_cats": {
+    "environment": 0.5,
+    "watch": 0.5
+   },
+   "omen_family": "beast",
+   "moon": {
+    "new": 1.2,
+    "full": 0.85
+   },
+   "tide": {},
+   "weather": {
+    "clear": 1.0,
+    "storm": 0.7
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 1.0,
+   "note": ""
+  },
+  "beast_crepuscular": {
+   "label": "Crepuscular beasts (cats, deer, elk, boar, hyenas, jackals, wolves)",
+   "group": "beasts",
+   "profile": "crepuscular",
+   "habitat": {
+    "forest": 1.0,
+    "plain": 1.0,
+    "mountain": 0.6,
+    "swamp": 0.5,
+    "coast": 0.5,
+    "desert": 0.3,
+    "arctic": 0.2,
+    "ruin": 0.3,
+    "town": 0.2
+   },
+   "rest_cats": {
+    "environment": 0.5,
+    "watch": 0.5
+   },
+   "omen_family": "beast",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "fog": 1.1,
+    "storm": 0.7
+   },
+   "season": {
+    "winter": 1.1
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 1.0,
+   "note": ""
+  },
+  "beast_pack": {
+   "label": "Pack hunters (wolves, dire wolves, worgs, winter wolves, hyenas)",
+   "group": "beasts",
+   "profile": "pack_predator",
+   "habitat": {
+    "forest": 1.0,
+    "plain": 1.0,
+    "mountain": 0.6,
+    "swamp": 0.5,
+    "coast": 0.5,
+    "desert": 0.3,
+    "arctic": 0.2,
+    "ruin": 0.3,
+    "town": 0.2
+   },
+   "rest_cats": {
+    "raid": 0.3,
+    "environment": 0.4,
+    "watch": 0.3
+   },
+   "omen_family": "beast",
+   "moon": {
+    "full": 1.3,
+    "new": 0.9
+   },
+   "tide": {},
+   "weather": {},
+   "season": {
+    "winter": 1.4,
+    "summer": 0.8
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 1.0,
+   "note": ""
+  },
+  "beast_bear_big": {
+   "label": "Bears, big cats and large apex beasts",
+   "group": "beasts",
+   "profile": "cathemeral",
+   "habitat": {
+    "forest": 1.0,
+    "plain": 1.0,
+    "mountain": 0.6,
+    "swamp": 0.5,
+    "coast": 0.5,
+    "desert": 0.3,
+    "arctic": 0.2,
+    "ruin": 0.3,
+    "town": 0.2
+   },
+   "rest_cats": {
+    "environment": 0.6,
+    "watch": 0.4
+   },
+   "omen_family": "beast",
+   "moon": {},
+   "tide": {},
+   "weather": {},
+   "season": {
+    "autumn": 1.3,
+    "winter": 0.6
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 1.0,
+   "note": ""
+  },
+  "beast_reptile": {
+   "label": "Snakes, crocodiles, giant lizards and cold-blooded beasts",
+   "group": "beasts",
+   "profile": "cathemeral",
+   "habitat": {
+    "swamp": 1.0,
+    "coast": 0.6,
+    "desert": 0.7,
+    "forest": 0.5,
+    "plain": 0.4,
+    "ruin": 0.5,
+    "cave": 0.4,
+    "harbor": 0.2
+   },
+   "rest_cats": {
+    "environment": 0.6,
+    "watch": 0.4
+   },
+   "omen_family": "swamp",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "clear": 1.3,
+    "rain": 0.9,
+    "snow": 0.1,
+    "blizzard": 0.05
+   },
+   "season": {
+    "summer": 1.5,
+    "winter": 0.3
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 1.0,
+   "note": ""
+  },
+  "beast_amphibian": {
+   "label": "Frogs, toads and wet-skinned beasts",
+   "group": "beasts",
+   "profile": "nocturnal",
+   "habitat": {
+    "swamp": 1.0,
+    "coast": 0.4,
+    "forest": 0.5,
+    "ruin": 0.2
+   },
+   "rest_cats": {
+    "environment": 0.6,
+    "watch": 0.4
+   },
+   "omen_family": "swamp",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "rain": 1.8,
+    "drizzle": 1.5,
+    "fog": 1.3,
+    "clear": 0.8
+   },
+   "season": {
+    "spring": 1.3,
+    "summer": 1.0,
+    "winter": 0.2
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 1.0,
+   "note": ""
+  },
+  "beast_swarm_insect": {
+   "label": "Insect and arachnid swarms, wasps, beetles, centipedes",
+   "group": "beasts",
+   "profile": "diurnal",
+   "habitat": {
+    "forest": 0.8,
+    "swamp": 0.8,
+    "plain": 0.6,
+    "cave": 0.5,
+    "ruin": 0.5,
+    "coast": 0.3,
+    "desert": 0.4
+   },
+   "rest_cats": {
+    "environment": 0.6,
+    "watch": 0.4
+   },
+   "omen_family": "beast",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "clear": 1.2,
+    "rain": 0.5
+   },
+   "season": {
+    "summer": 1.6,
+    "spring": 1.1,
+    "winter": 0.1
+   },
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 1.0,
+   "note": ""
+  },
+  "beast_scavenger_bird": {
+   "label": "Ravens, vultures, hawks and other birds",
+   "group": "beasts",
+   "profile": "diurnal",
+   "habitat": {
+    "plain": 0.8,
+    "coast": 0.8,
+    "mountain": 0.7,
+    "forest": 0.6,
+    "ruin": 0.6,
+    "graveyard": 0.8,
+    "harbor": 0.6,
+    "town": 0.6,
+    "wreck": 0.5,
+    "ship_sea": 0.4,
+    "open_sea": 0.3
+   },
+   "rest_cats": {
+    "environment": 0.5,
+    "watch": 0.5
+   },
+   "omen_family": "beast",
+   "moon": {},
+   "tide": {},
+   "weather": {
+    "clear": 1.2,
+    "storm": 0.3,
+    "fog": 0.6
+   },
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 1.0,
+   "note": ""
+  },
+  "beast_domestic": {
+   "label": "Horses, mules, camels, mastiffs and domesticated stock",
+   "group": "beasts",
+   "profile": "diurnal",
+   "habitat": {
+    "town": 1.0,
+    "plain": 0.6,
+    "harbor": 0.4,
+    "forest": 0.2,
+    "desert": 0.3
+   },
+   "rest_cats": {
+    "visitor": 0.3,
+    "watch": 0.7
+   },
+   "omen_family": "beast",
+   "moon": {},
+   "tide": {},
+   "weather": {},
+   "season": {},
+   "festival": {},
+   "haunt": false,
+   "sunlight": null,
+   "odd": {},
+   "basis": {},
+   "rarity": 0.8,
+   "note": ""
+  }
+ },
+ "type_defaults": {
+  "Aberration": "cave_aberration",
+  "Beast": "beast_diurnal",
+  "Celestial": "celestial",
+  "Construct": "construct",
+  "Dragon": "dragon_small",
+  "Elemental": "elemental_earth",
+  "Fey": "fey_twilight",
+  "Fiend": "fiend_minor",
+  "Giant": "giant",
+  "Humanoid": "raider_land",
+  "Monstrosity": "land_predator_monster",
+  "Ooze": "ooze",
+  "Plant": "plant_forest",
+  "Undead": "risen_dead"
+ },
+ "assign": {
+  "ghost_spirit": [
+   "Ghost"
+  ],
+  "sun_averse_spirit": [
+   "Specter",
+   "Wraith",
+   "Shadow"
+  ],
+  "vampire": [
+   "Vampire",
+   "Vampire Spawn",
+   "Vampire Familiar"
+  ],
+  "ghoul_carrion": [
+   "Ghoul",
+   "Ghast"
+  ],
+  "tomb_dead": [
+   "Wight",
+   "Mummy",
+   "Mummy Lord",
+   "Lich"
+  ],
+  "risen_dead": [
+   "Zombie",
+   "Ogre Zombie",
+   "Skeleton",
+   "Minotaur Skeleton",
+   "Warhorse Skeleton",
+   "Swarm of Crawling Claws"
+  ],
+  "wisp_light": [
+   "Will-o'-Wisp",
+   "Will-o’-Wisp"
+  ],
+  "kraken_titan": [
+   "Kraken"
+  ],
+  "dragon_turtle": [
+   "Dragon Turtle"
+  ],
+  "sahuagin": [
+   "Sahuagin",
+   "Sahuagin Warrior"
+  ],
+  "merrow": [
+   "Merrow"
+  ],
+  "merfolk": [
+   "Merfolk",
+   "Merfolk Skirmisher"
+  ],
+  "sea_hag": [
+   "Sea Hag"
+  ],
+  "sea_predator": [
+   "Reef Shark",
+   "Hunter Shark",
+   "Giant Shark",
+   "Killer Whale",
+   "Piranha",
+   "Swarm of Piranhas",
+   "Quipper",
+   "Swarm of Quippers"
+  ],
+  "sea_grazer": [
+   "Octopus",
+   "Giant Octopus",
+   "Crab",
+   "Giant Crab",
+   "Archelon",
+   "Sea Horse",
+   "Seahorse",
+   "Giant Sea Horse",
+   "Giant Seahorse"
+  ],
+  "sea_serpent": [
+   "Plesiosaurus"
+  ],
+  "water_spirit": [
+   "Water Elemental",
+   "Steam Mephit"
+  ],
+  "storm_power": [
+   "Air Elemental",
+   "Djinni",
+   "Cloud Giant",
+   "Storm Giant",
+   "Roc"
+  ],
+  "fey_twilight": [
+   "Sprite",
+   "Dryad",
+   "Satyr",
+   "Blink Dog",
+   "Centaur",
+   "Centaur Trooper"
+  ],
+  "green_hag": [
+   "Green Hag",
+   "Night Hag"
+  ],
+  "deep_aberration": [
+   "Aboleth",
+   "Chuul",
+   "Nothic",
+   "Gibbering Mouther",
+   "Slaad Tadpole"
+  ],
+  "cave_aberration": [
+   "Grimlock",
+   "Cloaker",
+   "Grick",
+   "Darkmantle",
+   "Roper",
+   "Otyugh",
+   "Carrion Crawler"
+  ],
+  "sunless_folk": [
+   "Drow",
+   "Duergar",
+   "Drider",
+   "Kobold",
+   "Kobold Warrior",
+   "Deep Gnome (Svirfneblin)"
+  ],
+  "devil": [
+   "Barbed Devil",
+   "Bearded Devil",
+   "Bone Devil",
+   "Chain Devil",
+   "Erinyes",
+   "Horned Devil",
+   "Ice Devil",
+   "Lemure",
+   "Pit Fiend",
+   "Rakshasa"
+  ],
+  "demon": [
+   "Balor",
+   "Dretch",
+   "Glabrezu",
+   "Hezrou",
+   "Marilith",
+   "Nalfeshnee",
+   "Vrock",
+   "Oni"
+  ],
+  "fiend_minor": [
+   "Imp",
+   "Quasit",
+   "Succubus",
+   "Incubus",
+   "Succubus/Incubus",
+   "Hell Hound",
+   "Nightmare",
+   "Homunculus"
+  ],
+  "celestial": [
+   "Deva",
+   "Planetar",
+   "Solar",
+   "Couatl",
+   "Sphinx of Lore",
+   "Sphinx of Valor",
+   "Sphinx of Wonder",
+   "Androsphinx",
+   "Gynosphinx",
+   "Guardian Naga",
+   "Spirit Naga"
+  ],
+  "sylvan_celestial": [
+   "Unicorn",
+   "Pegasus"
+  ],
+  "construct": [
+   "Animated Armor",
+   "Animated Flying Sword",
+   "Flying Sword",
+   "Animated Rug of Smothering",
+   "Rug of Smothering",
+   "Clay Golem",
+   "Flesh Golem",
+   "Iron Golem",
+   "Stone Golem",
+   "Shield Guardian",
+   "Gargoyle"
+  ],
+  "elemental_fire": [
+   "Fire Elemental",
+   "Magmin",
+   "Azer",
+   "Azer Sentinel",
+   "Salamander",
+   "Efreeti",
+   "Magma Mephit"
+  ],
+  "elemental_earth": [
+   "Earth Elemental",
+   "Xorn",
+   "Dust Mephit"
+  ],
+  "elemental_cold": [
+   "Ice Mephit"
+  ],
+  "invisible_stalker": [
+   "Invisible Stalker"
+  ],
+  "ooze": [
+   "Black Pudding",
+   "Gelatinous Cube",
+   "Gray Ooze",
+   "Ochre Jelly"
+  ],
+  "plant_forest": [
+   "Awakened Shrub",
+   "Awakened Tree",
+   "Treant",
+   "Shambling Mound",
+   "Violet Fungus",
+   "Shrieker",
+   "Shrieker Fungus"
+  ],
+  "giant": [
+   "Hill Giant",
+   "Stone Giant",
+   "Frost Giant",
+   "Fire Giant",
+   "Ettin",
+   "Ogre"
+  ],
+  "troll": [
+   "Troll",
+   "Troll Limb"
+  ],
+  "npc_folk": [
+   "Commoner",
+   "Guard",
+   "Guard Captain",
+   "Noble",
+   "Priest",
+   "Priest Acolyte",
+   "Acolyte",
+   "Scout",
+   "Spy",
+   "Knight"
+  ],
+  "pirate_raider": [
+   "Pirate",
+   "Pirate Captain",
+   "Bandit",
+   "Bandit Captain",
+   "Thug",
+   "Tough",
+   "Tough Boss",
+   "Assassin"
+  ],
+  "raider_land": [
+   "Orc",
+   "Goblin",
+   "Goblin Boss",
+   "Goblin Minion",
+   "Goblin Warrior",
+   "Hobgoblin",
+   "Hobgoblin Captain",
+   "Hobgoblin Warrior",
+   "Bugbear",
+   "Bugbear Stalker",
+   "Bugbear Warrior",
+   "Gnoll",
+   "Gnoll Warrior",
+   "Tribal Warrior",
+   "Berserker",
+   "Ettercap",
+   "Minotaur",
+   "Minotaur of Baphomet"
+  ],
+  "lizardfolk_bog": [
+   "Lizardfolk",
+   "Bullywug Bog Sage",
+   "Bullywug Warrior"
+  ],
+  "cult_cabal": [
+   "Cultist",
+   "Cultist Fanatic",
+   "Cult Fanatic",
+   "Mage",
+   "Archmage",
+   "Druid",
+   "Doppelganger",
+   "Half-Red Dragon Veteran"
+  ],
+  "warband": [
+   "Gladiator",
+   "Veteran",
+   "Warrior Infantry",
+   "Warrior Veteran"
+  ],
+  "lycanthrope": [
+   "Werebear",
+   "Wereboar",
+   "Wererat",
+   "Weretiger",
+   "Werewolf"
+  ],
+  "flying_hunter": [
+   "Griffon",
+   "Hippogriff",
+   "Giant Eagle",
+   "Giant Owl",
+   "Giant Vulture",
+   "Pteranodon",
+   "Axe Beak"
+  ],
+  "harpy_siren": [
+   "Harpy",
+   "Medusa"
+  ],
+  "land_predator_monster": [
+   "Owlbear",
+   "Manticore",
+   "Chimera",
+   "Hydra",
+   "Behir",
+   "Tarrasque",
+   "Gorgon",
+   "Phase Spider",
+   "Rust Monster",
+   "Death Dog"
+  ],
+  "ambush_monster": [
+   "Basilisk",
+   "Cockatrice",
+   "Lamia",
+   "Mimic"
+  ],
+  "burrower": [
+   "Bulette",
+   "Ankheg",
+   "Purple Worm",
+   "Remorhaz"
+  ],
+  "swarm_bats_stirge": [
+   "Stirge",
+   "Swarm of Bats",
+   "Bat",
+   "Giant Bat"
+  ],
+  "dragon_small": [
+   "Pseudodragon",
+   "Half-Dragon",
+   "Wyvern"
+  ],
+  "beast_nocturnal": [
+   "Owl",
+   "Rat",
+   "Giant Rat",
+   "Giant Rat (Diseased)",
+   "Swarm of Rats",
+   "Badger",
+   "Giant Badger",
+   "Weasel",
+   "Giant Weasel",
+   "Scorpion",
+   "Giant Scorpion",
+   "Spider",
+   "Giant Spider",
+   "Swarm of Spiders",
+   "Giant Wolf Spider",
+   "Panther",
+   "Giant Centipede",
+   "Swarm of Centipedes",
+   "Hippopotamus"
+  ],
+  "beast_crepuscular": [
+   "Cat",
+   "Deer",
+   "Elk",
+   "Giant Elk",
+   "Boar",
+   "Giant Boar",
+   "Jackal",
+   "Hyena",
+   "Giant Hyena",
+   "Lion",
+   "Tiger",
+   "Saber-Toothed Tiger"
+  ],
+  "beast_pack": [
+   "Wolf",
+   "Dire Wolf",
+   "Worg",
+   "Winter Wolf",
+   "Mastiff"
+  ],
+  "beast_bear_big": [
+   "Black Bear",
+   "Brown Bear",
+   "Polar Bear",
+   "Giant Ape",
+   "Mammoth",
+   "Elephant",
+   "Rhinoceros"
+  ],
+  "beast_reptile": [
+   "Constrictor Snake",
+   "Giant Constrictor Snake",
+   "Venomous Snake",
+   "Poisonous Snake",
+   "Giant Venomous Snake",
+   "Giant Poisonous Snake",
+   "Flying Snake",
+   "Swarm of Venomous Snakes",
+   "Swarm of Poisonous Snakes",
+   "Crocodile",
+   "Giant Crocodile",
+   "Lizard",
+   "Giant Lizard"
+  ],
+  "beast_amphibian": [
+   "Frog",
+   "Giant Frog",
+   "Giant Toad"
+  ],
+  "beast_swarm_insect": [
+   "Swarm of Insects",
+   "Swarm of Beetles",
+   "Swarm of Wasps",
+   "Giant Wasp",
+   "Giant Fire Beetle"
+  ],
+  "beast_scavenger_bird": [
+   "Raven",
+   "Swarm of Ravens",
+   "Vulture",
+   "Eagle",
+   "Hawk",
+   "Blood Hawk"
+  ],
+  "beast_domestic": [
+   "Camel",
+   "Draft Horse",
+   "Riding Horse",
+   "Warhorse",
+   "Mule",
+   "Pony",
+   "Goat",
+   "Giant Goat"
+  ],
+  "beast_diurnal": [
+   "Allosaurus",
+   "Ankylosaurus",
+   "Triceratops",
+   "Tyrannosaurus Rex"
+  ]
+ },
+ "keywords": {
+  "Red Dragon": "dragon_red",
+  "Black Dragon": "dragon_black",
+  "Green Dragon": "dragon_green",
+  "Blue Dragon": "dragon_blue",
+  "White Dragon": "dragon_white",
+  "Brass Dragon": "dragon_metallic",
+  "Bronze Dragon": "dragon_metallic",
+  "Copper Dragon": "dragon_metallic",
+  "Gold Dragon": "dragon_metallic",
+  "Silver Dragon": "dragon_metallic"
+ },
+ "extra": {
+  "Banshee": {
+   "type": "Undead",
+   "archetype": "ghost_spirit",
+   "cr": 4,
+   "note": "non-SRD (MM 2014/2024); wail heralds a death. Folklore: keening at the hour of a death."
+  },
+  "Poltergeist": {
+   "type": "Undead",
+   "archetype": "ghost_spirit",
+   "cr": 0.5,
+   "note": "non-SRD folklore; the daylight-capable minor haunt."
+  },
+  "Drowned Sailor": {
+   "type": "Undead",
+   "archetype": "ghost_spirit",
+   "cr": 1,
+   "note": "homebrew shorthand for a revenant of a wreck; use Ghost or Specter stats."
+  },
+  "Revenant": {
+   "type": "Undead",
+   "archetype": "tomb_dead",
+   "cr": 5,
+   "note": "non-SRD; vengeance, not night, sets its hour."
+  },
+  "Draugr": {
+   "type": "Undead",
+   "archetype": "ghoul_carrion",
+   "cr": 3,
+   "note": "non-SRD folklore (sea-grave undead); use Wight or Ghoul stats."
+  },
+  "Ghost Ship": {
+   "type": "Undead",
+   "archetype": "ghost_spirit",
+   "cr": 8,
+   "note": "homebrew set-piece; anniversaries, fog and the wreck's own date matter most."
+  },
+  "Kelpie": {
+   "type": "Fey",
+   "archetype": "merrow",
+   "cr": 3,
+   "note": "non-SRD folklore; water-horse of fresh water and estuary, lures at dusk."
+  },
+  "Siren": {
+   "type": "Monstrosity",
+   "archetype": "harpy_siren",
+   "cr": 3,
+   "note": "non-SRD folklore; reef and rock song, fog and calm."
+  },
+  "Selkie": {
+   "type": "Fey",
+   "archetype": "merfolk",
+   "cr": 1,
+   "note": "non-SRD folklore; shed their skins on moonlit nights and spring tides."
+  },
+  "Sea Serpent": {
+   "type": "Monstrosity",
+   "archetype": "sea_serpent",
+   "cr": 8,
+   "note": "non-SRD generic; use Plesiosaurus or Giant Shark stats."
+  },
+  "Water Weird": {
+   "type": "Elemental",
+   "archetype": "water_spirit",
+   "cr": 3,
+   "note": "non-SRD; waits in still water."
+  },
+  "Storm Hag": {
+   "type": "Fey",
+   "archetype": "sea_hag",
+   "cr": 5,
+   "note": "homebrew variant of the sea hag that rides the weather.",
+   "omen": "storm"
+  }
+ },
+ "omens": {
+  "spirit": {
+   "1": [
+    "A cold spot hangs in the air at about the height of a child's shoulder, then drifts away.",
+    "The lantern flames lean the same way, though there is no wind.",
+    "A whiff of wet wool and cold ash."
+   ],
+   "2": [
+    "The ship's bell gives a single soft note, untouched.",
+    "Breath fogs in the air, and the cold follows whoever speaks first.",
+    "Candle flames go blue at the edges and pull toward the door.",
+    "Someone hears their name said once, kindly, from behind."
+   ],
+   "3": [
+    "Wet footprints cross the deck from rail to hatch and do not come back.",
+    "Every lamp gutters green at once; the compass card turns slowly, then spins.",
+    "The dogs, rats and gulls go absolutely quiet and face the same way.",
+    "A voice counts coins, and stops when someone answers."
+   ],
+   "4": [
+    "In full light the shadows lie the wrong way; one of them has no owner.",
+    "A figure stands at the rail in plain daylight, dry, and everyone sees it at once.",
+    "All the bells aboard ring together and then every clock stops.",
+    "The temperature drops enough to frost the rigging; nobody is breathing out of turn."
+   ]
+  },
+  "vampire": {
+   "1": [
+    "Shutters that were open are closed; nobody remembers closing them.",
+    "The nearest birds are silent in the trees.",
+    "A dry, sweet smell of old earth and iron."
+   ],
+   "2": [
+    "Rats leave the lower deck in a body.",
+    "The door-latch is cold as river stone; hounds will not cross the threshold.",
+    "A traveller on the road is pale, polite, and has no shadow in the lantern light."
+   ],
+   "3": [
+    "Every candle in the room leans away from one chair.",
+    "A fog crawls in along the ground and stops at the door-sill, waiting.",
+    "The family's youngest sleeps too deeply, with two small marks that were not there yesterday."
+   ],
+   "4": [
+    "It is noon and a shuttered window leaks no light at all; the air inside is a degree off cold.",
+    "A figure in a long coat walks in sunlit streets, wrapped and veiled, never stepping from shade to sun.",
+    "A sealed coffin-shaped crate sits in the cargo that no one logged."
+   ]
+  },
+  "grave": {
+   "1": [
+    "A smell of turned earth and spoiled meat drifts on the air.",
+    "Crows gather and do not call.",
+    "A pale gleam in the burial ground, gone when looked at directly."
+   ],
+   "2": [
+    "Fresh scratch marks run the inside of a tomb door.",
+    "Dogs howl at the churchyard and will not go near it.",
+    "A trail of drag-marks leads from the cemetery wall."
+   ],
+   "3": [
+    "The soil on a new grave has been shoved up from beneath.",
+    "A low chewing sound from under the floor.",
+    "A figure in a shroud stands very still at the far end of the field."
+   ],
+   "4": [
+    "In bright daylight the grave field is thick with silent watchers who do not move.",
+    "The tomb door stands open at noon; the air that comes out is warm and wet.",
+    "A whole row of graves lies open and empty."
+   ]
+  },
+  "light": {
+   "1": [
+    "A faint light bobs far out on the marsh, steady, patient.",
+    "A pale glimmer on the water that does not move with the current."
+   ],
+   "2": [
+    "Two lights, then three, drift in a slow line toward the party.",
+    "Mist gathers around the lights and the path seems to bend toward them."
+   ],
+   "3": [
+    "Lights circle the ship and tilt the sea-fire of the wake.",
+    "A voice in the marsh calls a friend's name, using a friend's voice."
+   ],
+   "4": [
+    "A light moves in daylight like a floating coin of fire and everyone's eyes follow it at once."
+   ]
+  },
+  "sea_deep": {
+   "1": [
+    "The water is flat and oily, with no swell, and the gulls have gone.",
+    "A long, slow pull on the keel, as if the sea were breathing in.",
+    "Small fish leap clear in a fan, all in one direction."
+   ],
+   "2": [
+    "Bubbles rise in a ring off the quarter, and the smell of old brine and rot comes up with them.",
+    "Whale song stops mid-phrase, everywhere at once.",
+    "The sea-glow trails behind the ship in long straight lines, then a single wide stripe passes under the hull."
+   ],
+   "3": [
+    "The compass swings, steadies, and points down.",
+    "A wake with no ship at its head crosses ahead of the bow.",
+    "The anchor cable hums, then goes slack, then taut again."
+   ],
+   "4": [
+    "The sea heaves up in a smooth round hill under the ship, then settles back.",
+    "A shadow longer than the vessel slides beneath, and the lamps all dim together."
+   ]
+  },
+  "sea_raider": {
+   "1": [
+    "A thin line of smoke rises from an island that is supposed to be bare.",
+    "Seabirds lift off a rock in a body, quarter-mile off."
+   ],
+   "2": [
+    "Flotsam of split planking and a single fresh-cut rope drifts past.",
+    "Wet footprints on the beach at low water, fresh, many, leading into the sea.",
+    "A distant horn from the water, answered from another quarter."
+   ],
+   "3": [
+    "Fishing boats are drawn up on the shingle with nobody near them.",
+    "The fishermen say they will not set nets tonight and will not say why.",
+    "A bright signal flash from the headland, then a second from the sea."
+   ],
+   "4": [
+    "The harbour mouth is empty at the busiest hour, and every boat that was out is not."
+   ]
+  },
+  "sea_beast": {
+   "1": [
+    "Dorsal fins cut the water at a distance, patient.",
+    "Seabirds stack on the water above something that is rising.",
+    "Blood in the wake of a fisherman's catch drifts off in a long ribbon."
+   ],
+   "2": [
+    "A school of fish bursts at the surface in a spreading silver ring.",
+    "Something large rubs along the hull, a long dull scrape."
+   ],
+   "3": [
+    "The water darkens on one side as a wide shadow follows the keel.",
+    "A sudden hush as every deckhand stops with the same thought."
+   ],
+   "4": [
+    "The surface heaves white around the bow; the sea itself seems to bite."
+   ]
+  },
+  "sea_fey": {
+   "1": [
+    "A faint singing under the water that is not whale and not wind.",
+    "Silver ripples in the moon-path, as if something turned over."
+   ],
+   "2": [
+    "Pearls, shells and a tangle of kelp laid in a neat line on the deck rail.",
+    "The water over the reef glows a soft green-white."
+   ],
+   "3": [
+    "A face in the crest of a wave, smiling, gone in the next.",
+    "Gentle laughter off the beam that sounds like it is inside the hull."
+   ],
+   "4": [
+    "The whole sea around the ship turns to still glass, and from it rises a sweet, slow song."
+   ]
+  },
+  "storm": {
+   "1": [
+    "The swell turns glassy and the light a bruised yellow.",
+    "Hair lifts on the neck; the air tastes of metal.",
+    "Seabirds fly inland in long lines."
+   ],
+   "2": [
+    "Blue fire glimmers at the masthead (corposant).",
+    "A distant roll of thunder with no cloud near it.",
+    "The barometer or the old sailors' knees agree: weather is coming."
+   ],
+   "3": [
+    "A column of spray stands on the horizon and walks toward the ship.",
+    "Lightning forks upward from the sea.",
+    "The wind rises from three quarters and settles on none."
+   ],
+   "4": [
+    "A wall of cloud closes the sky at noon; the daylight goes black in a minute."
+   ]
+  },
+  "fey": {
+   "1": [
+    "Birdsong too perfect, in a measured round, then silence.",
+    "A scent of honey and rain-wet stones with no flowers anywhere."
+   ],
+   "2": [
+    "Small lights move low among the trees in pairs.",
+    "A thin sweet pipe of music from just beyond the next hill.",
+    "Footprints in dew that are far too small, or too long."
+   ],
+   "3": [
+    "Time skips: the party loses an hour with no memory of it.",
+    "A ring of pale mushrooms where there was none yesterday.",
+    "Every door in the village is hung with fresh rowan."
+   ],
+   "4": [
+    "A hunt rides across a winter sky at noon, silent, with glittering harness."
+   ]
+  },
+  "hag": {
+   "1": [
+    "A smell of brine, rot and sweet herbs on the wind.",
+    "A fisher's net hangs in a tree with a child's shoe in it."
+   ],
+   "2": [
+    "Fresh sea-wrack and tiny bones laid on a doorstep.",
+    "The old woman at the market watches the party too long, and smiles with too many teeth."
+   ],
+   "3": [
+    "A coven's chant carried on the fog, three voices in an uneven round.",
+    "Dreams of a sinking ship, the same one, in every sleeper."
+   ],
+   "4": [
+    "A trusted friend speaks in a voice that does not match their face."
+   ]
+  },
+  "deep_thing": {
+   "1": [
+    "Everyone dreams of dark water the same night.",
+    "A taste of copper in the mouth on waking."
+   ],
+   "2": [
+    "A faint whisper in pipes, sea-chests and the bilge, in no language.",
+    "A headache that grows toward one quarter and eases when facing away."
+   ],
+   "3": [
+    "A thrall's blank smile and a message that is not theirs.",
+    "Lamps burn dim, as if the light were being pulled out."
+   ],
+   "4": [
+    "A chorus of people repeat the same sentence in the same flat voice, unaware."
+   ]
+  },
+  "underdark": {
+   "1": [
+    "A faint draught out of the rock, smelling of damp stone and old blood.",
+    "Pebbles tick down a wall in the dark."
+   ],
+   "2": [
+    "Strange pale scratches on the tunnel walls at shoulder height.",
+    "The torches burn low and green."
+   ],
+   "3": [
+    "A whispering in the tunnel ahead, then silence, then footsteps behind.",
+    "Dusty trails lead into a crack too narrow for a person."
+   ],
+   "4": [
+    "The ground itself quivers; a section of tunnel simply isn't there when the torches pass."
+   ]
+  },
+  "fiend": {
+   "1": [
+    "A faint smell of sulphur, quickly gone.",
+    "A warm draught on a cold night."
+   ],
+   "2": [
+    "Candle flames gutter and re-light a shade too bright.",
+    "Animals refuse to enter the room."
+   ],
+   "3": [
+    "Someone's name is whispered in a voice that sounds like a relative.",
+    "Shadows cast two ways in the same lantern."
+   ],
+   "4": [
+    "Footprints of burnt ash cross the floor in daylight and end at a sleeping child's bed."
+   ]
+  },
+  "celestial": {
+   "1": [
+    "A sudden unseasonal warmth, and a faint sound of bells.",
+    "A dove lands on the rail and does not leave."
+   ],
+   "2": [
+    "Gold light at the edge of the cloud without a sun to cast it.",
+    "A clear sweet note held in the air; everyone feels quieter."
+   ],
+   "3": [
+    "Candles light themselves.",
+    "The sick sleep without pain."
+   ],
+   "4": [
+    "A figure of light stands on the water; the waves lie down around it."
+   ]
+  },
+  "construct": {
+   "1": [
+    "A grinding click from within the walls, regular as a clock.",
+    "Fresh rust-dust on the floor."
+   ],
+   "2": [
+    "Dust is brushed from a doorway in a straight line.",
+    "A statue's head has turned a few degrees since last time."
+   ],
+   "3": [
+    "Footsteps, perfectly even, in the corridor above.",
+    "Doors that were locked are open, and their hinges are oiled."
+   ],
+   "4": [
+    "Every statue in the hall stands facing the door."
+   ]
+  },
+  "beast": {
+   "1": [
+    "The birds fall silent in the nearest trees.",
+    "Fresh tracks, deep, in damp ground.",
+    "Scat, still warm, on the path."
+   ],
+   "2": [
+    "A flock lifts from the field all at once.",
+    "Insects in the thicket go quiet in a wave.",
+    "A carcass dragged half out of sight."
+   ],
+   "3": [
+    "Claw marks gouged at head height on a tree.",
+    "The horses won't go forward and roll their eyes."
+   ],
+   "4": [
+    "Every animal in sight is facing the same direction, perfectly still."
+   ]
+  },
+  "raider": {
+   "1": [
+    "A thin plume of smoke rises where no one lives.",
+    "A traveller says he saw a party of armed men in the woods."
+   ],
+   "2": [
+    "A signal fire on the ridge, quickly put out.",
+    "Hoofprints, many, going one way, fresh."
+   ],
+   "3": [
+    "A watch-post found empty with the lantern still lit.",
+    "The market is quietly closing early."
+   ],
+   "4": [
+    "The road ahead is packed with abandoned carts and there is no one in sight."
+   ]
+  },
+  "dragon": {
+   "1": [
+    "A hot, dry wind from the same quarter, smelling of cinders or ozone.",
+    "Livestock bolt for the edges of the pasture."
+   ],
+   "2": [
+    "A shadow crosses the field and no bird is above it.",
+    "The ground in a ravine is scorched in a long clean line."
+   ],
+   "3": [
+    "All the birds leave the valley in one night.",
+    "A farmer says that his flock was fewer by thirty, and he saw no tracks."
+   ],
+   "4": [
+    "A vast shape between the cloud and the sun; everyone's shadow goes cold."
+   ]
+  },
+  "giant": {
+   "1": [
+    "The ground thrums, once, like a distant drum.",
+    "A tree, snapped at the top, in a place no storm touched."
+   ],
+   "2": [
+    "Boulders sit in a streambed where there were none.",
+    "A shepherd says the hill was walking."
+   ],
+   "3": [
+    "Footprints three feet long press into the mud.",
+    "Livestock missing in whole flocks."
+   ],
+   "4": [
+    "The road crosses a fresh crater the shape of a fist."
+   ]
+  },
+  "swamp": {
+   "1": [
+    "Bubbles break in the black water, in a slow line.",
+    "The frogs fall silent in a wave."
+   ],
+   "2": [
+    "A rank smell of rot and warm mud.",
+    "A ripple moves against the wind."
+   ],
+   "3": [
+    "Reeds crush in a wide path toward the boat.",
+    "A sound like a log scraping the hull, then nothing."
+   ],
+   "4": [
+    "The whole surface of the bog trembles like the skin of a drum."
+   ]
+  },
+  "earth": {
+   "1": [
+    "A faint tremor, and pebbles shift on a ledge.",
+    "A line of dust trickles down a wall."
+   ],
+   "2": [
+    "The ground heaves under a patch of field.",
+    "Cracks open in a mine-timber with a dry crack."
+   ],
+   "3": [
+    "A mound moves along the surface like a wave.",
+    "Sinkholes appear in the road overnight."
+   ],
+   "4": [
+    "The earth opens and swallows the road for twenty paces."
+   ]
+  },
+  "fire": {
+   "1": [
+    "The air smells of hot stone and the metal is warm to the hand.",
+    "Heat shimmer where there is no sun."
+   ],
+   "2": [
+    "Cinders drift on a cold wind.",
+    "Water in barrels tastes of ash."
+   ],
+   "3": [
+    "Small fires spring up on dry grass without a spark.",
+    "A glow behind the ridge, wrong for the hour."
+   ],
+   "4": [
+    "A wall of heat pours down the hillside and the rain turns to steam."
+   ]
+  },
+  "air": {
+   "1": [
+    "A draught that smells of nothing, moving against the wind.",
+    "A thin whistling in empty rooms."
+   ],
+   "2": [
+    "Papers lift and settle without cause.",
+    "Dust devils walk the road at evening."
+   ],
+   "3": [
+    "A pressure on the ears, a held-breath hush.",
+    "A door slams in a house where all the windows are closed."
+   ],
+   "4": [
+    "Footprints form in the dust by themselves, one at a time, leading to someone."
+   ]
+  },
+  "ooze": {
+   "1": [
+    "A trail of slime across a flagstone, shining wet.",
+    "A damp patch with a sour smell."
+   ],
+   "2": [
+    "Small bones, picked clean, in a heap.",
+    "A pale smear on the wall at ankle height."
+   ],
+   "3": [
+    "The floor of the next room is slightly too clean.",
+    "A faint slow drip that doesn't stop."
+   ],
+   "4": [
+    "The corridor ahead is perfectly clear, bright, empty, and every doorway is licked clean."
+   ]
+  },
+  "plant": {
+   "1": [
+    "The wood is very still; the leaves do not rustle.",
+    "The branches overhead seem closer together than yesterday."
+   ],
+   "2": [
+    "A path that was clear is now overgrown.",
+    "A tree-root lies across the way where none did."
+   ],
+   "3": [
+    "Vines creep across the road during the night.",
+    "Mushrooms form a ring around the camp."
+   ],
+   "4": [
+    "The forest edge has moved a hundred paces toward the village."
+   ]
+  },
+  "folk": {
+   "1": [
+    "The market is a little quieter than usual.",
+    "A stranger asks too many questions."
+   ],
+   "2": [
+    "Doors are barred early.",
+    "The watch is doubled with no explanation."
+   ],
+   "3": [
+    "Crowds gather at the quay, whispering.",
+    "Notices are posted overnight."
+   ],
+   "4": [
+    "The town is empty, tables laid, food still warm."
+   ]
+  },
+  "ritual": {
+   "1": [
+    "A thin chant carried on the night wind.",
+    "Fresh wax and a smear of dark chalk on a flagstone."
+   ],
+   "2": [
+    "Candle ends and fresh blood-drops on a ruined altar.",
+    "A rowboat missing, and the owner says he lent it for coin."
+   ],
+   "3": [
+    "Lights in the ruin that shouldn't be there.",
+    "The ground hums under the feet in the same cadence as a drum."
+   ],
+   "4": [
+    "The sky above the island is a perfect circle of darkness, in the middle of the day."
+   ]
+  },
+  "song": {
+   "1": [
+    "A far-off sweet singing on the wind, one voice, then none.",
+    "Gulls leave the rocks in a body."
+   ],
+   "2": [
+    "The singing rises and falls with the tide; it seems closer each hour.",
+    "A watchman reports that he stared at nothing for a long time."
+   ],
+   "3": [
+    "Half the crew turn their heads in the same direction.",
+    "A hand reaches for the rail and has to be pulled back."
+   ],
+   "4": [
+    "Everyone aboard hums the same tune without knowing it."
+   ]
+  },
+  "swarm": {
+   "1": [
+    "A buzzing, steady and growing."
+   ],
+   "2": [
+    "A black haze on the horizon."
+   ],
+   "3": [
+    "Windows are smeared dark."
+   ],
+   "4": [
+    "The sky goes dark with wings."
+   ]
+  }
+ },
+ "omen_odd_suffix": {
+  "2": "(wrong for the hour)",
+  "3": "(wrong for the hour and the place)"
+ },
+ "commonness": {
+  "formula": "1 / (1 + CR)^0.7",
+  "legendary_cr": 17,
+  "legendary_mult": 0.1
+ },
+ "rest_map": {
+  "ship_at_sea": "ship_sea",
+  "ship_anchor": "harbor",
+  "port_room": "town",
+  "wilderness": "coast",
+  "ruin": "ruin"
+ }
+}

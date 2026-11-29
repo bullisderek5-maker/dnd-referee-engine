@@ -1,0 +1,17 @@
+{
+ "schema": "dnd-campaign-def/1",
+ "id": "demo",
+ "title": "A Quiet Harbor",
+ "world": "demo",
+ "ruleset": "2024",
+ "template": "oneshot",
+ "status": "ready",
+ "oneshot": true,
+ "modules": [],
+ "profiles": {
+  "relationship": null
+ },
+ "party": [],
+ "start_state": null,
+ "created": "2026-11-28T18:45:21"
+}

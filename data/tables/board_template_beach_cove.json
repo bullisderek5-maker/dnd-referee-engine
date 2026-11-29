@@ -1,0 +1,61 @@
+{
+ "name": "beach_cove",
+ "description": "A sheltered cove: deep water and surf to the north with reefs at both mouths, wet sand, boulders on each arm, tide pools to the east, a driftwood fire on the beach, dry grass along the foot of a cliff.",
+ "size": [
+  26,
+  13
+ ],
+ "rows": [
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ",,,,R,,,,,,,,,,,,,,,,,,,,,",
+  ",,RR,,,,,,,,,,,,,,,,,,RR,,",
+  "..........................",
+  ".B..............d.......B.",
+  "..B.........^..........B..",
+  "........dd............B...",
+  ".....................ttt..",
+  "''''''''''''''''''''''''''",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "legend": {
+  "~": {
+   "feat": "deep_water"
+  },
+  ",": {
+   "feat": "shoal"
+  },
+  "C": {
+   "feat": "cliff"
+  },
+  "'": {
+   "feat": "grass"
+  },
+  "R": {
+   "feat": "reef"
+  },
+  "B": {
+   "feat": "boulder"
+  },
+  "t": {
+   "feat": "tide_pool"
+  },
+  "^": {
+   "feat": "fire"
+  },
+  "d": {
+   "feat": "driftwood"
+  }
+ },
+ "extras": [],
+ "lighting": "bright",
+ "keywords": [
+  "beach",
+  "cove",
+  "shore",
+  "coast",
+  "tide"
+ ]
+}

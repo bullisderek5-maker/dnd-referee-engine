@@ -1,0 +1,95 @@
+{
+ "_comment": "FB-135 GENERIC SECURITY PROFILE (fallback for any campaign without its own): open wilds, a town, private homes, an inn, a guarded keep, a temple, a hostile lair. Give a campaign its own security.json to replace it.",
+ "currency": "gp",
+ "night_strict": true,
+ "value_tiers_gp": {
+  "low": 5,
+  "high": 100
+ },
+ "zones": {
+  "wilds": {
+   "name": "open country and roads",
+   "aliases": [
+    "the road",
+    "the wilds"
+   ],
+   "tier": 0,
+   "authority": null,
+   "jail": null,
+   "crowd": "frontier"
+  },
+  "town_public": {
+   "name": "town streets, markets and common rooms",
+   "aliases": [
+    "the town",
+    "the market",
+    "the inn"
+   ],
+   "tier": 0,
+   "authority": "town watch",
+   "jail": "the lockup",
+   "roster": "tavern",
+   "crowd": "town"
+  },
+  "private_home": {
+   "name": "private homes and back rooms",
+   "aliases": [
+    "a house",
+    "a back room"
+   ],
+   "tier": 3,
+   "authority": "owner",
+   "jail": "the lockup",
+   "roster": "house",
+   "crowd": "town"
+  },
+  "checkpoint": {
+   "name": "a gate or checkpoint",
+   "aliases": [
+    "the gate",
+    "a checkpoint"
+   ],
+   "tier": 2,
+   "authority": "the guard",
+   "jail": "the guardhouse",
+   "roster": "checkpoint",
+   "crowd": "town"
+  },
+  "keep": {
+   "name": "a lord's keep or guarded hall",
+   "aliases": [
+    "the keep",
+    "the lord's hall"
+   ],
+   "tier": 4,
+   "authority": "household guard",
+   "jail": "the keep's cells",
+   "roster": "estate",
+   "crowd": "town"
+  },
+  "temple": {
+   "name": "temples and shrines",
+   "aliases": [
+    "a temple",
+    "a shrine"
+   ],
+   "tier": 3,
+   "authority": "priests",
+   "jail": null,
+   "m_bonus": 1,
+   "roster": "temple",
+   "crowd": "sanctuary"
+  },
+  "lair": {
+   "name": "a lair, ruin or enemy camp",
+   "aliases": [
+    "the lair",
+    "an enemy camp"
+   ],
+   "tier": 5,
+   "authority": null,
+   "jail": null,
+   "roster": "camp"
+  }
+ }
+}

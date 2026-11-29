@@ -1,0 +1,1072 @@
+{
+ "_comment": "EDITABLE intent lexicon. Each rule maps phrases/regexes to a MOVE id in moves.json. weight = how strongly a match indicates the move (0-1). requires = parameters the engine needs before it can resolve it. tags = action tags added when the rule matches (threat, theft, flattery, violence, stealth, noise, magic, bribery, insult ...).",
+ "rules": [
+  {
+   "move": "persuasion",
+   "weight": 0.9,
+   "any": [
+    "persuade",
+    "convince",
+    "talk him into",
+    "talk her into",
+    "talk them into",
+    "talk it into",
+    "negotiate",
+    "reason with",
+    "plead with",
+    "appeal to",
+    "haggle",
+    "barter",
+    "bargain",
+    "smooth talk",
+    "sweet talk",
+    "try to talk",
+    "ask nicely",
+    "make my case"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": [
+    "social"
+   ]
+  },
+  {
+   "move": "persuasion",
+   "weight": 0.88,
+   "regex": [
+    "\\btalk (?:[a-z]+ ){0,3}into\\b"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": [
+    "social"
+   ]
+  },
+  {
+   "move": "persuasion",
+   "weight": 0.7,
+   "any": [
+    "flatter",
+    "compliment",
+    "praise",
+    "slip him a coin",
+    "slip her a coin",
+    "bribe",
+    "offer coin",
+    "offer gold",
+    "offer him",
+    "offer her",
+    "sweeten the deal"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": [
+    "social"
+   ]
+  },
+  {
+   "move": "persuasion",
+   "weight": 0.5,
+   "regex": [
+    "\\bplead\\b",
+    "\\bbeg\\b",
+    "\\bgive (?:him|her|them) a (?:good )?reason\\b"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": [
+    "social"
+   ]
+  },
+  {
+   "move": "intimidation",
+   "weight": 0.9,
+   "any": [
+    "threaten",
+    "intimidate",
+    "scare",
+    "growl",
+    "snarl",
+    "menace",
+    "loom over",
+    "bully",
+    "make him afraid",
+    "make her afraid",
+    "stare him down",
+    "stare her down",
+    "glare at",
+    "scowl at",
+    "bare my teeth",
+    "frighten",
+    "shout at",
+    "roar at"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": [
+    "threat"
+   ]
+  },
+  {
+   "move": "deception",
+   "weight": 0.9,
+   "any": [
+    "lie to",
+    "lie about",
+    "bluff",
+    "deceive",
+    "trick him",
+    "trick her",
+    "fib",
+    "con him",
+    "con her",
+    "pretend to be",
+    "pass myself off",
+    "feign",
+    "i claim",
+    "tell him i am",
+    "tell her i am"
+   ],
+   "requires": [],
+   "tags": [
+    "deception"
+   ]
+  },
+  {
+   "move": "performance",
+   "weight": 0.85,
+   "any": [
+    "perform",
+    "sing",
+    "dance",
+    "juggle",
+    "play my lyre",
+    "play the lyre",
+    "play my flute",
+    "entertain",
+    "put on a show",
+    "tell a story to the crowd"
+   ],
+   "requires": [],
+   "tags": [
+    "social"
+   ]
+  },
+  {
+   "move": "insight",
+   "weight": 0.85,
+   "any": [
+    "read him",
+    "read her",
+    "read them",
+    "is he lying",
+    "is she lying",
+    "sense motive",
+    "can i tell if",
+    "get a read",
+    "size him up",
+    "size her up",
+    "do i believe"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": []
+  },
+  {
+   "move": "stealth",
+   "weight": 0.9,
+   "any": [
+    "sneak",
+    "creep",
+    "tiptoe",
+    "stay hidden",
+    "slip past",
+    "move quietly",
+    "move silently",
+    "stay quiet",
+    "shadow him",
+    "shadow her",
+    "follow quietly"
+   ],
+   "requires": [],
+   "tags": [
+    "stealth"
+   ]
+  },
+  {
+   "move": "hide",
+   "weight": 0.85,
+   "any": [
+    "i hide",
+    "hide behind",
+    "hide in",
+    "duck behind",
+    "take cover behind",
+    "duck out of sight"
+   ],
+   "requires": [],
+   "tags": [
+    "stealth"
+   ]
+  },
+  {
+   "move": "sleight_of_hand",
+   "weight": 0.9,
+   "any": [
+    "pick pocket",
+    "pickpocket",
+    "pick his pocket",
+    "pick her pocket",
+    "palm the",
+    "swipe the",
+    "lift the purse",
+    "steal from",
+    "slip it into my",
+    "cut the purse",
+    "pocket the",
+    "swipe his",
+    "swipe her",
+    "steal his",
+    "steal her",
+    "steal the"
+   ],
+   "requires": [],
+   "tags": [
+    "theft"
+   ],
+   "regex": [
+    "pick (?:[a-z]+'s |the [a-z]+'s |his |her |their |my )?pockets?\\b",
+    "\\blift (?:his|her|their|the [a-z]+'s) (?:purse|coin|wallet|key|keys)"
+   ]
+  },
+  {
+   "move": "investigation",
+   "weight": 0.75,
+   "any": [
+    "investigate",
+    "search for clues",
+    "look for traps",
+    "examine",
+    "deduce",
+    "look for secret",
+    "search the room",
+    "search for",
+    "look through",
+    "go through the",
+    "inspect"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "search",
+   "weight": 0.6,
+   "any": [
+    "search",
+    "look around",
+    "look for"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "perception",
+   "weight": 0.8,
+   "any": [
+    "listen at",
+    "listen for",
+    "keep watch",
+    "keep an eye out",
+    "spot",
+    "notice",
+    "peek",
+    "look out for",
+    "scan the",
+    "do i see",
+    "do i hear",
+    "do i smell"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "survival",
+   "weight": 0.85,
+   "any": [
+    "track",
+    "follow the tracks",
+    "forage",
+    "navigate",
+    "find the trail",
+    "read the trail",
+    "find a safe route",
+    "scout a route"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "athletics",
+   "weight": 0.9,
+   "any": [
+    "climb",
+    "jump",
+    "swim",
+    "force the door",
+    "break down the door",
+    "bash the door",
+    "lift the",
+    "heave",
+    "wrestle",
+    "haul myself",
+    "leap across",
+    "push the boulder",
+    "shoulder the door"
+   ],
+   "requires": [],
+   "tags": [
+    "noise"
+   ]
+  },
+  {
+   "move": "acrobatics",
+   "weight": 0.85,
+   "any": [
+    "tumble",
+    "balance",
+    "flip",
+    "somersault",
+    "roll under",
+    "dive through",
+    "walk the beam",
+    "cartwheel"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "medicine",
+   "weight": 0.85,
+   "any": [
+    "stabilize",
+    "stabilise",
+    "treat the wound",
+    "bandage",
+    "first aid",
+    "diagnose",
+    "patch him up",
+    "patch her up"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": []
+  },
+  {
+   "move": "animal_handling",
+   "weight": 0.85,
+   "any": [
+    "calm the horse",
+    "calm the dog",
+    "soothe the",
+    "tame",
+    "handle the horse",
+    "ride the",
+    "pet the",
+    "befriend the wolf"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "arcana",
+   "weight": 0.8,
+   "any": [
+    "identify the magic",
+    "recognize the spell",
+    "magic lore",
+    "what kind of magic",
+    "detect the enchantment",
+    "study the glyph",
+    "study the sigil"
+   ],
+   "requires": [],
+   "tags": [
+    "magic"
+   ]
+  },
+  {
+   "move": "history",
+   "weight": 0.8,
+   "any": [
+    "recall the history",
+    "do i know about",
+    "remember the history",
+    "what do i know about the history",
+    "know any legend"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "nature",
+   "weight": 0.8,
+   "any": [
+    "identify the plant",
+    "identify the animal",
+    "nature lore",
+    "what creature made",
+    "weather sign"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "religion",
+   "weight": 0.8,
+   "any": [
+    "holy symbol",
+    "recognize the god",
+    "religious",
+    "what god",
+    "recall the rites"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "attack",
+   "weight": 0.9,
+   "regex": [
+    "\\b(?:i |we )?(?:attack|swing|hit|strike|stab|slash|shoot|cleave|hack|smash|bash|punch|kick|stab|fire at|throw (?:a |my |the )?(?:handaxe|axe|dagger|javelin|spear)|hurl)\\b"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": [
+    "violence"
+   ]
+  },
+  {
+   "move": "rage",
+   "weight": 0.97,
+   "regex": [
+    "\\b(?:i |sample_a )?(?:rage|go berserk|fly into a rage|enter (?:my )?rage|start (?:my )?rage)\\b"
+   ],
+   "requires": [],
+   "tags": [
+    "violence",
+    "noise"
+   ]
+  },
+  {
+   "move": "reckless_attack",
+   "weight": 0.9,
+   "any": [
+    "reckless",
+    "recklessly",
+    "all out",
+    "wild swing",
+    "throw caution to the wind"
+   ],
+   "requires": [],
+   "tags": [
+    "violence"
+   ]
+  },
+  {
+   "move": "grapple",
+   "weight": 0.95,
+   "any": [
+    "grapple",
+    "grab him",
+    "grab her",
+    "grab the",
+    "seize",
+    "tackle",
+    "hold him down",
+    "hold her down",
+    "pin him",
+    "pin her"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": [
+    "violence"
+   ]
+  },
+  {
+   "move": "shove",
+   "weight": 0.95,
+   "any": [
+    "shove",
+    "knock him down",
+    "knock her down",
+    "knock it down",
+    "trip him",
+    "trip her",
+    "bull rush",
+    "push him",
+    "push her",
+    "push the goblin",
+    "push the kobold",
+    "send him sprawling"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": [
+    "violence"
+   ]
+  },
+  {
+   "move": "escape_grapple",
+   "weight": 0.9,
+   "any": [
+    "break free",
+    "escape the grapple",
+    "struggle free",
+    "wriggle free",
+    "twist out of"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "dodge",
+   "weight": 0.9,
+   "any": [
+    "dodge",
+    "defensive stance",
+    "turtle up",
+    "guard myself"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "dash",
+   "weight": 0.9,
+   "any": [
+    "dash",
+    "sprint",
+    "run for it",
+    "run to",
+    "run toward",
+    "run away",
+    "flee"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "disengage",
+   "weight": 0.9,
+   "any": [
+    "disengage",
+    "back away carefully",
+    "retreat safely",
+    "fall back safely"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "help",
+   "weight": 0.85,
+   "any": [
+    "help him",
+    "help her",
+    "help sample_a",
+    "assist",
+    "lend a hand",
+    "distract the"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": []
+  },
+  {
+   "move": "ready",
+   "weight": 0.8,
+   "any": [
+    "ready an action",
+    "ready my",
+    "hold my action",
+    "wait for him to",
+    "if he moves i"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "faerie_fire",
+   "weight": 0.97,
+   "any": [
+    "faerie fire",
+    "paint them with light",
+    "light them up"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": [
+    "magic"
+   ]
+  },
+  {
+   "move": "enlarge_reduce",
+   "weight": 0.97,
+   "any": [
+    "enlarge",
+    "reduce",
+    "make him bigger",
+    "make me bigger",
+    "shrink him"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": [
+    "magic"
+   ]
+  },
+  {
+   "move": "thaumaturgy",
+   "weight": 0.97,
+   "any": [
+    "booming voice",
+    "thaumaturgy"
+   ],
+   "requires": [],
+   "tags": [
+    "magic",
+    "noise"
+   ]
+  },
+  {
+   "move": "druidcraft",
+   "weight": 0.97,
+   "any": [
+    "druidcraft"
+   ],
+   "requires": [],
+   "tags": [
+    "magic"
+   ]
+  },
+  {
+   "move": "fire_bolt",
+   "weight": 0.97,
+   "any": [
+    "fire bolt",
+    "firebolt"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": [
+    "magic",
+    "violence"
+   ]
+  },
+  {
+   "move": "grease",
+   "weight": 0.97,
+   "any": [
+    "cast grease",
+    "grease the",
+    "use grease"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": [
+    "magic"
+   ]
+  },
+  {
+   "move": "magic",
+   "weight": 0.7,
+   "regex": [
+    "\\bi (?:cast|use) (?:the )?([a-z' /]+?)(?: on| at| against|$|\\.|,)"
+   ],
+   "requires": [
+    "spell"
+   ],
+   "tags": [
+    "magic"
+   ]
+  },
+  {
+   "move": "influence",
+   "weight": 0.6,
+   "any": [
+    "talk to",
+    "speak with",
+    "speak to",
+    "chat with",
+    "ask him",
+    "ask her",
+    "ask the",
+    "ask about",
+    "converse"
+   ],
+   "requires": [],
+   "tags": [
+    "social"
+   ]
+  },
+  {
+   "move": "short_rest",
+   "weight": 0.97,
+   "any": [
+    "short rest",
+    "take a breather",
+    "catch my breath for an hour"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "long_rest",
+   "weight": 0.97,
+   "any": [
+    "long rest",
+    "camp for the night",
+    "sleep for the night",
+    "make camp and sleep",
+    "we sleep"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "utilize",
+   "weight": 0.5,
+   "any": [
+    "pull the lever",
+    "open the",
+    "turn the crank",
+    "use the",
+    "light the torch",
+    "draw my"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "stand_up",
+   "weight": 0.92,
+   "any": [
+    "stand up",
+    "get up",
+    "get back up",
+    "get back to my feet",
+    "rise to my feet"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "fly",
+   "weight": 0.9,
+   "any": [
+    "fly up",
+    "take flight",
+    "fly over",
+    "fly above",
+    "fly across",
+    "fly to",
+    "take to the air",
+    "i fly",
+    "soar"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "help",
+   "weight": 0.8,
+   "regex": [
+    "\\bhelp (?:[a-z]+ ){0,2}(?:with|open|lift|carry)\\b",
+    "\\bi help\\b"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "insight",
+   "weight": 0.85,
+   "any": [
+    "is it lying",
+    "is he lying",
+    "is she lying",
+    "are they lying",
+    "read the",
+    "read its",
+    "can i tell if it",
+    "does it seem to be lying"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": []
+  },
+  {
+   "move": "second_wind",
+   "weight": 0.97,
+   "any": [
+    "second wind"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "action_surge",
+   "weight": 0.97,
+   "any": [
+    "action surge"
+   ],
+   "requires": [],
+   "tags": []
+  },
+  {
+   "move": "shield",
+   "weight": 0.97,
+   "any": [
+    "cast shield",
+    "i cast shield",
+    "use shield",
+    "raise a shield of force"
+   ],
+   "requires": [],
+   "tags": [
+    "magic"
+   ]
+  },
+  {
+   "move": "hunters_mark",
+   "weight": 0.97,
+   "any": [
+    "hunter's mark",
+    "hunters mark",
+    "mark my quarry"
+   ],
+   "requires": [
+    "target"
+   ],
+   "tags": [
+    "magic"
+   ]
+  },
+  {
+   "move": "bless",
+   "weight": 0.97,
+   "any": [
+    "cast bless",
+    "i cast bless",
+    "bless the party",
+    "bless them"
+   ],
+   "requires": [],
+   "tags": [
+    "magic"
+   ]
+  }
+ ],
+ "tags": {
+  "insult": [
+   "insult",
+   "mock",
+   "sneer at",
+   "spit at",
+   "call him a",
+   "call her a",
+   "laugh at him",
+   "laugh at her",
+   "taunt",
+   "jeer"
+  ],
+  "flattery": [
+   "flatter",
+   "compliment",
+   "praise",
+   "admire",
+   "what a fine",
+   "such a clever",
+   "honoured to",
+   "great honour"
+  ],
+  "bribery": [
+   "bribe",
+   "pay him",
+   "pay her",
+   "slip him a coin",
+   "slip her a coin",
+   "offer coin",
+   "offer gold",
+   "offer money",
+   "offer silver",
+   "buy his silence",
+   "grease his palm",
+   "for a few coins"
+  ],
+  "theft": [
+   "steal",
+   "pickpocket",
+   "pick pocket",
+   "swipe",
+   "lift the purse",
+   "cut the purse",
+   "palm the",
+   "rob",
+   "loot the",
+   "snatch the"
+  ],
+  "threat": [
+   "threaten",
+   "or else",
+   "i'll kill",
+   "i will kill",
+   "i'll hurt",
+   "you'll regret",
+   "pay for this",
+   "draw my sword",
+   "draw my weapon",
+   "put my hand on my",
+   "growl",
+   "snarl"
+  ],
+  "violence": [
+   "attack",
+   "hit him",
+   "hit her",
+   "stab",
+   "slash",
+   "punch",
+   "kill",
+   "smash",
+   "swing my",
+   "shoot",
+   "strike him",
+   "strike her",
+   "cleave"
+  ],
+  "stealth": [
+   "sneak",
+   "creep",
+   "hide",
+   "tiptoe",
+   "slip past",
+   "quietly",
+   "in the shadows"
+  ],
+  "noise": [
+   "shout",
+   "yell",
+   "bang",
+   "kick the door",
+   "break down",
+   "blow the",
+   "scream",
+   "roar",
+   "bellow",
+   "smash the door"
+  ],
+  "magic": [
+   "cast ",
+   "spell",
+   "magic",
+   "arcane",
+   "faerie fire",
+   "enlarge",
+   "thaumaturgy",
+   "fire bolt"
+  ],
+  "deception": [
+   "lie",
+   "bluff",
+   "pretend",
+   "disguise",
+   "forge",
+   "claim to be"
+  ],
+  "social": [
+   "talk",
+   "ask",
+   "chat",
+   "greet",
+   "introduce",
+   "negotiate",
+   "persuade",
+   "convince"
+  ],
+  "travel": [
+   "travel",
+   "walk to",
+   "head to",
+   "ride to",
+   "march",
+   "make our way",
+   "set out",
+   "go to the"
+  ],
+  "shopping": [
+   "buy",
+   "sell",
+   "shop",
+   "purchase",
+   "haggle",
+   "browse the stalls"
+  ],
+  "exploring": [
+   "explore",
+   "search",
+   "look around",
+   "investigate",
+   "examine",
+   "wander"
+  ],
+  "rest": [
+   "rest",
+   "sleep",
+   "camp",
+   "take a break"
+  ],
+  "drink": [
+   "drink",
+   "ale",
+   "tavern",
+   "pub",
+   "toast",
+   "round of drinks"
+  ]
+ },
+ "known_spells": {
+  "faerie fire": "faerie_fire",
+  "enlarge": "enlarge_reduce",
+  "reduce": "enlarge_reduce",
+  "enlarge/reduce": "enlarge_reduce",
+  "thaumaturgy": "thaumaturgy",
+  "druidcraft": "druidcraft",
+  "fire bolt": "fire_bolt",
+  "firebolt": "fire_bolt",
+  "guidance": "guidance",
+  "mending": "mending",
+  "grease": "grease",
+  "cure wounds": "cure_wounds",
+  "shield": "shield",
+  "hunter's mark": "hunters_mark",
+  "hunters mark": "hunters_mark",
+  "bless": "bless"
+ }
+}

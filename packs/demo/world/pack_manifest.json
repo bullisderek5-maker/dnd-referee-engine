@@ -1,0 +1,57 @@
+{
+ "schema": "dnd-world-pack/1",
+ "id": "demo",
+ "title": "A Quiet Harbor",
+ "status": "ready",
+ "template": "oneshot",
+ "ruleset": {
+  "edition": "2024",
+  "monster_source": "monsters_2024",
+  "toggles_file": "rules_toggles.json"
+ },
+ "level_band": {
+  "min": 1,
+  "max": 5
+ },
+ "files": {
+  "calendar": "calendar.json",
+  "dialects": "dialects.json",
+  "terms": "terms.json",
+  "regions": "regions.json",
+  "locations": "locations.json",
+  "factions": "factions.json",
+  "cast": "cast.json",
+  "voices": "voices.json",
+  "knowledge": "knowledge.json",
+  "bestiary": "bestiary.json",
+  "clocks": "clocks.json",
+  "loot": "loot.json",
+  "tone": "tone.json",
+  "rules_toggles": "rules_toggles.json",
+  "relationship_profile": "relationship_profile.json",
+  "maps": "maps/",
+  "lore": "lore/",
+  "encounter_tables": "encounter_tables/",
+  "rumors_and_events": "rumors_and_events/",
+  "narrator_addendum": "narrator_addendum.md",
+  "provenance": "provenance.jsonl",
+  "timeline": "timeline.json",
+  "world_eras": "world_eras.json",
+  "mood": "mood.json",
+  "companions": "companions.json",
+  "companion_template": "companion_template.json"
+ },
+ "required_to_open": [
+  "calendar",
+  "regions",
+  "tone",
+  "rules_toggles"
+ ],
+ "sources": [],
+ "content_flags": {
+  "adults_only": false,
+  "horror_level": "standard",
+  "romance": "off"
+ },
+ "created": "2026-11-28T18:45:21"
+}

@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Editor / OS cruft
+._*
+.DS_Store
+*.bak
+*.bak-*
+*.prelevel-*
+
+# ---- Generated runtime / play state (never commit) ----
+# The engine writes campaign state, saves, logs and backups at runtime. These are per-table,
+# not source. A fresh clone regenerates them. Keep the authored packs under packs/, ignore state.
+/active_scope.json
+/campaign.json
+/audit_log.jsonl
+/backups/
+/events/
+/logs/
+/reports/
+/saves/
+/world/
+data/active_scope.json
+data/campaign.json
+data/audit_log.jsonl
+data/backups/
+data/events/snaps/
+data/events/warm/
+data/selftest/
+
+# Rebuilt bestiary (regenerated from data/open5e/ on first use)
+data/monsters_2024.json
+
+# Private / local overrides (point env vars at these; never commit real PCs or credentials)
+pcs/characters/*
+pcs/players/*
+!pcs/characters/.gitkeep
+!pcs/players/.gitkeep
+house_rules/*.md
+!house_rules/README.md
+integrations/*
+!integrations/.gitkeep
+.env
+*_dm_only/
+_dm_only/
+
+# Generated per-campaign world state (scopes, backups, events) — created at runtime
+data/world/
+data/events/
+data/selftest/
+data/backups/
+packs/*/saves/

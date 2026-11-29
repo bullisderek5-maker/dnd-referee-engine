@@ -1,0 +1,806 @@
+{
+ "_comment": "NPC template library (editable). Each template points at an OFFICIAL 2024 stat block (monsters_2024.json) except where derived=true. Hydration rolls HP (hit dice), equipment, coin and a quirk once from a seeded RNG and stores them.",
+ "commoner": {
+  "base": "Commoner",
+  "label": "Commoner",
+  "lean": -2,
+  "attitude": "neutral",
+  "agenda": "keep their head down and get through the day",
+  "weapons": [
+   [
+    "club",
+    3
+   ],
+   [
+    "dagger",
+    1
+   ],
+   [
+    "quarterstaff",
+    1
+   ],
+   [
+    null,
+    3
+   ]
+  ],
+  "gear": [
+   [
+    "worn tools",
+    3
+   ],
+   [
+    "a market basket",
+    2
+   ],
+   [
+    "a lantern",
+    1
+   ],
+   [
+    "a walking stick",
+    2
+   ]
+  ],
+  "coin": "2d6 sp",
+  "quirks": [
+   "hums off-key",
+   "never meets your eye",
+   "talks too loudly",
+   "chews a straw",
+   "fidgets with a button",
+   "swears by a minor saint"
+  ],
+  "triggers": [
+   {
+    "id": "flees_violence",
+    "when": {
+     "tags": [
+      "violence",
+      "threat"
+     ]
+    },
+    "odds": 0.7,
+    "effect": {
+     "mood_shift": -1,
+     "note": "bolts for the door"
+    }
+   }
+  ]
+ },
+ "guard": {
+  "base": "Guard",
+  "label": "Guard",
+  "lean": 1,
+  "attitude": "neutral",
+  "agenda": "keep the peace on their watch and avoid paperwork",
+  "weapons": [
+   [
+    "spear",
+    4
+   ],
+   [
+    "shortsword",
+    1
+   ]
+  ],
+  "gear": [
+   [
+    "a brass whistle",
+    2
+   ],
+   [
+    "a watch lantern",
+    2
+   ],
+   [
+    "a ring of keys",
+    1
+   ],
+   [
+    "a pair of manacles",
+    2
+   ]
+  ],
+  "coin": "1d6 sp",
+  "quirks": [
+   "has strong opinions about the captain",
+   "bored and chatty",
+   "by-the-book",
+   "owes money to the innkeeper",
+   "sharp eyed for pickpockets"
+  ],
+  "triggers": [
+   {
+    "id": "theft_seen",
+    "when": {
+     "tags": [
+      "theft"
+     ]
+    },
+    "odds": 0.85,
+    "effect": {
+     "alert": 1,
+     "note": "raises the hue and cry"
+    }
+   },
+   {
+    "id": "bribed",
+    "when": {
+     "tags": [
+      "bribery"
+     ]
+    },
+    "odds": 0.4,
+    "effect": {
+     "mood_shift": 0,
+     "note": "looks the other way"
+    }
+   }
+  ]
+ },
+ "scout": {
+  "base": "Scout",
+  "label": "Scout",
+  "lean": 0,
+  "attitude": "neutral",
+  "agenda": "watch, report, and avoid a straight fight",
+  "weapons": [
+   [
+    "shortsword",
+    2
+   ],
+   [
+    "longbow",
+    2
+   ]
+  ],
+  "gear": [
+   [
+    "a spyglass",
+    1
+   ],
+   [
+    "a map case",
+    2
+   ],
+   [
+    "snares",
+    2
+   ],
+   [
+    "dried rations",
+    3
+   ]
+  ],
+  "coin": "2d6 sp",
+  "quirks": [
+   "reads tracks aloud",
+   "never sits with their back to a door",
+   "carves a mark on every tree"
+  ],
+  "triggers": [
+   {
+    "id": "spotted",
+    "when": {
+     "tags": [
+      "noise",
+      "magic"
+     ]
+    },
+    "odds": 0.5,
+    "effect": {
+     "note": "notices and slips away to report"
+    }
+   }
+  ]
+ },
+ "bandit": {
+  "base": "Bandit",
+  "label": "Bandit",
+  "lean": 0,
+  "attitude": "unfriendly",
+  "agenda": "take what they can and keep their share",
+  "weapons": [
+   [
+    "scimitar",
+    3
+   ],
+   [
+    "dagger",
+    1
+   ],
+   [
+    "light_crossbow",
+    2
+   ]
+  ],
+  "gear": [
+   [
+    "loaded dice",
+    1
+   ],
+   [
+    "a stolen ring",
+    1
+   ],
+   [
+    "a rope and hook",
+    2
+   ],
+   [
+    "a flask of cheap spirits",
+    3
+   ]
+  ],
+  "coin": "3d6 sp",
+  "quirks": [
+   "gambles compulsively",
+   "wears a dead man's boots",
+   "sings to calm nerves",
+   "missing two fingers"
+  ],
+  "triggers": [
+   {
+    "id": "insulted",
+    "when": {
+     "tags": [
+      "insult",
+      "threat"
+     ],
+     "mood_at_least": "STEADY"
+    },
+    "odds": 0.6,
+    "effect": {
+     "fight": true
+    }
+   },
+   {
+    "id": "paid",
+    "when": {
+     "tags": [
+      "bribery"
+     ]
+    },
+    "odds": 0.55,
+    "effect": {
+     "mood_shift": -1,
+     "note": "pockets it and backs off"
+    }
+   }
+  ]
+ },
+ "priest": {
+  "base": "Priest",
+  "label": "Priest",
+  "lean": 1,
+  "attitude": "friendly",
+  "agenda": "tend the flock and quietly grow the temple's influence",
+  "weapons": [
+   [
+    "mace",
+    1
+   ]
+  ],
+  "gear": [
+   [
+    "a holy symbol",
+    4
+   ],
+   [
+    "a prayer book",
+    3
+   ],
+   [
+    "a vial of holy water",
+    1
+   ],
+   [
+    "a healer's satchel",
+    2
+   ]
+  ],
+  "coin": "2d10 sp",
+  "quirks": [
+   "quotes scripture at odd moments",
+   "secretly doubts",
+   "soft spot for strays",
+   "keeps a ledger of donations"
+  ],
+  "triggers": [
+   {
+    "id": "blasphemy",
+    "when": {
+     "tags": [
+      "insult",
+      "violence"
+     ]
+    },
+    "odds": 0.8,
+    "effect": {
+     "mood_shift": -1,
+     "note": "calls for the faithful"
+    }
+   }
+  ]
+ },
+ "noble": {
+  "base": "Noble",
+  "label": "Noble",
+  "lean": 0,
+  "attitude": "neutral",
+  "agenda": "protect their house's name and extract favours",
+  "weapons": [
+   [
+    "rapier",
+    1
+   ]
+  ],
+  "gear": [
+   [
+    "a signet ring",
+    4
+   ],
+   [
+    "a perfumed handkerchief",
+    2
+   ],
+   [
+    "a sealed letter",
+    1
+   ],
+   [
+    "fine boots",
+    3
+   ]
+  ],
+  "coin": "4d6 gp",
+  "quirks": [
+   "condescending",
+   "gossip-hungry",
+   "terrified of scandal",
+   "generous to the charming"
+  ],
+  "triggers": [
+   {
+    "id": "flattered",
+    "when": {
+     "tags": [
+      "flattery"
+     ]
+    },
+    "odds": 0.6,
+    "effect": {
+     "attitude_step": 1,
+     "note": "warms noticeably"
+    }
+   },
+   {
+    "id": "insulted",
+    "when": {
+     "tags": [
+      "insult"
+     ]
+    },
+    "odds": 0.7,
+    "effect": {
+     "attitude_step": -1
+    }
+   }
+  ]
+ },
+ "mage_apprentice": {
+  "base": "Commoner",
+  "derived": true,
+  "overlay": {
+   "abilities": {
+    "int": 14
+   },
+   "spellcasting": "cantrips Fire Bolt-like flair: NEEDS_DM_RULING for specific spells",
+   "hp_bonus": 2
+  },
+  "label": "Mage apprentice",
+  "lean": -1,
+  "attitude": "friendly",
+  "agenda": "prove themselves and learn one more spell",
+  "source_note": "DERIVED (not an official stat block): Commoner chassis with INT 14; spells are adjudicated by the DM.",
+  "weapons": [
+   [
+    "quarterstaff",
+    2
+   ],
+   [
+    "dagger",
+    1
+   ]
+  ],
+  "gear": [
+   [
+    "a spellbook with ink stains",
+    4
+   ],
+   [
+    "a scroll case",
+    2
+   ],
+   [
+    "a satchel of components",
+    3
+   ],
+   [
+    "a candle stub",
+    1
+   ]
+  ],
+  "coin": "1d10 gp",
+  "quirks": [
+   "mutters formulae",
+   "singed eyebrows",
+   "over-eager to help",
+   "carries a pet familiar-shaped toad"
+  ],
+  "triggers": [
+   {
+    "id": "magic_shown",
+    "when": {
+     "tags": [
+      "magic"
+     ]
+    },
+    "odds": 0.7,
+    "effect": {
+     "attitude_step": 1,
+     "note": "pesters you with questions"
+    }
+   }
+  ]
+ },
+ "veteran": {
+  "base": "Veteran",
+  "label": "Veteran",
+  "lean": 2,
+  "attitude": "neutral",
+  "agenda": "get paid and keep their people alive",
+  "weapons": [
+   [
+    "longsword",
+    2
+   ],
+   [
+    "shortsword",
+    1
+   ]
+  ],
+  "gear": [
+   [
+    "a regimental badge",
+    3
+   ],
+   [
+    "a whetstone",
+    3
+   ],
+   [
+    "a dented flask",
+    2
+   ]
+  ],
+  "coin": "3d6 sp",
+  "quirks": [
+   "never sits near windows",
+   "tells the same war story",
+   "counts exits"
+  ],
+  "triggers": []
+ },
+ "thug": {
+  "base": "Thug",
+  "label": "Thug",
+  "lean": 1,
+  "attitude": "unfriendly",
+  "agenda": "collect, intimidate, and avoid thinking",
+  "weapons": [
+   [
+    "mace",
+    2
+   ],
+   [
+    "club",
+    1
+   ]
+  ],
+  "gear": [
+   [
+    "brass knuckles",
+    3
+   ],
+   [
+    "a debt ledger",
+    1
+   ],
+   [
+    "a sack",
+    2
+   ]
+  ],
+  "coin": "2d6 sp",
+  "quirks": [
+   "cracks knuckles",
+   "polite when sober"
+  ],
+  "triggers": []
+ },
+ "spy": {
+  "base": "Spy",
+  "label": "Spy",
+  "lean": -1,
+  "attitude": "neutral",
+  "agenda": "learn what the party knows and sell it",
+  "weapons": [
+   [
+    "shortsword",
+    1
+   ],
+   [
+    "hand_crossbow",
+    1
+   ]
+  ],
+  "gear": [
+   [
+    "a cipher book",
+    2
+   ],
+   [
+    "a disguise kit",
+    3
+   ],
+   [
+    "a forged pass",
+    2
+   ]
+  ],
+  "coin": "3d6 gp",
+  "quirks": [
+   "answers questions with questions",
+   "forgettable face"
+  ],
+  "triggers": []
+ },
+ "cultist": {
+  "base": "Cultist",
+  "label": "Cultist",
+  "lean": 4,
+  "attitude": "unfriendly",
+  "agenda": "serve the cause and silence doubters",
+  "weapons": [
+   [
+    "dagger",
+    1
+   ],
+   [
+    "sickle",
+    1
+   ]
+  ],
+  "gear": [
+   [
+    "a black sigil",
+    4
+   ],
+   [
+    "a candle stub",
+    2
+   ]
+  ],
+  "coin": "1d6 sp",
+  "quirks": [
+   "whispers prayers",
+   "unblinking"
+  ],
+  "triggers": []
+ },
+ "acolyte": {
+  "base": "Acolyte",
+  "label": "Acolyte",
+  "lean": 0,
+  "attitude": "friendly",
+  "agenda": "serve the temple and learn",
+  "weapons": [
+   [
+    "club",
+    1
+   ]
+  ],
+  "gear": [
+   [
+    "a holy symbol",
+    3
+   ],
+   [
+    "a prayer book",
+    2
+   ]
+  ],
+  "coin": "1d6 sp",
+  "quirks": [
+   "eager",
+   "nervous laugh"
+  ],
+  "triggers": []
+ },
+ "knight": {
+  "base": "Knight",
+  "label": "Knight",
+  "lean": 2,
+  "attitude": "neutral",
+  "agenda": "uphold their oath and their lord's honour",
+  "weapons": [
+   [
+    "longsword",
+    1
+   ],
+   [
+    "greatsword",
+    1
+   ]
+  ],
+  "gear": [
+   [
+    "a heraldic surcoat",
+    4
+   ],
+   [
+    "a lord's letter of introduction",
+    1
+   ]
+  ],
+  "coin": "2d10 gp",
+  "quirks": [
+   "formal speech",
+   "sworn to a quest"
+  ],
+  "triggers": []
+ },
+ "pirate": {
+  "base": "Pirate",
+  "label": "Pirate",
+  "lean": 1,
+  "attitude": "unfriendly",
+  "agenda": "plunder, drink, and keep the crew loyal",
+  "weapons": [
+   [
+    "scimitar",
+    2
+   ],
+   [
+    "dagger",
+    1
+   ]
+  ],
+  "gear": [
+   [
+    "a tarnished compass",
+    2
+   ],
+   [
+    "a rum flask",
+    4
+   ]
+  ],
+  "coin": "3d6 sp",
+  "quirks": [
+   "wears an eyepatch for show",
+   "afraid of eels"
+  ],
+  "triggers": []
+ },
+ "bandit_captain": {
+  "base": "Bandit Captain",
+  "label": "Bandit captain",
+  "lean": 3,
+  "attitude": "hostile",
+  "agenda": "hold the territory and keep the company paid",
+  "weapons": [
+   [
+    "scimitar",
+    2
+   ],
+   [
+    "dagger",
+    1
+   ]
+  ],
+  "gear": [
+   [
+    "a captain's sash",
+    3
+   ],
+   [
+    "a stolen signet",
+    2
+   ],
+   [
+    "a map with marks",
+    2
+   ]
+  ],
+  "coin": "4d6 gp",
+  "quirks": [
+   "never raises his voice",
+   "counts his men twice",
+   "keeps a dead brother's ring"
+  ],
+  "triggers": [
+   {
+    "id": "parley_offered",
+    "when": {
+     "tags": [
+      "social",
+      "bribery"
+     ]
+    },
+    "odds": 0.35,
+    "effect": {
+     "mood_shift": -1,
+     "note": "hears the offer out"
+    }
+   }
+  ]
+ },
+ "guard_captain": {
+  "base": "Guard Captain",
+  "label": "Guard captain",
+  "lean": 2,
+  "attitude": "neutral",
+  "agenda": "keep the gate and the commander's favour",
+  "weapons": [
+   [
+    "longsword",
+    2
+   ]
+  ],
+  "gear": [
+   [
+    "a captain's badge",
+    3
+   ],
+   [
+    "a ledger of travellers",
+    2
+   ]
+  ],
+  "coin": "3d6 gp",
+  "quirks": [
+   "checks every seal twice",
+   "dislikes fixers"
+  ],
+  "triggers": [
+   {
+    "id": "bribed",
+    "when": {
+     "tags": [
+      "bribery"
+     ]
+    },
+    "odds": 0.3,
+    "effect": {
+     "note": "quietly waves you through"
+    }
+   },
+   {
+    "id": "theft_seen",
+    "when": {
+     "tags": [
+      "theft"
+     ]
+    },
+    "odds": 0.9,
+    "effect": {
+     "alert": 2,
+     "note": "calls the watch"
+    }
+   }
+  ]
+ }
+}

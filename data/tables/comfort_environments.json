@@ -1,0 +1,321 @@
+{
+ "_comment": "FB-64 environments are bundles of ATOMS (0..1 how strongly present). A profile likes/dislikes atoms with weights; comfort = clamp(round(sum), -3..3). rest_where maps the REST ENGINE's location ids to the place a sleeper actually lies (sleep_env) and the place a person stands when awake (awake_env).",
+ "atoms": [
+  "open_air",
+  "salt_wind",
+  "motion",
+  "warm",
+  "forge_heat",
+  "cold",
+  "enclosed",
+  "dark",
+  "bright",
+  "quiet",
+  "crowd",
+  "music",
+  "bench",
+  "charts",
+  "calm_still",
+  "storm",
+  "solitude",
+  "stone_floor",
+  "drink_and_talk",
+  "sun_bright",
+  "twilight",
+  "moonlight",
+  "wild_places",
+  "cave_stone",
+  "mountain",
+  "tide",
+  "sea_air",
+  "immersion"
+ ],
+ "environments": {
+  "ship_deck_open": {
+   "label": "the open deck under sky",
+   "atoms": {
+    "open_air": 1,
+    "salt_wind": 0.8,
+    "motion": 0.8,
+    "bright": 0.4,
+    "sea_air": 0.8,
+    "tide": 0.4
+   }
+  },
+  "ship_deck_squall": {
+   "label": "the deck in a squall",
+   "atoms": {
+    "open_air": 1,
+    "salt_wind": 1,
+    "motion": 1,
+    "storm": 1,
+    "cold": 0.5,
+    "sea_air": 0.9
+   }
+  },
+  "ship_deck_night": {
+   "label": "the deck at night",
+   "atoms": {
+    "open_air": 1,
+    "salt_wind": 0.7,
+    "motion": 0.8,
+    "dark": 0.6,
+    "quiet": 0.4,
+    "cold": 0.3,
+    "sea_air": 0.8,
+    "tide": 0.4
+   }
+  },
+  "ship_deck_calm": {
+   "label": "the deck in a flat calm",
+   "atoms": {
+    "open_air": 1,
+    "calm_still": 1,
+    "bright": 0.5,
+    "warm": 0.2
+   }
+  },
+  "ship_bunk": {
+   "label": "a crew bunk below deck",
+   "atoms": {
+    "enclosed": 1,
+    "dark": 0.8,
+    "motion": 1,
+    "warm": 0.4,
+    "crowd": 0.5
+   }
+  },
+  "ship_cabin_stern": {
+   "label": "the captain's stern cabin",
+   "atoms": {
+    "enclosed": 0.5,
+    "motion": 1,
+    "quiet": 0.6,
+    "salt_wind": 0.2,
+    "charts": 0.5,
+    "warm": 0.2
+   }
+  },
+  "ship_deck_sheltered": {
+   "label": "a sheltered corner of the deck",
+   "atoms": {
+    "open_air": 0.7,
+    "salt_wind": 0.5,
+    "motion": 1,
+    "quiet": 0.5,
+    "dark": 0.3,
+    "sea_air": 0.5
+   }
+  },
+  "ship_workshop": {
+   "label": "the carpenter's workshop below deck",
+   "atoms": {
+    "enclosed": 0.7,
+    "forge_heat": 0.8,
+    "warm": 0.8,
+    "bench": 1,
+    "motion": 1,
+    "quiet": 0.3
+   }
+  },
+  "ship_workshop_bunk": {
+   "label": "a bunk beside the workshop",
+   "atoms": {
+    "enclosed": 0.8,
+    "dark": 0.6,
+    "warm": 0.7,
+    "forge_heat": 0.4,
+    "bench": 0.4,
+    "motion": 1
+   }
+  },
+  "ship_chartroom": {
+   "label": "the chart table",
+   "atoms": {
+    "enclosed": 0.5,
+    "quiet": 0.9,
+    "charts": 1,
+    "bright": 0.5,
+    "motion": 1,
+    "solitude": 0.5
+   }
+  },
+  "ship_helm": {
+   "label": "the helm",
+   "atoms": {
+    "open_air": 1,
+    "salt_wind": 0.8,
+    "motion": 1,
+    "bright": 0.3,
+    "sea_air": 0.8
+   }
+  },
+  "ship_calm_idle": {
+   "label": "becalmed with nothing to do",
+   "atoms": {
+    "calm_still": 1,
+    "open_air": 0.6,
+    "quiet": 0.6,
+    "bright": 0.4
+   }
+  },
+  "tavern_crowd": {
+   "label": "a loud, crowded tavern",
+   "atoms": {
+    "crowd": 1,
+    "music": 0.7,
+    "warm": 0.6,
+    "bright": 0.6,
+    "drink_and_talk": 1,
+    "enclosed": 0.5
+   }
+  },
+  "port_room": {
+   "label": "a rented room ashore",
+   "atoms": {
+    "enclosed": 0.8,
+    "quiet": 0.5,
+    "dark": 0.5,
+    "warm": 0.4,
+    "stone_floor": 0.5,
+    "calm_still": 0.6
+   }
+  },
+  "quay": {
+   "label": "the quayside",
+   "atoms": {
+    "open_air": 0.9,
+    "salt_wind": 0.5,
+    "crowd": 0.4,
+    "bright": 0.5
+   }
+  },
+  "wilderness_camp": {
+   "label": "a camp ashore in the wild",
+   "atoms": {
+    "open_air": 1,
+    "cold": 0.4,
+    "dark": 0.6,
+    "quiet": 0.6,
+    "stone_floor": 0.7,
+    "calm_still": 0.4
+   }
+  },
+  "ruin_dark": {
+   "label": "a ruin, shrine or wreck",
+   "atoms": {
+    "enclosed": 1,
+    "dark": 1,
+    "cold": 0.7,
+    "quiet": 0.7,
+    "stone_floor": 1,
+    "cave_stone": 0.6
+   }
+  },
+  "cell_hold": {
+   "label": "a dark hold or cell",
+   "atoms": {
+    "enclosed": 1,
+    "dark": 1,
+    "cold": 0.6,
+    "stone_floor": 0.6,
+    "solitude": 0.6,
+    "cave_stone": 0.4
+   }
+  },
+  "cave_deep": {
+   "label": "a cave or deep stone hall",
+   "atoms": {
+    "cave_stone": 1,
+    "enclosed": 0.8,
+    "dark": 0.9,
+    "quiet": 0.6,
+    "cold": 0.3,
+    "stone_floor": 1
+   }
+  },
+  "mountain_hold": {
+   "label": "a mountain hold or high stone ground",
+   "atoms": {
+    "mountain": 1,
+    "cave_stone": 0.6,
+    "stone_floor": 0.8,
+    "open_air": 0.4,
+    "cold": 0.3
+   }
+  },
+  "wild_glade": {
+   "label": "a wild glade or forest edge",
+   "atoms": {
+    "wild_places": 1,
+    "open_air": 0.8,
+    "quiet": 0.5,
+    "calm_still": 0.3
+   }
+  },
+  "sea_swim": {
+   "label": "in the sea, immersed",
+   "atoms": {
+    "immersion": 1,
+    "tide": 1,
+    "sea_air": 0.8,
+    "salt_wind": 0.5,
+    "open_air": 0.4,
+    "motion": 0.8,
+    "cold": 0.2
+   }
+  },
+  "freshwater_swim": {
+   "label": "in fresh water, immersed",
+   "atoms": {
+    "immersion": 1,
+    "open_air": 0.4,
+    "calm_still": 0.3
+   }
+  }
+ },
+ "rest_where": {
+  "ship_at_sea": {
+   "sleep_env": "ship_bunk",
+   "awake_env": "ship_deck_open"
+  },
+  "ship_anchor": {
+   "sleep_env": "ship_bunk",
+   "awake_env": "ship_deck_calm"
+  },
+  "port_room": {
+   "sleep_env": "port_room",
+   "awake_env": "quay"
+  },
+  "wilderness": {
+   "sleep_env": "wilderness_camp",
+   "awake_env": "wilderness_camp"
+  },
+  "ruin": {
+   "sleep_env": "ruin_dark",
+   "awake_env": "ruin_dark"
+  }
+ },
+ "quality_note": "A sleeper's quality multiplier = clamp(1 + 0.1 * comfort), 0.6..1.3. A bad bed costs up to 30 percent of the recovery; a favourite place adds up to 30 percent.",
+ "dynamic_atoms": {
+  "_comment": "Added at evaluation time from the clock hour when the place is open_air: sun_bright 06-18, twilight 04.5-07 and 17-21, moonlight 20-05. Sea places add sea_air when they have salt_wind.",
+  "sun_hours": [
+   6,
+   18
+  ],
+  "twilight_hours": [
+   [
+    4.5,
+    7
+   ],
+   [
+    17,
+    21
+   ]
+  ],
+  "moon_hours": [
+   20,
+   5
+  ]
+ }
+}

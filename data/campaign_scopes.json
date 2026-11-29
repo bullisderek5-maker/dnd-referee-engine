@@ -1,0 +1,56 @@
+{
+ "scopes": {
+  "demo": {
+   "aliases": [
+    "demo"
+   ],
+   "legacy_owner": false,
+   "sheets": "pcs/campaign_sheets/demo",
+   "title": "A Quiet Harbor",
+   "pack": "demo",
+   "status": "ready",
+   "template": "oneshot",
+   "ruleset": "2024",
+   "created": "2026-11-28T18:45:22"
+  },
+  "testgen": {
+   "aliases": [
+    "testgen"
+   ],
+   "legacy_owner": false,
+   "sheets": "pcs/campaign_sheets/testgen",
+   "title": "A Test Harbor",
+   "pack": "testgen",
+   "status": "scaffold",
+   "template": "oneshot",
+   "ruleset": "2024",
+   "created": "2026-11-28T22:52:38"
+  },
+  "flow": {
+   "aliases": [
+    "flow"
+   ],
+   "legacy_owner": false,
+   "sheets": "pcs/campaign_sheets/flow",
+   "title": "Flow Test",
+   "pack": "flow",
+   "status": "scaffold",
+   "template": "oneshot",
+   "ruleset": "2024",
+   "created": "2026-11-28T22:54:19"
+  },
+  "smoke": {
+   "aliases": [
+    "smoke"
+   ],
+   "legacy_owner": false,
+   "sheets": "pcs/campaign_sheets/smoke",
+   "title": "Smoke",
+   "pack": "smoke",
+   "status": "scaffold",
+   "template": "dungeon",
+   "ruleset": "2024",
+   "created": "2026-11-28T22:56:05"
+  }
+ }
+}

@@ -1,0 +1,3646 @@
+{
+ "_comment": "FB-29 board feature type library. Edit freely; every key is optional. Props: blocks_move, blocks_los, cover(half|three_quarters|total), difficult, deep_water, shallow, slick, obscure(light|heavy), light{bright,dim}|\"dark\"|dim|bright, elev_ft, height_ft, depth_ft, flammable(none|low|normal|high), fire_source, hp/ac/size/material/hp_class, threshold, movable{str_dc}, modes{name:{overrides}}, interactions{action:{...}}, on_break[ops], hazard{on_enter:{...}}. See DESIGN_BOARD_FEATURES.md.",
+ "types": {
+  "rubble": {
+   "name": "rubble",
+   "sym": ";",
+   "kind": "terrain",
+   "difficult": true,
+   "desc": "loose stone and broken timber",
+   "pri": 1
+  },
+  "mud": {
+   "name": "deep mud",
+   "sym": "u",
+   "kind": "terrain",
+   "difficult": true,
+   "desc": "thick, sucking mud",
+   "pri": 1
+  },
+  "ice": {
+   "name": "sheet ice",
+   "sym": "_",
+   "kind": "terrain",
+   "slick": true,
+   "material": "ice",
+   "desc": "slick ice underfoot",
+   "pri": 1,
+   "hazard": {
+    "on_enter": {
+     "save": {
+      "ability": "dex",
+      "dc": 10,
+      "skill": "acrobatics"
+     },
+     "fail": [
+      {
+       "op": "condition",
+       "name": "prone",
+       "target": "actor"
+      }
+     ],
+     "when": "dash_or_forced"
+    }
+   }
+  },
+  "shallow_water": {
+   "name": "shallow water",
+   "sym": ",",
+   "kind": "terrain",
+   "difficult": true,
+   "shallow": true,
+   "douses": true,
+   "desc": "shin-to-waist-deep water",
+   "pri": 2
+  },
+  "deep_water": {
+   "name": "deep water",
+   "sym": "~",
+   "kind": "terrain",
+   "deep_water": true,
+   "douses": true,
+   "desc": "water over your head",
+   "pri": 3,
+   "swim": {
+    "calm": 10,
+    "rough": 15,
+    "storm": 18
+   }
+  },
+  "slope": {
+   "name": "steep slope",
+   "sym": "/",
+   "kind": "terrain",
+   "difficult": true,
+   "desc": "a slope of 20 degrees or more",
+   "pri": 1,
+   "elev_ft": 0
+  },
+  "pit": {
+   "name": "open pit",
+   "sym": "v",
+   "kind": "terrain",
+   "depth_ft": 10,
+   "desc": "a hole in the floor",
+   "pri": 3,
+   "interactions": {
+    "climb_out": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "climb the pit wall",
+     "on_success": [
+      {
+       "op": "actor_to",
+       "to": "adjacent_edge"
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 10,
+      "skill": "athletics"
+     }
+    }
+   }
+  },
+  "ledge": {
+   "name": "ledge",
+   "sym": "L",
+   "kind": "terrain",
+   "elev_ft": 10,
+   "desc": "a raised ledge",
+   "pri": 2
+  },
+  "platform": {
+   "name": "raised platform",
+   "sym": "P",
+   "kind": "terrain",
+   "elev_ft": 5,
+   "desc": "a low raised platform",
+   "pri": 1
+  },
+  "high_ground": {
+   "name": "high ground",
+   "sym": "^",
+   "kind": "terrain",
+   "elev_ft": 10,
+   "desc": "a rise of ground",
+   "pri": 1,
+   "sym_hidden": true
+  },
+  "dark_zone": {
+   "name": "darkness",
+   "sym": "`",
+   "kind": "zone",
+   "light": "dark",
+   "desc": "deep shadow",
+   "pri": 0,
+   "sym_hidden": true
+  },
+  "dim_zone": {
+   "name": "dim light",
+   "sym": " ",
+   "kind": "zone",
+   "light": "dim",
+   "desc": "dim light",
+   "pri": 0,
+   "sym_hidden": true
+  },
+  "bright_zone": {
+   "name": "bright light",
+   "sym": " ",
+   "kind": "zone",
+   "light": "bright",
+   "desc": "bright light",
+   "pri": 0,
+   "sym_hidden": true
+  },
+  "smoke": {
+   "name": "smoke",
+   "sym": "%",
+   "kind": "zone",
+   "obscure": "light",
+   "desc": "drifting smoke",
+   "pri": 4,
+   "rounds": 10
+  },
+  "fog": {
+   "name": "thick fog",
+   "sym": "%",
+   "kind": "zone",
+   "obscure": "heavy",
+   "desc": "thick fog",
+   "pri": 4,
+   "rounds": 20
+  },
+  "webbing": {
+   "name": "webbing",
+   "sym": "w",
+   "kind": "terrain",
+   "difficult": true,
+   "flammable": "high",
+   "hp": 5,
+   "ac": 10,
+   "material": "cloth",
+   "pri": 2,
+   "desc": "sticky strands of web",
+   "hazard": {
+    "on_enter": {
+     "save": {
+      "ability": "dex",
+      "dc": 12
+     },
+     "fail": [
+      {
+       "op": "condition",
+       "name": "restrained",
+       "target": "actor"
+      }
+     ]
+    }
+   },
+   "interactions": {
+    "cut": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "hack through the web",
+     "on_success": [
+      {
+       "op": "break"
+      }
+     ],
+     "on_fail": []
+    },
+    "burn": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "set it alight",
+     "on_success": [
+      {
+       "op": "ignite"
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "brambles": {
+   "name": "brambles",
+   "sym": "y",
+   "kind": "terrain",
+   "difficult": true,
+   "flammable": "normal",
+   "hp": 8,
+   "material": "wood",
+   "pri": 2,
+   "desc": "thorny brambles",
+   "hazard": {
+    "on_enter": {
+     "damage": "1d4",
+     "type": "piercing",
+     "once_per_turn": true
+    }
+   }
+  },
+  "trap_pit": {
+   "name": "pit trap",
+   "sym": "v",
+   "kind": "hazard",
+   "hidden": true,
+   "state": {
+    "mode": "set"
+   },
+   "pri": 3,
+   "desc": "a covered pit",
+   "hazard": {
+    "on_enter": {
+     "save": {
+      "ability": "dex",
+      "dc": 13
+     },
+     "fail": [
+      {
+       "op": "fall",
+       "ft": 10
+      },
+      {
+       "op": "mode_self",
+       "set": "sprung"
+      }
+     ]
+    },
+    "detect_dc": 13
+   },
+   "modes": {
+    "sprung": {
+     "hidden": false,
+     "depth_ft": 10,
+     "sym": "v",
+     "name": "open pit"
+    }
+   }
+  },
+  "glyph": {
+   "name": "magical glyph",
+   "sym": "g",
+   "kind": "hazard",
+   "hidden": true,
+   "pri": 3,
+   "desc": "a faintly glowing glyph",
+   "dm_text": "DC 14 Con save or 4d6 force (edit in props).",
+   "hazard": {
+    "on_enter": {
+     "save": {
+      "ability": "con",
+      "dc": 14
+     },
+     "damage": "4d6",
+     "type": "force",
+     "half": true
+    },
+    "detect_dc": 15,
+    "trigger_once": true
+   }
+  },
+  "cold_iron_plate": {
+   "name": "cold iron plate",
+   "sym": "i",
+   "kind": "hazard",
+   "material": "iron",
+   "pri": 2,
+   "desc": "a plate of dull cold iron set in the floor",
+   "hazard": {
+    "on_enter": {
+     "note": "Fey and some fiends cannot cross or touch; they take 1d6 on entering (table ruling)",
+     "damage_if_tag": {
+      "tags": [
+       "fey",
+       "fiend"
+      ],
+      "dice": "1d6",
+      "type": "fire"
+     }
+    }
+   }
+  },
+  "oil_spill": {
+   "name": "spilled oil",
+   "sym": "o",
+   "kind": "terrain",
+   "slick": true,
+   "flammable": "high",
+   "pri": 2,
+   "rounds": 0,
+   "desc": "slick, reeking lamp oil",
+   "hazard": {
+    "on_enter": {
+     "save": {
+      "ability": "dex",
+      "dc": 10
+     },
+     "fail": [
+      {
+       "op": "condition",
+       "name": "prone",
+       "target": "actor"
+      }
+     ],
+     "when": "dash_or_forced"
+    }
+   }
+  },
+  "fire": {
+   "name": "fire",
+   "sym": "^",
+   "kind": "hazard",
+   "fire": true,
+   "light": {
+    "bright": 10,
+    "dim": 10
+   },
+   "pri": 5,
+   "fuel_rounds": 3,
+   "desc": "roaring flames",
+   "hazard": {
+    "on_enter": {
+     "save": {
+      "ability": "dex",
+      "dc": 12
+     },
+     "damage": "1d6",
+     "type": "fire",
+     "half": false,
+     "ignite_actor": true,
+     "on_start_turn": true
+    }
+   }
+  },
+  "ash": {
+   "name": "ash and embers",
+   "sym": ".",
+   "kind": "terrain",
+   "sym_hidden": true,
+   "pri": 0,
+   "desc": "grey ash",
+   "flammable": "none"
+  },
+  "hay": {
+   "name": "loose hay",
+   "sym": "h",
+   "kind": "terrain",
+   "flammable": "high",
+   "difficult": false,
+   "pri": 1,
+   "desc": "a drift of dry hay"
+  },
+  "grass": {
+   "name": "dry grass",
+   "sym": "'",
+   "kind": "terrain",
+   "flammable": "high",
+   "pri": 0,
+   "desc": "knee-high dry grass",
+   "sym_hidden": true
+  },
+  "sand": {
+   "name": "soft sand",
+   "sym": ".",
+   "kind": "terrain",
+   "pri": 0,
+   "sym_hidden": true,
+   "desc": "soft sand"
+  },
+  "wet_sand": {
+   "name": "wet sand",
+   "sym": ".",
+   "kind": "terrain",
+   "pri": 0,
+   "sym_hidden": true,
+   "desc": "wet sand"
+  },
+  "tide_pool": {
+   "name": "tide pool",
+   "sym": ",",
+   "kind": "terrain",
+   "shallow": true,
+   "difficult": true,
+   "douses": true,
+   "pri": 2,
+   "desc": "a rock pool of seawater"
+  },
+  "reef": {
+   "name": "reef",
+   "sym": "R",
+   "kind": "hazard",
+   "difficult": true,
+   "pri": 3,
+   "desc": "razor coral just under the water",
+   "hazard": {
+    "on_enter": {
+     "damage": "1d4",
+     "type": "piercing",
+     "once_per_turn": true
+    }
+   },
+   "sharp": true
+  },
+  "cliff": {
+   "name": "cliff face",
+   "sym": "C",
+   "kind": "terrain",
+   "blocks_move": true,
+   "cover": "three_quarters",
+   "climb_dc": 15,
+   "height_ft": 30,
+   "pri": 3,
+   "desc": "a cliff face, climbable with effort",
+   "interactions": {
+    "climb": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "climb the cliff (30 ft)",
+     "on_success": [
+      {
+       "op": "actor_elev",
+       "ft": 30
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "No purchase; slides back."
+      }
+     ],
+     "check": {
+      "ability": "str",
+      "dc": 15,
+      "skill": "athletics"
+     }
+    }
+   }
+  },
+  "shoal": {
+   "name": "shallows",
+   "sym": ",",
+   "kind": "terrain",
+   "shallow": true,
+   "difficult": true,
+   "douses": true,
+   "pri": 2,
+   "desc": "surf-washed shallows"
+  },
+  "wall": {
+   "name": "wall",
+   "sym": "#",
+   "kind": "architecture",
+   "blocks_move": true,
+   "blocks_los": true,
+   "cover": "total",
+   "material": "stone",
+   "hp": 90,
+   "ac": 17,
+   "threshold": 10,
+   "pri": 9,
+   "desc": "a solid wall"
+  },
+  "door": {
+   "name": "door",
+   "sym": "+",
+   "kind": "architecture",
+   "blocks_move": true,
+   "blocks_los": true,
+   "cover": "total",
+   "material": "wood",
+   "ac": 15,
+   "hp": 18,
+   "flammable": "normal",
+   "pri": 7,
+   "desc": "a wooden door",
+   "state": {
+    "mode": "closed"
+   },
+   "burnt_to": "rubble",
+   "modes": {
+    "closed": {},
+    "open": {
+     "blocks_move": false,
+     "blocks_los": false,
+     "cover": null,
+     "sym": "'",
+     "name": "open door"
+    },
+    "locked": {
+     "name": "locked door"
+    },
+    "barred": {
+     "name": "barred door"
+    },
+    "broken": {
+     "blocks_move": false,
+     "blocks_los": false,
+     "cover": null,
+     "sym": "/",
+     "name": "broken door",
+     "hp": 0
+    }
+   },
+   "force_dc": {
+    "closed": 10,
+    "locked": 15,
+    "barred": 20
+   },
+   "pick_dc": 15,
+   "interactions": {
+    "open": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "free",
+     "text": "open the door",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "open"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "closed"
+     ]
+    },
+    "close": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "free",
+     "text": "close the door",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "closed"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "open"
+     ]
+    },
+    "unbar": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "lift the bar",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "closed"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "barred"
+     ],
+     "note": "only from the side the bar is on"
+    },
+    "bar": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "drop the bar",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "barred"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "closed"
+     ]
+    },
+    "pick": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "pick the lock (thieves' tools)",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "closed"
+      },
+      {
+       "op": "fact",
+       "text": "The lock gives with a click."
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "The lock holds."
+      }
+     ],
+     "check": {
+      "ability": "dex",
+      "dc": 15,
+      "skill": "sleight_of_hand"
+     },
+     "requires_mode": [
+      "locked"
+     ]
+    },
+    "force": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "shoulder or kick it open",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "broken"
+      },
+      {
+       "op": "fact",
+       "text": "The door bursts open with a crash (loud)."
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "The door shudders but holds (loud)."
+      }
+     ],
+     "check": {
+      "ability": "str",
+      "dc": "force_dc",
+      "skill": "athletics"
+     },
+     "requires_mode": [
+      "closed",
+      "locked",
+      "barred"
+     ]
+    },
+    "burn": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "set the door alight",
+     "on_success": [
+      {
+       "op": "ignite"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "closed",
+      "locked",
+      "barred"
+     ]
+    }
+   }
+  },
+  "window": {
+   "name": "window",
+   "sym": "W",
+   "kind": "architecture",
+   "blocks_move": true,
+   "blocks_los": false,
+   "cover": "three_quarters",
+   "material": "glass",
+   "ac": 13,
+   "hp": 3,
+   "pri": 6,
+   "desc": "a window",
+   "state": {
+    "mode": "shut"
+   },
+   "modes": {
+    "shut": {},
+    "open": {
+     "blocks_move": false,
+     "cover": "half",
+     "name": "open window"
+    },
+    "broken": {
+     "blocks_move": false,
+     "cover": "half",
+     "name": "smashed window",
+     "hp": 0
+    }
+   },
+   "interactions": {
+    "open": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "free",
+     "text": "open the shutter",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "open"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "shut"
+     ]
+    },
+    "smash": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "smash it",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "broken"
+      },
+      {
+       "op": "fact",
+       "text": "Glass shatters (loud)."
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "shut"
+     ]
+    },
+    "climb_through": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "climb through",
+     "on_success": [
+      {
+       "op": "actor_to",
+       "to": "far_side"
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "damage_actor",
+       "dice": "1d4",
+       "type": "slashing",
+       "only_if_mode": "broken"
+      }
+     ],
+     "check": {
+      "ability": "dex",
+      "dc": 10,
+      "skill": "acrobatics"
+     },
+     "requires_mode": [
+      "open",
+      "broken"
+     ]
+    }
+   }
+  },
+  "arrow_slit": {
+   "name": "arrow slit",
+   "sym": "a",
+   "kind": "architecture",
+   "blocks_move": true,
+   "blocks_los": false,
+   "cover": "three_quarters",
+   "material": "stone",
+   "pri": 6,
+   "desc": "a narrow arrow slit in the wall",
+   "slit": true
+  },
+  "pillar": {
+   "name": "pillar",
+   "sym": "O",
+   "kind": "architecture",
+   "blocks_move": true,
+   "blocks_los": false,
+   "cover": "three_quarters",
+   "material": "stone",
+   "ac": 17,
+   "hp": 27,
+   "size": "Large",
+   "pri": 6,
+   "desc": "a stone pillar",
+   "height_ft": 20,
+   "hide": true
+  },
+  "stairs": {
+   "name": "stairs",
+   "sym": ">",
+   "kind": "architecture",
+   "link_elev_ft": 10,
+   "pri": 2,
+   "desc": "a stair; climbing costs normal movement",
+   "elev_ft": 0
+  },
+  "trapdoor": {
+   "name": "trapdoor",
+   "sym": "t",
+   "kind": "architecture",
+   "state": {
+    "mode": "closed"
+   },
+   "material": "wood",
+   "ac": 15,
+   "hp": 10,
+   "flammable": "normal",
+   "pri": 5,
+   "desc": "a trapdoor in the floor",
+   "modes": {
+    "closed": {},
+    "open": {
+     "depth_ft": 10,
+     "name": "open trapdoor"
+    },
+    "broken": {
+     "depth_ft": 10,
+     "name": "splintered trapdoor"
+    }
+   },
+   "interactions": {
+    "open": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "heave it open",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "open"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "closed"
+     ]
+    },
+    "close": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "drop it shut",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "closed"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "open"
+     ]
+    }
+   }
+  },
+  "chokepoint": {
+   "name": "chokepoint",
+   "sym": ":",
+   "kind": "marker",
+   "sym_hidden": true,
+   "pri": 0,
+   "desc": "a narrow place only one or two can pass"
+  },
+  "balcony": {
+   "name": "balcony",
+   "sym": "Y",
+   "kind": "architecture",
+   "elev_ft": 10,
+   "height_ft": 10,
+   "pri": 2,
+   "desc": "a balcony 10 ft up"
+  },
+  "balcony_rail": {
+   "name": "balcony rail",
+   "sym": "=",
+   "kind": "architecture",
+   "cover": "half",
+   "forced_stop": true,
+   "elev_ft": 10,
+   "material": "wood",
+   "hp": 18,
+   "ac": 15,
+   "flammable": "normal",
+   "pri": 5,
+   "desc": "a waist-high rail"
+  },
+  "rafters": {
+   "name": "rafters",
+   "sym": "R",
+   "kind": "architecture",
+   "elev_ft": 20,
+   "height_ft": 20,
+   "pri": 2,
+   "desc": "rafters 20 ft overhead",
+   "hazard": {
+    "on_enter": {
+     "save": {
+      "ability": "dex",
+      "dc": 12,
+      "skill": "acrobatics"
+     },
+     "fail": [
+      {
+       "op": "fall",
+       "ft": 20
+      }
+     ],
+     "when": "dash_or_forced"
+    }
+   }
+  },
+  "bridge": {
+   "name": "bridge",
+   "sym": "=",
+   "kind": "architecture",
+   "material": "wood",
+   "hp": 27,
+   "ac": 15,
+   "flammable": "normal",
+   "pri": 4,
+   "desc": "a plank bridge over the gap",
+   "interactions": {
+    "cut": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "chop the bridge down",
+     "on_success": [
+      {
+       "op": "break"
+      }
+     ],
+     "on_fail": [],
+     "note": "DM: needs a few rounds of damage or a feature-damage call"
+    }
+   }
+  },
+  "portcullis": {
+   "name": "portcullis",
+   "sym": "X",
+   "kind": "architecture",
+   "blocks_move": true,
+   "blocks_los": false,
+   "cover": "half",
+   "material": "iron",
+   "ac": 19,
+   "hp": 45,
+   "threshold": 5,
+   "pri": 7,
+   "desc": "an iron portcullis",
+   "state": {
+    "mode": "down"
+   },
+   "modes": {
+    "down": {},
+    "up": {
+     "blocks_move": false,
+     "cover": null,
+     "name": "raised portcullis",
+     "sym": "'"
+    },
+    "broken": {
+     "blocks_move": false,
+     "cover": null,
+     "name": "wrecked portcullis"
+    }
+   },
+   "interactions": {
+    "raise": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "lift it by hand",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "up"
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "It will not budge without the winch."
+      }
+     ],
+     "check": {
+      "ability": "str",
+      "dc": 20,
+      "skill": "athletics"
+     },
+     "requires_mode": [
+      "down"
+     ]
+    },
+    "winch": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "turn the winch (needs winch access)",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "up"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "down"
+     ]
+    },
+    "drop": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "let the portcullis fall",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "down"
+      },
+      {
+       "op": "damage",
+       "area": "self_cell",
+       "dice": "4d10",
+       "type": "bludgeoning",
+       "save": {
+        "ability": "dex",
+        "dc": 15,
+        "half": true
+       }
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "up"
+     ]
+    }
+   }
+  },
+  "hearth": {
+   "name": "hearth",
+   "sym": "H",
+   "kind": "architecture",
+   "blocks_move": true,
+   "cover": "half",
+   "fire_source": true,
+   "material": "stone",
+   "ac": 17,
+   "hp": 27,
+   "pri": 7,
+   "desc": "a stone hearth with a burning fire",
+   "light": {
+    "bright": 20,
+    "dim": 20
+   },
+   "fuel_rounds": 999,
+   "state": {
+    "mode": "lit"
+   },
+   "hazard": {
+    "on_enter": {
+     "damage": "1d6",
+     "type": "fire",
+     "ignite_actor": true
+    }
+   },
+   "modes": {
+    "lit": {},
+    "banked": {
+     "light": {
+      "bright": 5,
+      "dim": 15
+     },
+     "name": "banked hearth"
+    },
+    "out": {
+     "fire_source": false,
+     "light": null,
+     "name": "cold hearth"
+    }
+   },
+   "interactions": {
+    "kick_log": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "kick a burning log onto the floor",
+     "on_success": [
+      {
+       "op": "spawn",
+       "type": "fire",
+       "cells": "toward_actor_adjacent"
+      },
+      {
+       "op": "damage",
+       "area": "toward_actor_adjacent",
+       "dice": "1d6",
+       "type": "fire",
+       "save": {
+        "ability": "dex",
+        "dc": 12,
+        "half": false,
+        "negates": true
+       }
+      },
+      {
+       "op": "fact",
+       "text": "A burning log tumbles out across the floor."
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "The log shifts but stays put."
+      }
+     ],
+     "check": {
+      "ability": "dex",
+      "dc": 12,
+      "skill": "acrobatics"
+     },
+     "requires_mode": [
+      "lit",
+      "banked"
+     ]
+    },
+    "stoke": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "stoke it up",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "lit"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "banked",
+      "lit"
+     ]
+    },
+    "bank": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "bank the fire",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "banked"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "lit"
+     ]
+    },
+    "douse": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "douse it (water / a bucket)",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "out"
+      },
+      {
+       "op": "spawn",
+       "type": "smoke",
+       "cells": "adjacent"
+      },
+      {
+       "op": "fact",
+       "text": "Steam and smoke belch out."
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "lit",
+      "banked"
+     ]
+    },
+    "light_torch": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "free",
+     "text": "light a torch",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Torch lit from the hearth."
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "lit",
+      "banked"
+     ]
+    },
+    "rake_ash": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "rake ash into the air (light smoke in front)",
+     "on_success": [
+      {
+       "op": "spawn",
+       "type": "smoke",
+       "cells": "adjacent"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "lit",
+      "banked",
+      "out"
+     ]
+    }
+   }
+  },
+  "chandelier": {
+   "name": "chandelier",
+   "sym": "*",
+   "kind": "architecture",
+   "size": "Medium",
+   "material": "iron",
+   "ac": 19,
+   "hp": 18,
+   "hang_ft": 15,
+   "pri": 6,
+   "flammable": "none",
+   "desc": "a chandelier hanging from a rope, candles burning",
+   "light": {
+    "bright": 20,
+    "dim": 20
+   },
+   "hanging": true,
+   "rope": {
+    "ac": 11,
+    "hp": 2,
+    "anchor": "cell"
+   },
+   "drop_area": 2,
+   "state": {
+    "mode": "hanging"
+   },
+   "modes": {
+    "hanging": {},
+    "fallen": {
+     "hang_ft": 0,
+     "hanging": false,
+     "cover": "half",
+     "difficult": true,
+     "name": "fallen chandelier",
+     "sym": "x",
+     "light": {
+      "bright": 5,
+      "dim": 5
+     }
+    }
+   },
+   "interactions": {
+    "cut_rope": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "cut or snap the rope (slashing weapon, rope AC 11 / 2 HP; reach 5 ft of the anchor)",
+     "on_success": [
+      {
+       "op": "chandelier_drop"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "hanging"
+     ]
+    },
+    "drop": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "bring it down",
+     "on_success": [
+      {
+       "op": "chandelier_drop"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "hanging"
+     ]
+    },
+    "swing": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "grab the chain and swing (up to 20 ft)",
+     "on_success": [
+      {
+       "op": "swing_to"
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "swing_fail"
+      }
+     ],
+     "check": {
+      "ability": "dex",
+      "dc": 12,
+      "skill": "acrobatics"
+     },
+     "requires_mode": [
+      "hanging"
+     ]
+    },
+    "snuff": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "snuff the candles",
+     "on_success": [
+      {
+       "op": "set",
+       "key": "snuffed",
+       "value": true
+      },
+      {
+       "op": "fact",
+       "text": "The candles go out; the light drops."
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "hanging"
+     ]
+    }
+   },
+   "on_break": [
+    {
+     "op": "chandelier_drop"
+    }
+   ]
+  },
+  "table": {
+   "name": "table",
+   "sym": "T",
+   "kind": "object",
+   "size": "Large",
+   "material": "wood",
+   "ac": 15,
+   "hp": 27,
+   "flammable": "normal",
+   "cover": "half",
+   "difficult": true,
+   "movable": {
+    "str_dc": 12
+   },
+   "users": [
+    "pc",
+    "npc",
+    "monster"
+   ],
+   "pri": 5,
+   "desc": "a heavy table",
+   "modes": {
+    "upright": {},
+    "overturned": {
+     "cover": "three_quarters",
+     "name": "overturned table",
+     "difficult": false
+    }
+   },
+   "state": {
+    "mode": "upright"
+   },
+   "interactions": {
+    "overturn": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "flip it onto its side for cover",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "overturned"
+      },
+      {
+       "op": "fact",
+       "text": "The table crashes onto its side: three-quarters cover for anyone crouched behind it."
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "Too heavy; it shifts."
+      }
+     ],
+     "check": {
+      "ability": "str",
+      "dc": 12,
+      "skill": "athletics"
+     },
+     "requires_mode": [
+      "upright"
+     ]
+    },
+    "hide_behind": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "take cover",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Crouched behind the table: half cover (three-quarters if overturned)."
+      }
+     ],
+     "on_fail": []
+    },
+    "jump": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "vault over it",
+     "on_success": [
+      {
+       "op": "actor_to",
+       "to": "far_side"
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "Clips the edge and stumbles; ends adjacent, prone."
+      }
+     ],
+     "check": {
+      "ability": "str",
+      "dc": 10,
+      "skill": "athletics"
+     }
+    },
+    "climb": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "climb onto it (+3 ft elevation, costs 5 extra ft)",
+     "on_success": [
+      {
+       "op": "actor_onto"
+      }
+     ],
+     "on_fail": []
+    },
+    "push": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "shove it 5 ft",
+     "on_success": [
+      {
+       "op": "move_self",
+       "ft": 5,
+       "dir": "away"
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "Does not budge."
+      }
+     ],
+     "check": {
+      "ability": "str",
+      "dc": 12,
+      "skill": "athletics"
+     }
+    },
+    "burn": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "set it alight",
+     "on_success": [
+      {
+       "op": "ignite"
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "bench": {
+   "name": "bench",
+   "sym": "-",
+   "kind": "object",
+   "size": "Medium",
+   "material": "wood",
+   "ac": 15,
+   "hp": 18,
+   "flammable": "normal",
+   "cover": "half",
+   "movable": {
+    "str_dc": 8
+   },
+   "users": [
+    "pc",
+    "npc",
+    "monster"
+   ],
+   "pri": 4,
+   "desc": "a bench",
+   "difficult": false,
+   "interactions": {
+    "overturn": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "free",
+     "text": "kick it over",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Bench kicked into the path: difficult terrain there."
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 8,
+      "skill": "athletics"
+     }
+    },
+    "swing": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "swing it as a weapon (improvised, 1d8)",
+     "on_success": [
+      {
+       "op": "improvised_weapon",
+       "dice": "1d8",
+       "type": "bludgeoning"
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 10,
+      "skill": "athletics"
+     }
+    },
+    "jump": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "hop over",
+     "on_success": [
+      {
+       "op": "actor_to",
+       "to": "far_side"
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "barrel": {
+   "name": "barrel",
+   "sym": "b",
+   "kind": "object",
+   "size": "Medium",
+   "material": "wood",
+   "ac": 15,
+   "hp": 18,
+   "flammable": "normal",
+   "cover": "half",
+   "movable": {
+    "str_dc": 10,
+    "roll": true
+   },
+   "users": [
+    "pc",
+    "npc",
+    "monster"
+   ],
+   "pri": 5,
+   "desc": "a wooden barrel",
+   "state": {
+    "mode": "upright"
+   },
+   "interactions": {
+    "hide_behind": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "take cover",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Crouched behind the barrel: half cover (+2 AC and Dex saves)."
+      }
+     ],
+     "on_fail": []
+    },
+    "roll": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "roll it up to 15 ft; it bowls over anyone in its path",
+     "on_success": [
+      {
+       "op": "move_self",
+       "ft": 15,
+       "dir": "away",
+       "roll_hits": "1d6"
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "It rocks and settles."
+      }
+     ],
+     "check": {
+      "ability": "str",
+      "dc": 10,
+      "skill": "athletics"
+     }
+    },
+    "tip": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "tip it over and let the contents out",
+     "on_success": [
+      {
+       "op": "spill_contents"
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 8,
+      "skill": "athletics"
+     }
+    },
+    "kick": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "kick it 5 ft",
+     "on_success": [
+      {
+       "op": "move_self",
+       "ft": 5,
+       "dir": "away"
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 10,
+      "skill": "athletics"
+     }
+    },
+    "climb": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "hop up on top",
+     "on_success": [
+      {
+       "op": "actor_onto"
+      }
+     ],
+     "on_fail": []
+    },
+    "burn": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "set it alight",
+     "on_success": [
+      {
+       "op": "ignite"
+      }
+     ],
+     "on_fail": []
+    }
+   },
+   "on_break": [
+    {
+     "op": "spill_contents"
+    }
+   ],
+   "contents": "ale"
+  },
+  "barrel_oil": {
+   "name": "oil cask",
+   "sym": "o",
+   "kind": "object",
+   "size": "Medium",
+   "material": "wood",
+   "ac": 15,
+   "hp": 18,
+   "flammable": "high",
+   "cover": "half",
+   "movable": {
+    "str_dc": 12,
+    "roll": true
+   },
+   "users": [
+    "pc",
+    "npc",
+    "monster"
+   ],
+   "pri": 5,
+   "desc": "a cask that smells of lamp oil",
+   "desc_public": "cask (the bung leaks a lamp-oil smell)",
+   "interactions": {
+    "hide_behind": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "take cover",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Crouched behind the cask: half cover."
+      }
+     ],
+     "on_fail": []
+    },
+    "roll": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "roll it up to 15 ft",
+     "on_success": [
+      {
+       "op": "move_self",
+       "ft": 15,
+       "dir": "away",
+       "roll_hits": "1d6"
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "It rocks and settles."
+      }
+     ],
+     "check": {
+      "ability": "str",
+      "dc": 12,
+      "skill": "athletics"
+     }
+    },
+    "tip": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "tip it and let the oil run",
+     "on_success": [
+      {
+       "op": "spill_contents"
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 10,
+      "skill": "athletics"
+     }
+    },
+    "ignite": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "set it alight",
+     "on_success": [
+      {
+       "op": "ignite"
+      }
+     ],
+     "on_fail": []
+    }
+   },
+   "on_break": [
+    {
+     "op": "spill_contents"
+    }
+   ],
+   "contents": "oil"
+  },
+  "crate": {
+   "name": "crate",
+   "sym": "c",
+   "kind": "object",
+   "size": "Medium",
+   "material": "wood",
+   "ac": 15,
+   "hp": 18,
+   "flammable": "normal",
+   "cover": "half",
+   "movable": {
+    "str_dc": 10
+   },
+   "users": [
+    "pc",
+    "npc",
+    "monster"
+   ],
+   "pri": 5,
+   "desc": "a wooden crate",
+   "interactions": {
+    "hide_behind": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "take cover",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Half cover behind the crate."
+      }
+     ],
+     "on_fail": []
+    },
+    "climb": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "climb on top",
+     "on_success": [
+      {
+       "op": "actor_onto"
+      }
+     ],
+     "on_fail": []
+    },
+    "push": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "shove it 5 ft",
+     "on_success": [
+      {
+       "op": "move_self",
+       "ft": 5,
+       "dir": "away"
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 10,
+      "skill": "athletics"
+     }
+    },
+    "smash": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "smash it open",
+     "on_success": [
+      {
+       "op": "break"
+      }
+     ],
+     "on_fail": []
+    }
+   },
+   "on_break": [
+    {
+     "op": "spawn",
+     "type": "rubble",
+     "cells": "self"
+    }
+   ]
+  },
+  "statue": {
+   "name": "statue",
+   "sym": "S",
+   "kind": "object",
+   "size": "Large",
+   "material": "stone",
+   "ac": 17,
+   "hp": 27,
+   "cover": "three_quarters",
+   "movable": {
+    "str_dc": 22
+   },
+   "pri": 6,
+   "blocks_move": true,
+   "desc": "a stone statue",
+   "height_ft": 8,
+   "users": [
+    "pc",
+    "npc",
+    "monster"
+   ],
+   "interactions": {
+    "topple": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "topple it in a line 10 ft long",
+     "on_success": [
+      {
+       "op": "topple",
+       "ft": 10,
+       "dice": "3d6",
+       "type": "bludgeoning",
+       "save": {
+        "ability": "dex",
+        "dc": 13
+       }
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "It rocks on its plinth."
+      }
+     ],
+     "check": {
+      "ability": "str",
+      "dc": 18,
+      "skill": "athletics"
+     }
+    },
+    "hide_behind": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "take cover",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Three-quarters cover behind the statue."
+      }
+     ],
+     "on_fail": []
+    }
+   },
+   "on_break": [
+    {
+     "op": "spawn",
+     "type": "rubble",
+     "cells": "self"
+    }
+   ]
+  },
+  "altar": {
+   "name": "altar",
+   "sym": "A",
+   "kind": "object",
+   "size": "Large",
+   "material": "stone",
+   "ac": 17,
+   "hp": 27,
+   "cover": "half",
+   "blocks_move": false,
+   "difficult": true,
+   "pri": 5,
+   "desc": "a stone altar",
+   "interactions": {
+    "hide_behind": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "take cover",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Half cover."
+      }
+     ],
+     "on_fail": []
+    },
+    "climb": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "climb on",
+     "on_success": [
+      {
+       "op": "actor_onto"
+      }
+     ],
+     "on_fail": []
+    }
+   },
+   "on_break": [
+    {
+     "op": "spawn",
+     "type": "rubble",
+     "cells": "self"
+    }
+   ]
+  },
+  "bier": {
+   "name": "bier",
+   "sym": "n",
+   "kind": "object",
+   "size": "Large",
+   "material": "wood",
+   "ac": 15,
+   "hp": 27,
+   "flammable": "normal",
+   "cover": "half",
+   "pri": 4,
+   "desc": "a funeral bier",
+   "interactions": {
+    "hide_behind": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "take cover",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Half cover."
+      }
+     ],
+     "on_fail": []
+    },
+    "burn": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "set it alight",
+     "on_success": [
+      {
+       "op": "ignite"
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "brazier": {
+   "name": "brazier",
+   "sym": "&",
+   "kind": "object",
+   "size": "Small",
+   "material": "iron",
+   "ac": 19,
+   "hp": 10,
+   "cover": "none",
+   "fire_source": true,
+   "light": {
+    "bright": 15,
+    "dim": 15
+   },
+   "movable": {
+    "str_dc": 8
+   },
+   "pri": 5,
+   "state": {
+    "mode": "lit"
+   },
+   "desc": "an iron brazier with glowing coals",
+   "modes": {
+    "lit": {},
+    "out": {
+     "fire_source": false,
+     "light": null,
+     "name": "cold brazier"
+    },
+    "toppled": {
+     "fire_source": false,
+     "light": null,
+     "name": "toppled brazier"
+    }
+   },
+   "interactions": {
+    "topple": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "kick it over",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "toppled"
+      },
+      {
+       "op": "spawn",
+       "type": "fire",
+       "cells": "away_adjacent"
+      },
+      {
+       "op": "damage",
+       "area": "away_adjacent",
+       "dice": "1d6",
+       "type": "fire",
+       "save": {
+        "ability": "dex",
+        "dc": 11,
+        "half": false,
+        "negates": true
+       }
+      },
+      {
+       "op": "fact",
+       "text": "Coals scatter across the floor."
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "It wobbles and steadies."
+      }
+     ],
+     "check": {
+      "ability": "str",
+      "dc": 8,
+      "skill": "athletics"
+     },
+     "requires_mode": [
+      "lit"
+     ]
+    },
+    "douse": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "smother it",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "out"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "lit"
+     ]
+    },
+    "light": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "relight it",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "lit"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "out"
+     ]
+    }
+   }
+  },
+  "banner": {
+   "name": "banner",
+   "sym": "!",
+   "kind": "object",
+   "size": "Medium",
+   "material": "cloth",
+   "ac": 11,
+   "hp": 5,
+   "flammable": "high",
+   "cover": "none",
+   "elev_ft": 0,
+   "hang": true,
+   "pri": 3,
+   "desc": "a hanging banner",
+   "interactions": {
+    "climb": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "climb it",
+     "on_success": [
+      {
+       "op": "actor_onto"
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 12,
+      "skill": "athletics"
+     }
+    },
+    "pull_down": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "rip it down on whoever is under it",
+     "on_success": [
+      {
+       "op": "remove"
+      },
+      {
+       "op": "condition_area",
+       "area": "adjacent",
+       "name": "restrained",
+       "save": {
+        "ability": "dex",
+        "dc": 11
+       },
+       "text": "The banner drops over those below."
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 10,
+      "skill": "athletics"
+     }
+    },
+    "ignite": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "set it alight",
+     "on_success": [
+      {
+       "op": "ignite"
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "cart": {
+   "name": "cartwheel / cart",
+   "sym": "Q",
+   "kind": "object",
+   "size": "Large",
+   "material": "wood",
+   "ac": 15,
+   "hp": 27,
+   "flammable": "normal",
+   "cover": "three_quarters",
+   "movable": {
+    "str_dc": 14,
+    "roll": true
+   },
+   "difficult": true,
+   "pri": 5,
+   "desc": "a cart",
+   "interactions": {
+    "overturn": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "tip it over",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "The cart tips: three-quarters cover along its length, wheels still turning."
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 14,
+      "skill": "athletics"
+     }
+    },
+    "roll": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "shove it rolling",
+     "on_success": [
+      {
+       "op": "move_self",
+       "ft": 10,
+       "dir": "away",
+       "roll_hits": "2d6"
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 14,
+      "skill": "athletics"
+     }
+    }
+   }
+  },
+  "lamp_post": {
+   "name": "lamp post",
+   "sym": "L",
+   "kind": "object",
+   "size": "Medium",
+   "material": "iron",
+   "ac": 19,
+   "hp": 18,
+   "light": {
+    "bright": 20,
+    "dim": 20
+   },
+   "blocks_move": false,
+   "cover": "half",
+   "pri": 4,
+   "desc": "a lamp post"
+  },
+  "torch_sconce": {
+   "name": "wall torch",
+   "sym": "!",
+   "kind": "object",
+   "size": "Tiny",
+   "material": "wood",
+   "light": {
+    "bright": 20,
+    "dim": 20
+   },
+   "flammable": "normal",
+   "pri": 3,
+   "desc": "a torch in a wall sconce",
+   "hp": 5,
+   "ac": 11,
+   "interactions": {
+    "take": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "free",
+     "text": "take the torch",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Torch taken (burning, 1d4... bright 20 ft)."
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "table_long": {
+   "name": "long table",
+   "sym": "T",
+   "kind": "object",
+   "size": "Large",
+   "material": "wood",
+   "ac": 15,
+   "hp": 27,
+   "flammable": "normal",
+   "cover": "half",
+   "difficult": true,
+   "movable": {
+    "str_dc": 14
+   },
+   "pri": 5,
+   "desc": "a long feast table",
+   "interactions": {
+    "overturn": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "flip it",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Heavy table crashed on its side: three-quarters cover."
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 14,
+      "skill": "athletics"
+     }
+    },
+    "jump": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "hop up and run along it",
+     "on_success": [
+      {
+       "op": "actor_onto"
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "rail": {
+   "name": "ship's rail",
+   "sym": "=",
+   "kind": "ship",
+   "cover": "half",
+   "forced_stop": true,
+   "difficult": true,
+   "material": "wood",
+   "ac": 15,
+   "hp": 27,
+   "flammable": "normal",
+   "pri": 5,
+   "desc": "a waist-high rail",
+   "interactions": {
+    "vault": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "vault over the rail",
+     "on_success": [
+      {
+       "op": "actor_to",
+       "to": "far_side"
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "Hangs on the rail; stays on deck."
+      }
+     ],
+     "check": {
+      "ability": "str",
+      "dc": 10,
+      "skill": "athletics"
+     }
+    },
+    "lean": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "free",
+     "text": "brace",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Braced against the rail: advantage on the lurch save."
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "mast": {
+   "name": "mast",
+   "sym": "M",
+   "kind": "ship",
+   "blocks_move": true,
+   "cover": "three_quarters",
+   "material": "wood",
+   "ac": 15,
+   "hp": 54,
+   "size": "Large",
+   "flammable": "normal",
+   "threshold": 10,
+   "height_ft": 40,
+   "pri": 7,
+   "desc": "a mast",
+   "interactions": {
+    "climb": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "climb to the crow's nest (30 ft up)",
+     "on_success": [
+      {
+       "op": "actor_elev",
+       "ft": 30
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "Slides back down."
+      }
+     ],
+     "check": {
+      "ability": "str",
+      "dc": 10,
+      "skill": "athletics"
+     }
+    },
+    "hide_behind": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "take cover",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Three-quarters cover behind the mast."
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "rigging": {
+   "name": "rigging",
+   "sym": "r",
+   "kind": "ship",
+   "difficult": true,
+   "material": "rope",
+   "ac": 11,
+   "hp": 5,
+   "flammable": "normal",
+   "climb": true,
+   "pri": 3,
+   "desc": "ropes and ratlines",
+   "interactions": {
+    "climb": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "climb the ratlines (20 ft up)",
+     "on_success": [
+      {
+       "op": "actor_elev",
+       "ft": 20
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 8,
+      "skill": "athletics"
+     }
+    },
+    "swing": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "swing on a rope (up to 20 ft)",
+     "on_success": [
+      {
+       "op": "swing_to"
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "swing_fail"
+      }
+     ],
+     "check": {
+      "ability": "dex",
+      "dc": 13,
+      "skill": "acrobatics"
+     }
+    },
+    "cut": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "cut the lines",
+     "on_success": [
+      {
+       "op": "break"
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "hatch": {
+   "name": "hatch",
+   "sym": "h",
+   "kind": "ship",
+   "state": {
+    "mode": "closed"
+   },
+   "material": "wood",
+   "ac": 15,
+   "hp": 18,
+   "flammable": "normal",
+   "pri": 4,
+   "desc": "a deck hatch",
+   "modes": {
+    "closed": {},
+    "open": {
+     "depth_ft": 10,
+     "name": "open hatch"
+    },
+    "broken": {
+     "depth_ft": 10
+    }
+   },
+   "interactions": {
+    "open": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "heave the hatch open",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "open"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "closed"
+     ]
+    },
+    "close": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "drop it shut",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "closed"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "open"
+     ]
+    }
+   }
+  },
+  "cannon": {
+   "name": "cannon",
+   "sym": "K",
+   "kind": "ship",
+   "size": "Large",
+   "material": "iron",
+   "ac": 19,
+   "hp": 75,
+   "movable": {
+    "str_dc": 20,
+    "heavy": true
+   },
+   "cover": "three_quarters",
+   "blocks_move": true,
+   "pri": 6,
+   "weapon": "cannon",
+   "state": {
+    "lashed": true,
+    "loaded": false
+   },
+   "desc": "a ship's cannon",
+   "interactions": {
+    "load": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "load it (action)",
+     "on_success": [
+      {
+       "op": "set",
+       "key": "loaded",
+       "value": true
+      }
+     ],
+     "on_fail": []
+    },
+    "fire": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "fire it (needs to be loaded, DM rolls the attack for an NPC crew)",
+     "on_success": [
+      {
+       "op": "siege_fire",
+       "weapon": "cannon"
+      }
+     ],
+     "on_fail": [],
+     "requires_state": {
+      "loaded": true
+     }
+    },
+    "aim": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "move",
+     "text": "train it on a target",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Aimed; the next shot has no extra penalty."
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "ballista": {
+   "name": "ballista",
+   "sym": "V",
+   "kind": "ship",
+   "size": "Large",
+   "material": "wood",
+   "ac": 15,
+   "hp": 50,
+   "movable": {
+    "str_dc": 18,
+    "heavy": true
+   },
+   "cover": "half",
+   "blocks_move": true,
+   "pri": 6,
+   "weapon": "ballista",
+   "desc": "a mounted ballista",
+   "interactions": {
+    "load": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "load a bolt (action)",
+     "on_success": [
+      {
+       "op": "set",
+       "key": "loaded",
+       "value": true
+      }
+     ],
+     "on_fail": []
+    },
+    "fire": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "fire it",
+     "on_success": [
+      {
+       "op": "siege_fire",
+       "weapon": "ballista"
+      }
+     ],
+     "on_fail": [],
+     "requires_state": {
+      "loaded": true
+     }
+    }
+   }
+  },
+  "wheel": {
+   "name": "ship's wheel",
+   "sym": "U",
+   "kind": "ship",
+   "size": "Medium",
+   "material": "wood",
+   "ac": 15,
+   "hp": 18,
+   "blocks_move": true,
+   "cover": "half",
+   "pri": 5,
+   "desc": "the ship's wheel",
+   "interactions": {
+    "steer": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "take the wheel",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Course held."
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "fact",
+       "text": "The ship yaws; next lurch save has disadvantage."
+      }
+     ],
+     "check": {
+      "ability": "wis",
+      "dc": 12,
+      "skill": "survival"
+     }
+    }
+   }
+  },
+  "boarding_plank": {
+   "name": "boarding plank",
+   "sym": "p",
+   "kind": "ship",
+   "material": "wood",
+   "ac": 15,
+   "hp": 18,
+   "pri": 4,
+   "desc": "a narrow plank between two vessels",
+   "hazard": {
+    "on_enter": {
+     "save": {
+      "ability": "dex",
+      "dc": 10,
+      "skill": "acrobatics"
+     },
+     "fail": [
+      {
+       "op": "fall",
+       "ft": 10,
+       "into": "water"
+      }
+     ],
+     "when": "rough_sea"
+    }
+   }
+  },
+  "rope_line": {
+   "name": "hanging rope",
+   "sym": "j",
+   "kind": "ship",
+   "material": "rope",
+   "ac": 11,
+   "hp": 2,
+   "climb": true,
+   "pri": 3,
+   "desc": "a rope hanging from above",
+   "interactions": {
+    "climb": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "climb it",
+     "on_success": [
+      {
+       "op": "actor_elev",
+       "ft": 15
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 8,
+      "skill": "athletics"
+     }
+    },
+    "swing": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "swing on it",
+     "on_success": [
+      {
+       "op": "swing_to"
+      }
+     ],
+     "on_fail": [
+      {
+       "op": "swing_fail"
+      }
+     ],
+     "check": {
+      "ability": "dex",
+      "dc": 12,
+      "skill": "acrobatics"
+     }
+    }
+   }
+  },
+  "pier": {
+   "name": "pier planks",
+   "sym": "=",
+   "kind": "ship",
+   "material": "wood",
+   "ac": 15,
+   "hp": 18,
+   "flammable": "normal",
+   "pri": 3,
+   "desc": "weathered pier planks",
+   "sym_hidden": true
+  },
+  "piling": {
+   "name": "piling",
+   "sym": "i",
+   "kind": "ship",
+   "blocks_move": true,
+   "cover": "half",
+   "material": "wood",
+   "ac": 15,
+   "hp": 54,
+   "size": "Medium",
+   "pri": 5,
+   "desc": "a mooring post or piling"
+  },
+  "driftwood": {
+   "name": "driftwood",
+   "sym": "d",
+   "kind": "object",
+   "size": "Large",
+   "material": "wood",
+   "ac": 15,
+   "hp": 27,
+   "flammable": "normal",
+   "cover": "half",
+   "movable": {
+    "str_dc": 14
+   },
+   "pri": 4,
+   "desc": "a bleached log"
+  },
+  "boulder": {
+   "name": "boulder",
+   "sym": "B",
+   "kind": "object",
+   "size": "Large",
+   "material": "stone",
+   "ac": 17,
+   "hp": 27,
+   "cover": "three_quarters",
+   "blocks_move": true,
+   "movable": {
+    "str_dc": 22
+   },
+   "pri": 6,
+   "desc": "a boulder",
+   "height_ft": 6
+  },
+  "stalagmite": {
+   "name": "stalagmite",
+   "sym": "|",
+   "kind": "object",
+   "size": "Medium",
+   "material": "stone",
+   "ac": 17,
+   "hp": 18,
+   "cover": "half",
+   "blocks_move": false,
+   "difficult": true,
+   "pri": 4,
+   "desc": "a stone spike rising from the floor"
+  },
+  "fallen_chandelier": {
+   "name": "fallen chandelier",
+   "sym": "x",
+   "kind": "object",
+   "size": "Medium",
+   "material": "iron",
+   "ac": 19,
+   "hp": 18,
+   "cover": "half",
+   "difficult": true,
+   "pri": 4,
+   "desc": "a wrecked chandelier"
+  },
+  "sfx_area": {
+   "name": "spell area",
+   "sym": "*",
+   "kind": "spell",
+   "pri": 3,
+   "desc": "a magical area effect (FB-34: spellfx.py overrides name/sym/props per spell)"
+  },
+  "kelp": {
+   "name": "kelp",
+   "sym": "k",
+   "kind": "terrain",
+   "difficult": true,
+   "obscure": "light",
+   "cover": "half",
+   "hp": 5,
+   "ac": 9,
+   "material": "cloth",
+   "pri": 2,
+   "underwater": true,
+   "desc": "a swaying kelp stand: Difficult Terrain, lightly obscured, half cover; a blade cuts a lane",
+   "interactions": {
+    "cut": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "hack a lane through the kelp",
+     "on_success": [
+      {
+       "op": "break"
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "silt_cloud": {
+   "name": "silt cloud",
+   "sym": "e",
+   "kind": "zone",
+   "obscure": "heavy",
+   "pri": 4,
+   "rounds": 10,
+   "underwater": true,
+   "desc": "churned silt: heavily obscured; clears in about a minute (10 rounds) or at once in a current"
+  },
+  "current": {
+   "name": "tidal current",
+   "sym": "f",
+   "kind": "zone",
+   "pri": 2,
+   "underwater": true,
+   "desc": "a running current through a passage (slack / ebb / flood)",
+   "hazard": {
+    "on_enter": {
+     "save": {
+      "ability": "str",
+      "dc": 12
+     },
+     "fail": [
+      {
+       "op": "fact",
+       "text": "The current takes hold: the creature is swept 10 feet down-current (the DM moves it; Athletics DC 15 or a Swim Speed lets it hold its place)."
+      }
+     ]
+    }
+   }
+  },
+  "air_pocket": {
+   "name": "air pocket",
+   "sym": "q",
+   "kind": "zone",
+   "air": true,
+   "pri": 3,
+   "underwater": true,
+   "desc": "breathable air trapped under a dome: no breath clock inside; fire burns again (no Fire Resistance from water in the air)"
+  },
+  "coral_spire": {
+   "name": "coral spire",
+   "sym": "l",
+   "kind": "object",
+   "size": "Medium",
+   "material": "stone",
+   "ac": 15,
+   "hp": 30,
+   "cover": "three_quarters",
+   "blocks_move": true,
+   "pri": 4,
+   "underwater": true,
+   "sharp": true,
+   "desc": "a razor-edged coral column"
+  },
+  "wreck_timber": {
+   "name": "wreck timbers",
+   "sym": "z",
+   "kind": "object",
+   "size": "Medium",
+   "material": "wood",
+   "ac": 13,
+   "hp": 18,
+   "cover": "half",
+   "difficult": true,
+   "flammable": "low",
+   "pri": 3,
+   "underwater": true,
+   "desc": "drowned ribs and planking of a wreck"
+  },
+  "dive_line": {
+   "name": "dive line",
+   "sym": "m",
+   "kind": "ship",
+   "material": "rope",
+   "ac": 11,
+   "hp": 2,
+   "climb": true,
+   "pri": 3,
+   "underwater": true,
+   "desc": "a weighted rope-and-line to the surface; three tugs mean haul, one means stop",
+   "interactions": {
+    "climb": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "follow the line up or down",
+     "on_success": [
+      {
+       "op": "actor_elev",
+       "ft": 15
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 8,
+      "skill": "athletics"
+     }
+    },
+    "signal": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "tug the signal code",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "Three tugs: the line-tender hauls. One tug: stop. Two tugs: send air."
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "diving_bell": {
+   "name": "diving bell",
+   "sym": "$",
+   "kind": "ship",
+   "size": "Large",
+   "material": "iron",
+   "ac": 17,
+   "hp": 60,
+   "cover": "three_quarters",
+   "blocks_move": true,
+   "air": true,
+   "pri": 5,
+   "underwater": true,
+   "desc": "an open-bottomed iron bell holding breathable air for four Medium creatures for an hour; lowered on a winch cable",
+   "interactions": {
+    "signal": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "ring the bell-code to the winch crew",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "The winch crew above answers: haul, lower or hold."
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  },
+  "flooded_hatch": {
+   "name": "flooded hatch (moon pool)",
+   "sym": "@",
+   "kind": "ship",
+   "state": {
+    "mode": "closed"
+   },
+   "material": "wood",
+   "ac": 15,
+   "hp": 18,
+   "pri": 4,
+   "underwater": true,
+   "desc": "a floor hatch over open sea inside the hull",
+   "modes": {
+    "closed": {},
+    "open": {
+     "deep_water": true,
+     "douses": true,
+     "name": "open moon pool"
+    }
+   },
+   "interactions": {
+    "open": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "unbar the hatch: the sea fills the well to the waterline",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "open"
+      }
+     ],
+     "on_fail": [],
+     "requires_mode": [
+      "closed"
+     ]
+    },
+    "close": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "drag the hatch shut and bar it",
+     "on_success": [
+      {
+       "op": "mode",
+       "set": "closed"
+      }
+     ],
+     "on_fail": [],
+     "check": {
+      "ability": "str",
+      "dc": 10,
+      "skill": "athletics"
+     },
+     "requires_mode": [
+      "open"
+     ]
+    }
+   }
+  },
+  "tide_cage": {
+   "name": "tide cage",
+   "sym": "9",
+   "kind": "ship",
+   "size": "Medium",
+   "material": "iron",
+   "ac": 15,
+   "hp": 27,
+   "cover": "half",
+   "pri": 4,
+   "underwater": true,
+   "desc": "a slatted cage on a boom, lowered to the waterline so a sea-bound guest can talk face to face; also a safe lift for the injured",
+   "interactions": {
+    "lower": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "lower the cage into the water",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "The cage drops to the waterline; a water-bound guest can come alongside."
+      }
+     ],
+     "on_fail": []
+    },
+    "raise": {
+     "who": [
+      "pc",
+      "npc",
+      "monster"
+     ],
+     "reach_ft": 5,
+     "action": "action",
+     "text": "raise the cage",
+     "on_success": [
+      {
+       "op": "fact",
+       "text": "The cage is hauled back to the rail."
+      }
+     ],
+     "on_fail": []
+    }
+   }
+  }
+ }
+}

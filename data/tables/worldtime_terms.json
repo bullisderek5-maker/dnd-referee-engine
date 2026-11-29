@@ -1,0 +1,467 @@
+{
+ "_comment": "Term registry for worldtime.py. level: navy_std = standard US Navy / plain, never glossed; common = plain English, not glossed; rare = gloss once on first use (gloss_first). Callers keep the `seen` set (e.g. game['worldtime_glossed']). the DM is ex-Navy: sailor terms default to US Navy standard; 'the lee' etc. are glossed.",
+ "terms": {
+  "bell": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "bells": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "watch": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "forenoon watch": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "afternoon watch": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "first dog watch": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "last dog watch": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "middle watch": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "morning watch": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "first watch": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "port": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "starboard": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "windward": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "leeward": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "flood": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "ebb": {
+   "gloss": "the falling tide, water running out to sea",
+   "level": "common",
+   "gloss_first": false,
+   "dialects": []
+  },
+  "tide": {
+   "gloss": "the twice-daily rise and fall of the sea (about 12 hours 25 minutes from high water to high water)",
+   "level": "common",
+   "gloss_first": false,
+   "dialects": []
+  },
+  "high water": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "low water": {
+   "gloss": "",
+   "level": "navy_std",
+   "gloss_first": false,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "slack water": {
+   "gloss": "the pause at high or low tide when the water is not moving either way",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "sailor",
+    "harbor",
+    "navy"
+   ]
+  },
+  "half-glass": {
+   "gloss": "an old sandglass measure: about fifteen minutes",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "sailor"
+   ]
+  },
+  "glass": {
+   "gloss": "an old sandglass measure: one turn of the half-hour glass, which is what a bell counts",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "the set of the tide": {
+   "gloss": "the direction the tidal current is pushing the ship",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "sailor"
+   ]
+  },
+  "heaving the log": {
+   "gloss": "throwing the chip-log over the stern to measure the ship's speed",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "sailor",
+    "navy"
+   ]
+  },
+  "the lee": {
+   "gloss": "the sheltered side, away from the wind (say leeward)",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "sailor"
+   ]
+  },
+  "spring tide": {
+   "gloss": "the biggest tides of the month, at new and full moon",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": []
+  },
+  "neap tide": {
+   "gloss": "the smallest tides of the month, at the quarter moons",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": []
+  },
+  "harbor bell": {
+   "gloss": "the bell the harbormaster rings at dawn, noon and sundown to open and close the quays",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "harbor",
+    "town"
+   ]
+  },
+  "tenday": {
+   "gloss": "a ten-day week; three to a month",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": []
+  },
+  "Marketday": {
+   "gloss": "the fifth day of the tenday, when the town market opens; a homebrew custom",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "harbor",
+    "town",
+    "folk"
+   ]
+  },
+  "Restday": {
+   "gloss": "the tenth day of the tenday, the temple day when honest work stops after noon; a homebrew custom",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": []
+  },
+  "Tallyday": {
+   "gloss": "the first day of the tenday, when wages, rents and tabs come due; a homebrew custom",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": []
+  },
+  "matins": {
+   "gloss": "the night office of prayer, deep in the night",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "scholar"
+   ]
+  },
+  "lauds": {
+   "gloss": "the dawn office of prayer",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "scholar"
+   ]
+  },
+  "prime": {
+   "gloss": "the first hour after sunrise",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "scholar"
+   ]
+  },
+  "terce": {
+   "gloss": "the mid-morning hour, about the third hour of the day",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "scholar"
+   ]
+  },
+  "sext": {
+   "gloss": "the noon hour, the sixth hour of the day",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "scholar"
+   ]
+  },
+  "none": {
+   "gloss": "the mid-afternoon hour the ninth hour of the day, said like 'known'",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "scholar"
+   ]
+  },
+  "vespers": {
+   "gloss": "the evening office at sundown",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "scholar"
+   ]
+  },
+  "compline": {
+   "gloss": "the last office of the day, before sleep",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "scholar"
+   ]
+  },
+  "the Fading": {
+   "gloss": "the month Eleint",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "folk",
+    "scholar",
+    "sea_elf",
+    "fey"
+   ]
+  },
+  "Deepwinter": {
+   "gloss": "the month Hammer",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "folk",
+    "scholar",
+    "sea_elf",
+    "fey"
+   ]
+  },
+  "the Claw of Winter": {
+   "gloss": "the month Alturiak",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "folk",
+    "scholar",
+    "sea_elf",
+    "fey"
+   ]
+  },
+  "the Claw of Sunsets": {
+   "gloss": "the month Ches",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "folk",
+    "scholar",
+    "sea_elf",
+    "fey"
+   ]
+  },
+  "the Claw of Storms": {
+   "gloss": "the month Tarsakh",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "folk",
+    "scholar",
+    "sea_elf",
+    "fey"
+   ]
+  },
+  "the Melting": {
+   "gloss": "the month Mirtul",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "folk",
+    "scholar",
+    "sea_elf",
+    "fey"
+   ]
+  },
+  "the Time of Flowers": {
+   "gloss": "the month Kythorn",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "folk",
+    "scholar",
+    "sea_elf",
+    "fey"
+   ]
+  },
+  "Summertide": {
+   "gloss": "the month Flamerule",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "folk",
+    "scholar",
+    "sea_elf",
+    "fey"
+   ]
+  },
+  "Highsun": {
+   "gloss": "the month Eleasis",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "folk",
+    "scholar",
+    "sea_elf",
+    "fey"
+   ]
+  },
+  "Leaffall": {
+   "gloss": "the month Marpenoth",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "folk",
+    "scholar",
+    "sea_elf",
+    "fey"
+   ]
+  },
+  "the Rotting": {
+   "gloss": "the month Uktar",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "folk",
+    "scholar",
+    "sea_elf",
+    "fey"
+   ]
+  },
+  "the Drawing Down": {
+   "gloss": "the month Nightal",
+   "level": "rare",
+   "gloss_first": true,
+   "dialects": [
+    "folk",
+    "scholar",
+    "sea_elf",
+    "fey"
+   ]
+  }
+ }
+}

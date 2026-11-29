@@ -1,0 +1,20 @@
+{
+ "schema": "dnd-world-pack/1#companion",
+ "status": "example",
+ "_comment": "A COMPANION CONCEPT. companion_build.build_sheet(concept, level=N) turns this into a full player sheet from the SRD 5.2.1 class tables. Required keys: name, species, class, subclass, alignment, background, saves_prof, water_bound, abilities. Copy and edit for your own NPCs; nothing here comes from any other campaign.",
+ "concept": {
+  "id": "harbor_guide",
+  "name": "Harbor Guide",
+  "species": "human",
+  "class": "Ranger",
+  "subclass": "Hunter",
+  "alignment": "NG",
+  "background": "Soldier",
+  "saves_prof": ["str", "dex"],
+  "water_bound": false,
+  "abilities": {"str": 12, "dex": 16, "con": 13, "int": 10, "wis": 14, "cha": 11},
+  "role": "a local who knows the cove",
+  "personality": ["steady", "plain-spoken"],
+  "bond_start": 1
+ }
+}

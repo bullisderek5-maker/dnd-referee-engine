@@ -1,0 +1,22 @@
+{
+ "_comment": "FB-115, FB-122 Mission Gravity. Starting numbers are untested guesses; tune them in play. A campaign can override any of this in campaign_cfg `gravity`. Beats are meaningful player decisions; at most one counts per 5 game minutes, so one long walk is one beat.",
+ "beat_gap_s": 300,
+ "beat_commands": ["check", "parley", "say", "search", "travel", "rest", "encounter-end", "deescalate", "npc-act", "affinity", "quests"],
+ "main": {"ask": 20, "tell": 30, "make": 40},
+ "tier": {"fetch": {"ask": 4, "tell": 6}, "side": {"ask": 8, "tell": 12}, "companion": {"ask": 12, "tell": 18}, "free": {"ask": 6, "tell": 10}},
+ "make_rule": "Make forces the situation, never the choice. The captor arrives, the road closes, the deadline hits; what a character does stays the player's call, and there is always a way out. It uses normal encounter scaling and can't end the party by itself. Refusing has a cost: the world moves on and a clock advances. Never name the system to players.",
+ "make_limit": "No more than one Make until the main quest has advanced again (about once a chapter).",
+ "pc_capture": "A player character may be captured only with an escape available; the co-DM approves anything done to his character.",
+ "delivery": {
+  "ask": ["a passing remark from the source", "a rumor that fits the place", "something found on the road", "a small favor asked in the scene"],
+  "tell": ["a messenger or letter with a deadline", "a companion pressing the matter in plain words", "a rival moving on the same thing", "a visible consequence of waiting"],
+  "make": ["the source is threatened or taken", "the road or refuge closes", "an enemy of the main plot arrives in force", "a deadline strikes"]
+ },
+ "ladder": {"free": "side", "fetch": "side", "side": "companion", "companion": "main", "main": null},
+ "fetch_templates": [
+  {"id": "carry", "text": "{npc} at {place} will pay to have a parcel carried along the party's road."},
+  {"id": "find", "text": "{npc} at {place} has lost something small and will pay for its return."},
+  {"id": "pelts", "text": "{npc} at {place} wants a handful of pelts or herbs from nearby, and will pay by the piece."},
+  {"id": "word", "text": "{npc} at {place} wants word carried to someone further on."}
+ ]
+}

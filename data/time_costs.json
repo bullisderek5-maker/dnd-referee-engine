@@ -1,0 +1,24 @@
+{
+ "_comment": "BEAT-COST TABLE (v2.1 item M, editable). No beat is free: every command that is a beat of play advances the clock by these amounts and logs a TIME event with the reason. Seconds unless noted. In a fight the clock moves by ROUNDS (6 s each, charged as rounds end), not per action.",
+ "combat_round_s": 6,
+ "out_of_combat_action_s": 6,
+ "roleplay_turn_s": 60,
+ "dialogue": {"short_s": 60, "long_s": 600, "long_if_words_over": 40},
+ "read_s": {"perception": 60, "insight": 60, "investigation": 60, "medicine": 60},
+ "search": {"body_s": 600, "room_min_s": 600, "room_max_s": 1800, "room_default_s": 1200, "prisoner_s": 300},
+ "listen_look_s": 60,
+ "first_aid_s": 600,
+ "short_rest_s": 3600,
+ "long_rest_s": 28800,
+ "skills_s": {"default": 60, "search": 600, "investigation": 600, "perception": 60, "survival": 3600, "athletics": 60, "acrobatics": 60, "stealth": 600, "insight": 60,
+              "persuasion": 60, "intimidation": 60, "deception": 60, "performance": 60, "medicine": 600, "sleight_of_hand": 60, "arcana": 60, "history": 60, "religion": 60,
+              "nature": 60, "animal_handling": 60, "hide": 600, "utilize": 60},
+ "travel": {"pace_mph": {"slow": 2, "normal": 3, "fast": 4}, "terrain_mult": {"road": 1.0, "open": 1.0, "hills": 0.75, "forest": 0.5, "mountain": 0.5, "swamp": 0.5, "snow": 0.5, "difficult": 0.5}},
+ "wander_check_every_s": 600,
+ "hourly_weather_shift_chance": 0.08,
+ "start_words": {
+  "part_of_day": {"dawn": 5, "sunrise": 6, "morning": 8, "noon": 12, "midday": 12, "afternoon": 15, "dusk": 19, "sunset": 19, "evening": 20, "night": 22, "midnight": 0},
+  "weather": {"clear": "clear", "cloudy": "cloudy", "overcast": "cloudy", "fog": "fog", "mist": "fog", "drizzle": "drizzle", "sleet": "drizzle", "rain": "rain", "storm": "storm", "snow": "snow", "blizzard": "blizzard", "wind": "windy", "windy": "windy"},
+  "lighting": {"bright": "bright", "sunlight": "sunlight", "dim": "dim", "dark": "dark"}
+ }
+}

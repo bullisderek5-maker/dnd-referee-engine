@@ -1,0 +1,2842 @@
+{
+ "_comment": "WILD CAST intent tags (the DM 2026-11-20, FB-165; GENERAL, all campaigns). Every spell a wild caster can draw carries tags on three axes: PURPOSE (what it is for), FLAVOR (element / kind of magic), SHAPE (how it lands). The caster's intent is read on the same axes; wildcast.py grades each castable spell 0..1 against it and sorts them on ONE number line (1 = closest). Relations give partial credit so a near miss still ranks (ask for A, get A-minus/B). Add spells from any book by adding a row. v2 (beta fixes, same night): 'trickery' split into distraction / concealment; phrase `implies`; coverage factor (a spell close on several axes beats one perfect on a single axis); costly components gate.",
+ "weights": {
+  "purpose": 3,
+  "flavor": 2,
+  "shape": 1
+ },
+ "vocab": {
+  "purpose": [
+   "damage",
+   "heal",
+   "buff",
+   "protect",
+   "control",
+   "escape",
+   "info",
+   "utility",
+   "social",
+   "summon",
+   "debuff",
+   "distraction",
+   "concealment"
+  ],
+  "flavor": [
+   "fire",
+   "cold",
+   "lightning",
+   "thunder",
+   "acid",
+   "poison",
+   "necrotic",
+   "radiant",
+   "force",
+   "psychic",
+   "mind",
+   "illusion",
+   "earth",
+   "water",
+   "air",
+   "light",
+   "shadow",
+   "blade",
+   "nature",
+   "arcane",
+   "teleport"
+  ],
+  "shape": [
+   "self",
+   "touch",
+   "single",
+   "multi",
+   "area",
+   "ranged",
+   "melee",
+   "loud",
+   "visible",
+   "silent",
+   "stealthy"
+  ]
+ },
+ "related": {
+  "purpose": [
+   [
+    "control",
+    "debuff",
+    0.6
+   ],
+   [
+    "damage",
+    "control",
+    0.3
+   ],
+   [
+    "damage",
+    "debuff",
+    0.4
+   ],
+   [
+    "protect",
+    "buff",
+    0.5
+   ],
+   [
+    "heal",
+    "protect",
+    0.4
+   ],
+   [
+    "heal",
+    "buff",
+    0.3
+   ],
+   [
+    "escape",
+    "protect",
+    0.3
+   ],
+   [
+    "info",
+    "utility",
+    0.4
+   ],
+   [
+    "social",
+    "control",
+    0.4
+   ],
+   [
+    "summon",
+    "utility",
+    0.3
+   ],
+   [
+    "summon",
+    "damage",
+    0.3
+   ],
+   [
+    "escape",
+    "control",
+    0.2
+   ],
+   [
+    "distraction",
+    "control",
+    0.5
+   ],
+   [
+    "distraction",
+    "concealment",
+    0.3
+   ],
+   [
+    "distraction",
+    "social",
+    0.3
+   ],
+   [
+    "distraction",
+    "escape",
+    0.3
+   ],
+   [
+    "distraction",
+    "damage",
+    0.2
+   ],
+   [
+    "concealment",
+    "escape",
+    0.6
+   ],
+   [
+    "concealment",
+    "protect",
+    0.4
+   ],
+   [
+    "concealment",
+    "social",
+    0.2
+   ]
+  ],
+  "flavor": [
+   [
+    "fire",
+    "light",
+    0.3
+   ],
+   [
+    "cold",
+    "water",
+    0.4
+   ],
+   [
+    "illusion",
+    "psychic",
+    0.4
+   ],
+   [
+    "illusion",
+    "mind",
+    0.3
+   ],
+   [
+    "psychic",
+    "mind",
+    0.7
+   ],
+   [
+    "shadow",
+    "illusion",
+    0.3
+   ],
+   [
+    "earth",
+    "nature",
+    0.4
+   ],
+   [
+    "air",
+    "thunder",
+    0.3
+   ],
+   [
+    "necrotic",
+    "poison",
+    0.3
+   ],
+   [
+    "radiant",
+    "light",
+    0.6
+   ],
+   [
+    "force",
+    "arcane",
+    0.4
+   ],
+   [
+    "light",
+    "illusion",
+    0.3
+   ],
+   [
+    "teleport",
+    "air",
+    0.2
+   ]
+  ],
+  "shape": [
+   [
+    "area",
+    "multi",
+    0.6
+   ],
+   [
+    "self",
+    "touch",
+    0.5
+   ],
+   [
+    "melee",
+    "touch",
+    0.7
+   ],
+   [
+    "loud",
+    "visible",
+    0.5
+   ],
+   [
+    "silent",
+    "stealthy",
+    0.7
+   ],
+   [
+    "single",
+    "multi",
+    0.3
+   ]
+  ]
+ },
+ "keywords": {
+  "purpose": {
+   "damage": [
+    "hurt",
+    "kill",
+    "damage",
+    "blast",
+    "attack",
+    "destroy",
+    "smite",
+    "strike",
+    "wound",
+    "hit",
+    "fry",
+    "take out",
+    "take down",
+    "explode",
+    "murder",
+    "harm",
+    "zap",
+    "lethal",
+    "deadly"
+   ],
+   "heal": [
+    "heal",
+    "cure",
+    "patch",
+    "restore",
+    "revive",
+    "save his life",
+    "save her life",
+    "stabilize",
+    "health",
+    "mend wounds"
+   ],
+   "buff": [
+    "boost",
+    "strengthen",
+    "empower",
+    "faster",
+    "stronger",
+    "buff",
+    "enhance",
+    "help him fight",
+    "help her fight",
+    "power up"
+   ],
+   "protect": [
+    "protect",
+    "shield",
+    "defend",
+    "ward",
+    "block",
+    "guard",
+    "cover",
+    "armor",
+    "keep safe",
+    "keep them safe"
+   ],
+   "control": [
+    "stop",
+    "hold",
+    "pin",
+    "trap",
+    "slow",
+    "restrain",
+    "knock down",
+    "push",
+    "shove",
+    "stun",
+    "disable",
+    "entangle",
+    "scatter",
+    "freeze in place",
+    "keep them back",
+    "keep him back",
+    "knock some people down",
+    "knock people down",
+    "knock them down",
+    "prone",
+    "topple",
+    "trip"
+   ],
+   "escape": [
+    "escape",
+    "flee",
+    "run",
+    "get away",
+    "retreat",
+    "vanish",
+    "disappear",
+    "slip away",
+    "teleport",
+    "get out",
+    "teleport",
+    "blink",
+    "get onto",
+    "get over to",
+    "get across",
+    "reach the"
+   ],
+   "info": [
+    "find",
+    "detect",
+    "scout",
+    "sense",
+    "know",
+    "learn",
+    "identify",
+    "spy",
+    "search",
+    "look for"
+   ],
+   "utility": [
+    "open",
+    "unlock",
+    "carry",
+    "fix",
+    "repair",
+    "lift",
+    "clean",
+    "light up"
+   ],
+   "social": [
+    "persuade",
+    "charm",
+    "befriend",
+    "talk",
+    "convince",
+    "calm",
+    "friendly"
+   ],
+   "summon": [
+    "summon",
+    "conjure a creature",
+    "minion",
+    "call up"
+   ],
+   "debuff": [
+    "weaken",
+    "curse",
+    "blind",
+    "sicken",
+    "sap",
+    "hex"
+   ],
+   "distraction": [
+    "distract",
+    "distraction",
+    "diversion",
+    "divert",
+    "decoy",
+    "lure",
+    "bait",
+    "look away",
+    "draw attention",
+    "draw their attention",
+    "draw them",
+    "confuse",
+    "misdirect",
+    "fool",
+    "trick",
+    "fake",
+    "spectacle"
+   ],
+   "concealment": [
+    "hide",
+    "conceal",
+    "disguise",
+    "invisible",
+    "invisibility",
+    "blend in",
+    "unseen",
+    "cover tracks",
+    "camouflage"
+   ]
+  },
+  "flavor": {
+   "fire": [
+    "fire",
+    "burn",
+    "flame",
+    "flames",
+    "scorch",
+    "heat"
+   ],
+   "cold": [
+    "cold",
+    "ice",
+    "frost",
+    "freeze",
+    "chill"
+   ],
+   "lightning": [
+    "lightning",
+    "shock",
+    "electric",
+    "electricity"
+   ],
+   "thunder": [
+    "thunder",
+    "boom",
+    "bang",
+    "shockwave"
+   ],
+   "acid": [
+    "acid",
+    "corrode"
+   ],
+   "poison": [
+    "poison",
+    "toxic",
+    "venom",
+    "gas"
+   ],
+   "necrotic": [
+    "necrotic",
+    "death",
+    "rot",
+    "decay"
+   ],
+   "radiant": [
+    "radiant",
+    "holy",
+    "divine"
+   ],
+   "force": [
+    "force",
+    "raw magic"
+   ],
+   "psychic": [
+    "psychic",
+    "mind",
+    "mental",
+    "brain"
+   ],
+   "mind": [
+    "charm",
+    "fear",
+    "scare",
+    "frighten",
+    "sleep"
+   ],
+   "illusion": [
+    "illusion",
+    "illusionary",
+    "image",
+    "phantom",
+    "fake",
+    "mirage"
+   ],
+   "earth": [
+    "earth",
+    "stone",
+    "ground",
+    "rock",
+    "dirt"
+   ],
+   "water": [
+    "water",
+    "wave",
+    "flood"
+   ],
+   "air": [
+    "air",
+    "wind",
+    "gust"
+   ],
+   "light": [
+    "light",
+    "bright",
+    "flash",
+    "glow"
+   ],
+   "shadow": [
+    "shadow",
+    "dark",
+    "darkness"
+   ],
+   "blade": [
+    "blade",
+    "sword",
+    "daggers"
+   ],
+   "nature": [
+    "bugs",
+    "web",
+    "vines",
+    "nature"
+   ],
+   "teleport": [
+    "teleport",
+    "blink",
+    "poof",
+    "vanish and reappear"
+   ]
+  },
+  "shape": {
+   "self": [
+    "myself",
+    "himself",
+    "on me",
+    "on himself"
+   ],
+   "touch": [
+    "touch",
+    "grab"
+   ],
+   "single": [
+    "that guy",
+    "one of them",
+    "the leader",
+    "him",
+    "her",
+    "that one",
+    "single"
+   ],
+   "multi": [
+    "a few",
+    "two of them",
+    "several"
+   ],
+   "area": [
+    "group",
+    "crowd",
+    "all of them",
+    "everyone",
+    "area",
+    "them all",
+    "the lot",
+    "whole",
+    "area effect",
+    "aoe",
+    "people",
+    "bunch of them",
+    "cluster",
+    "amongst",
+    "among",
+    "all around"
+   ],
+   "ranged": [
+    "far",
+    "across",
+    "distance",
+    "from here",
+    "from range",
+    "from behind",
+    "over there",
+    "down the dock"
+   ],
+   "melee": [
+    "close",
+    "adjacent",
+    "next to"
+   ],
+   "loud": [
+    "loud",
+    "noise",
+    "noisy",
+    "boom",
+    "bang",
+    "racket",
+    "crash"
+   ],
+   "visible": [
+    "flash",
+    "show",
+    "visible",
+    "bright",
+    "big",
+    "spectacle",
+    "flashy",
+    "look away",
+    "draw attention"
+   ],
+   "silent": [
+    "quiet",
+    "quietly",
+    "silent",
+    "silently"
+   ],
+   "stealthy": [
+    "unseen",
+    "unnoticed",
+    "sneak",
+    "sneaky",
+    "hidden",
+    "without being seen"
+   ]
+  }
+ },
+ "spells": {
+  "Acid Splash": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "acid"
+   ],
+   "shape": [
+    "single",
+    "multi",
+    "ranged"
+   ]
+  },
+  "Blade Ward": {
+   "purpose": [
+    "protect"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Booming Blade": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "thunder",
+    "blade"
+   ],
+   "shape": [
+    "melee",
+    "single"
+   ]
+  },
+  "Chill Touch": {
+   "purpose": [
+    "damage",
+    "debuff"
+   ],
+   "flavor": [
+    "necrotic"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Control Flames": {
+   "purpose": [
+    "distraction",
+    "utility"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "ranged",
+    "visible",
+    "area"
+   ]
+  },
+  "Create Bonfire": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "ranged",
+    "area",
+    "visible"
+   ]
+  },
+  "Dancing Lights": {
+   "purpose": [
+    "distraction",
+    "utility"
+   ],
+   "flavor": [
+    "light",
+    "illusion"
+   ],
+   "shape": [
+    "ranged",
+    "visible"
+   ]
+  },
+  "Fire Bolt": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "ranged",
+    "single",
+    "visible"
+   ]
+  },
+  "Friends": {
+   "purpose": [
+    "social"
+   ],
+   "flavor": [
+    "mind"
+   ],
+   "shape": [
+    "single"
+   ]
+  },
+  "Frostbite": {
+   "purpose": [
+    "damage",
+    "debuff"
+   ],
+   "flavor": [
+    "cold"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Green-Flame Blade": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "fire",
+    "blade"
+   ],
+   "shape": [
+    "melee",
+    "multi",
+    "visible"
+   ]
+  },
+  "Gust": {
+   "purpose": [
+    "utility",
+    "control"
+   ],
+   "flavor": [
+    "air"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Infestation": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "poison",
+    "nature"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Light": {
+   "purpose": [
+    "utility"
+   ],
+   "flavor": [
+    "light"
+   ],
+   "shape": [
+    "touch",
+    "visible"
+   ]
+  },
+  "Lightning Lure": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "lightning"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Mage Hand": {
+   "purpose": [
+    "utility",
+    "distraction"
+   ],
+   "flavor": [
+    "arcane",
+    "force"
+   ],
+   "shape": [
+    "ranged",
+    "silent"
+   ]
+  },
+  "Mending": {
+   "purpose": [
+    "utility"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Message": {
+   "purpose": [
+    "utility",
+    "social"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "ranged",
+    "silent",
+    "single"
+   ]
+  },
+  "Mind Sliver": {
+   "purpose": [
+    "damage",
+    "debuff"
+   ],
+   "flavor": [
+    "psychic"
+   ],
+   "shape": [
+    "ranged",
+    "single",
+    "silent"
+   ]
+  },
+  "Minor Illusion": {
+   "purpose": [
+    "distraction",
+    "concealment"
+   ],
+   "flavor": [
+    "illusion"
+   ],
+   "shape": [
+    "ranged",
+    "visible",
+    "loud"
+   ]
+  },
+  "Mold Earth": {
+   "purpose": [
+    "utility",
+    "control"
+   ],
+   "flavor": [
+    "earth"
+   ],
+   "shape": [
+    "ranged",
+    "area"
+   ]
+  },
+  "Poison Spray": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "poison"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Prestidigitation": {
+   "purpose": [
+    "utility",
+    "distraction"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "ranged",
+    "visible"
+   ]
+  },
+  "Ray of Frost": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "cold"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Sapping Sting": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "necrotic"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Shape Water": {
+   "purpose": [
+    "utility"
+   ],
+   "flavor": [
+    "water"
+   ],
+   "shape": [
+    "ranged"
+   ]
+  },
+  "Shocking Grasp": {
+   "purpose": [
+    "damage",
+    "escape"
+   ],
+   "flavor": [
+    "lightning"
+   ],
+   "shape": [
+    "melee",
+    "touch",
+    "single"
+   ]
+  },
+  "Sword Burst": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "force",
+    "blade"
+   ],
+   "shape": [
+    "self",
+    "area"
+   ]
+  },
+  "Thunderclap": {
+   "purpose": [
+    "damage",
+    "distraction"
+   ],
+   "flavor": [
+    "thunder"
+   ],
+   "shape": [
+    "self",
+    "area",
+    "loud"
+   ]
+  },
+  "Toll the Dead": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "necrotic"
+   ],
+   "shape": [
+    "ranged",
+    "single",
+    "loud"
+   ]
+  },
+  "True Strike": {
+   "purpose": [
+    "buff"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Absorb Elements": {
+   "purpose": [
+    "protect",
+    "damage"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Alarm": {
+   "purpose": [
+    "info",
+    "protect"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "area",
+    "silent"
+   ]
+  },
+  "Burning Hands": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "self",
+    "area",
+    "visible"
+   ]
+  },
+  "Catapult": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "force",
+    "earth"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Cause Fear": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "mind"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Charm Person": {
+   "purpose": [
+    "social",
+    "control"
+   ],
+   "flavor": [
+    "mind"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Chromatic Orb": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "fire",
+    "cold",
+    "lightning",
+    "thunder",
+    "acid",
+    "poison"
+   ],
+   "shape": [
+    "ranged",
+    "single",
+    "visible"
+   ]
+  },
+  "Color Spray": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "light",
+    "illusion"
+   ],
+   "shape": [
+    "self",
+    "area",
+    "visible"
+   ]
+  },
+  "Comprehend Languages": {
+   "purpose": [
+    "info"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Detect Magic": {
+   "purpose": [
+    "info"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "self",
+    "area"
+   ]
+  },
+  "Disguise Self": {
+   "purpose": [
+    "concealment",
+    "escape"
+   ],
+   "flavor": [
+    "illusion"
+   ],
+   "shape": [
+    "self",
+    "stealthy"
+   ]
+  },
+  "Earth Tremor": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "earth"
+   ],
+   "shape": [
+    "self",
+    "area",
+    "loud",
+    "visible"
+   ]
+  },
+  "Expeditious Retreat": {
+   "purpose": [
+    "escape",
+    "buff"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "False Life": {
+   "purpose": [
+    "protect"
+   ],
+   "flavor": [
+    "necrotic"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Feather Fall": {
+   "purpose": [
+    "protect",
+    "escape"
+   ],
+   "flavor": [
+    "air"
+   ],
+   "shape": [
+    "multi",
+    "ranged"
+   ]
+  },
+  "Find Familiar": {
+   "purpose": [
+    "summon",
+    "info"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "single"
+   ]
+  },
+  "Fog Cloud": {
+   "purpose": [
+    "escape",
+    "concealment",
+    "control"
+   ],
+   "flavor": [
+    "water",
+    "air"
+   ],
+   "shape": [
+    "ranged",
+    "area",
+    "visible"
+   ]
+  },
+  "Grease": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "ranged",
+    "area"
+   ]
+  },
+  "Ice Knife": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "cold"
+   ],
+   "shape": [
+    "ranged",
+    "area",
+    "single"
+   ]
+  },
+  "Identify": {
+   "purpose": [
+    "info"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Illusory Script": {
+   "purpose": [
+    "concealment",
+    "utility"
+   ],
+   "flavor": [
+    "illusion"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Jump": {
+   "purpose": [
+    "buff",
+    "escape"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Longstrider": {
+   "purpose": [
+    "buff",
+    "escape"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Mage Armor": {
+   "purpose": [
+    "protect"
+   ],
+   "flavor": [
+    "force"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Magic Missile": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "force"
+   ],
+   "shape": [
+    "ranged",
+    "multi"
+   ]
+  },
+  "Protection from Evil and Good": {
+   "purpose": [
+    "protect"
+   ],
+   "flavor": [
+    "radiant"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Ray of Sickness": {
+   "purpose": [
+    "damage",
+    "debuff"
+   ],
+   "flavor": [
+    "poison"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Shield": {
+   "purpose": [
+    "protect"
+   ],
+   "flavor": [
+    "force"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Silent Image": {
+   "purpose": [
+    "distraction",
+    "concealment"
+   ],
+   "flavor": [
+    "illusion"
+   ],
+   "shape": [
+    "ranged",
+    "visible",
+    "silent"
+   ]
+  },
+  "Silvery Barbs": {
+   "purpose": [
+    "control",
+    "debuff",
+    "buff"
+   ],
+   "flavor": [
+    "mind"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Sleep": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "mind"
+   ],
+   "shape": [
+    "ranged",
+    "area",
+    "silent"
+   ]
+  },
+  "Snare": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "touch",
+    "stealthy"
+   ]
+  },
+  "Tasha's Caustic Brew": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "acid"
+   ],
+   "shape": [
+    "self",
+    "area"
+   ]
+  },
+  "Tasha's Hideous Laughter": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "psychic",
+    "mind"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Tenser's Floating Disk": {
+   "purpose": [
+    "utility"
+   ],
+   "flavor": [
+    "force"
+   ],
+   "shape": [
+    "ranged"
+   ]
+  },
+  "Thunderwave": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "thunder"
+   ],
+   "shape": [
+    "self",
+    "area",
+    "loud",
+    "visible"
+   ]
+  },
+  "Unseen Servant": {
+   "purpose": [
+    "utility",
+    "summon"
+   ],
+   "flavor": [
+    "arcane",
+    "force"
+   ],
+   "shape": [
+    "ranged"
+   ]
+  },
+  "Witch Bolt": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "lightning"
+   ],
+   "shape": [
+    "ranged",
+    "single",
+    "visible"
+   ]
+  },
+  "Aganazzar's Scorcher": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "ranged",
+    "area",
+    "visible"
+   ]
+  },
+  "Alter Self": {
+   "purpose": [
+    "buff",
+    "concealment",
+    "escape"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Arcane Lock": {
+   "purpose": [
+    "protect",
+    "utility"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Blindness/Deafness": {
+   "purpose": [
+    "debuff",
+    "control"
+   ],
+   "flavor": [
+    "necrotic"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Blur": {
+   "purpose": [
+    "protect"
+   ],
+   "flavor": [
+    "illusion"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Cloud of Daggers": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "force",
+    "blade"
+   ],
+   "shape": [
+    "ranged",
+    "area"
+   ]
+  },
+  "Continual Flame": {
+   "purpose": [
+    "utility"
+   ],
+   "flavor": [
+    "light",
+    "fire"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Crown of Madness": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "mind"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Darkness": {
+   "purpose": [
+    "escape",
+    "control",
+    "concealment"
+   ],
+   "flavor": [
+    "shadow"
+   ],
+   "shape": [
+    "ranged",
+    "area"
+   ]
+  },
+  "Darkvision": {
+   "purpose": [
+    "buff",
+    "info"
+   ],
+   "flavor": [
+    "shadow"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Detect Thoughts": {
+   "purpose": [
+    "info",
+    "social"
+   ],
+   "flavor": [
+    "psychic",
+    "mind"
+   ],
+   "shape": [
+    "self",
+    "single"
+   ]
+  },
+  "Dragon's Breath": {
+   "purpose": [
+    "damage",
+    "buff"
+   ],
+   "flavor": [
+    "fire",
+    "cold",
+    "lightning",
+    "acid",
+    "poison"
+   ],
+   "shape": [
+    "touch",
+    "area",
+    "visible"
+   ]
+  },
+  "Dust Devil": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "air",
+    "earth"
+   ],
+   "shape": [
+    "ranged",
+    "area",
+    "visible"
+   ]
+  },
+  "Earthbind": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "earth"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Enlarge/Reduce": {
+   "purpose": [
+    "buff",
+    "debuff"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "ranged",
+    "single",
+    "visible"
+   ]
+  },
+  "Flaming Sphere": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "ranged",
+    "area",
+    "visible"
+   ]
+  },
+  "Gentle Repose": {
+   "purpose": [
+    "utility"
+   ],
+   "flavor": [
+    "necrotic"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Gust of Wind": {
+   "purpose": [
+    "control",
+    "escape"
+   ],
+   "flavor": [
+    "air"
+   ],
+   "shape": [
+    "self",
+    "area"
+   ]
+  },
+  "Hold Person": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "mind"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Invisibility": {
+   "purpose": [
+    "escape",
+    "concealment"
+   ],
+   "flavor": [
+    "illusion"
+   ],
+   "shape": [
+    "touch",
+    "stealthy"
+   ]
+  },
+  "Knock": {
+   "purpose": [
+    "utility",
+    "escape"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "ranged",
+    "loud"
+   ]
+  },
+  "Levitate": {
+   "purpose": [
+    "control",
+    "escape",
+    "utility"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Locate Object": {
+   "purpose": [
+    "info"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Magic Mouth": {
+   "purpose": [
+    "distraction",
+    "utility"
+   ],
+   "flavor": [
+    "illusion"
+   ],
+   "shape": [
+    "touch",
+    "loud"
+   ]
+  },
+  "Magic Weapon": {
+   "purpose": [
+    "buff"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Maximilian's Earthen Grasp": {
+   "purpose": [
+    "control",
+    "damage"
+   ],
+   "flavor": [
+    "earth"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Melf's Acid Arrow": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "acid"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Mind Spike": {
+   "purpose": [
+    "damage",
+    "info"
+   ],
+   "flavor": [
+    "psychic"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Mirror Image": {
+   "purpose": [
+    "protect",
+    "distraction"
+   ],
+   "flavor": [
+    "illusion"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Misty Step": {
+   "purpose": [
+    "escape"
+   ],
+   "flavor": [
+    "arcane",
+    "teleport"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Nystul's Magic Aura": {
+   "purpose": [
+    "concealment"
+   ],
+   "flavor": [
+    "illusion"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Phantasmal Force": {
+   "purpose": [
+    "distraction",
+    "control",
+    "damage"
+   ],
+   "flavor": [
+    "illusion",
+    "psychic"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Pyrotechnics": {
+   "purpose": [
+    "control",
+    "distraction"
+   ],
+   "flavor": [
+    "fire",
+    "light"
+   ],
+   "shape": [
+    "ranged",
+    "area",
+    "visible",
+    "loud"
+   ]
+  },
+  "Ray of Enfeeblement": {
+   "purpose": [
+    "debuff"
+   ],
+   "flavor": [
+    "necrotic"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Rope Trick": {
+   "purpose": [
+    "escape"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "touch",
+    "stealthy"
+   ]
+  },
+  "Scorching Ray": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "ranged",
+    "multi",
+    "visible"
+   ]
+  },
+  "See Invisibility": {
+   "purpose": [
+    "info"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Shadow Blade": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "psychic",
+    "shadow",
+    "blade"
+   ],
+   "shape": [
+    "melee",
+    "single"
+   ]
+  },
+  "Shatter": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "thunder"
+   ],
+   "shape": [
+    "ranged",
+    "area",
+    "loud",
+    "visible"
+   ]
+  },
+  "Skywrite": {
+   "purpose": [
+    "distraction",
+    "utility"
+   ],
+   "flavor": [
+    "air"
+   ],
+   "shape": [
+    "visible",
+    "area"
+   ]
+  },
+  "Snilloc's Snowball Swarm": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "cold"
+   ],
+   "shape": [
+    "ranged",
+    "area"
+   ]
+  },
+  "Spider Climb": {
+   "purpose": [
+    "escape",
+    "buff"
+   ],
+   "flavor": [
+    "nature"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Suggestion": {
+   "purpose": [
+    "control",
+    "social"
+   ],
+   "flavor": [
+    "mind"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Tasha's Mind Whip": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "psychic"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Warding Wind": {
+   "purpose": [
+    "protect"
+   ],
+   "flavor": [
+    "air"
+   ],
+   "shape": [
+    "self",
+    "loud"
+   ]
+  },
+  "Web": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "nature"
+   ],
+   "shape": [
+    "ranged",
+    "area"
+   ]
+  },
+  "Animate Dead": {
+   "purpose": [
+    "summon"
+   ],
+   "flavor": [
+    "necrotic"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Bestow Curse": {
+   "purpose": [
+    "debuff"
+   ],
+   "flavor": [
+    "necrotic"
+   ],
+   "shape": [
+    "touch",
+    "single"
+   ]
+  },
+  "Blink": {
+   "purpose": [
+    "protect",
+    "escape"
+   ],
+   "flavor": [
+    "arcane",
+    "teleport"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Catnap": {
+   "purpose": [
+    "heal",
+    "utility"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "multi",
+    "ranged"
+   ]
+  },
+  "Clairvoyance": {
+   "purpose": [
+    "info"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "ranged",
+    "silent"
+   ]
+  },
+  "Counterspell": {
+   "purpose": [
+    "protect",
+    "control"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Dispel Magic": {
+   "purpose": [
+    "utility",
+    "protect"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Enemies Abound": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "mind"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Erupting Earth": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "earth"
+   ],
+   "shape": [
+    "ranged",
+    "area",
+    "loud",
+    "visible"
+   ]
+  },
+  "Fast Friends": {
+   "purpose": [
+    "social",
+    "control"
+   ],
+   "flavor": [
+    "mind"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Fear": {
+   "purpose": [
+    "control",
+    "escape"
+   ],
+   "flavor": [
+    "mind"
+   ],
+   "shape": [
+    "self",
+    "area"
+   ]
+  },
+  "Fireball": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "ranged",
+    "area",
+    "loud",
+    "visible"
+   ]
+  },
+  "Flame Arrows": {
+   "purpose": [
+    "buff",
+    "damage"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Fly": {
+   "purpose": [
+    "escape",
+    "buff"
+   ],
+   "flavor": [
+    "air"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Gaseous Form": {
+   "purpose": [
+    "escape"
+   ],
+   "flavor": [
+    "air"
+   ],
+   "shape": [
+    "touch",
+    "stealthy"
+   ]
+  },
+  "Glyph of Warding": {
+   "purpose": [
+    "protect",
+    "damage"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Haste": {
+   "purpose": [
+    "buff"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Hypnotic Pattern": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "illusion",
+    "mind"
+   ],
+   "shape": [
+    "ranged",
+    "area",
+    "visible",
+    "silent"
+   ]
+  },
+  "Intellect Fortress": {
+   "purpose": [
+    "protect"
+   ],
+   "flavor": [
+    "psychic"
+   ],
+   "shape": [
+    "ranged"
+   ]
+  },
+  "Leomund's Tiny Hut": {
+   "purpose": [
+    "protect"
+   ],
+   "flavor": [
+    "force"
+   ],
+   "shape": [
+    "self",
+    "area"
+   ]
+  },
+  "Life Transference": {
+   "purpose": [
+    "heal"
+   ],
+   "flavor": [
+    "necrotic"
+   ],
+   "shape": [
+    "ranged",
+    "single"
+   ]
+  },
+  "Lightning Bolt": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "lightning"
+   ],
+   "shape": [
+    "self",
+    "area",
+    "loud",
+    "visible"
+   ]
+  },
+  "Magic Circle": {
+   "purpose": [
+    "protect"
+   ],
+   "flavor": [
+    "radiant"
+   ],
+   "shape": [
+    "area"
+   ]
+  },
+  "Major Image": {
+   "purpose": [
+    "distraction",
+    "concealment"
+   ],
+   "flavor": [
+    "illusion"
+   ],
+   "shape": [
+    "ranged",
+    "visible",
+    "loud"
+   ]
+  },
+  "Melf's Minute Meteors": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "self",
+    "area",
+    "visible"
+   ]
+  },
+  "Nondetection": {
+   "purpose": [
+    "protect",
+    "concealment"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "touch",
+    "stealthy"
+   ]
+  },
+  "Phantom Steed": {
+   "purpose": [
+    "escape"
+   ],
+   "flavor": [
+    "illusion"
+   ],
+   "shape": [
+    "ranged"
+   ]
+  },
+  "Protection from Energy": {
+   "purpose": [
+    "protect"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Pulse Wave": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "force"
+   ],
+   "shape": [
+    "self",
+    "area"
+   ]
+  },
+  "Remove Curse": {
+   "purpose": [
+    "heal",
+    "protect"
+   ],
+   "flavor": [
+    "radiant"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Sending": {
+   "purpose": [
+    "info",
+    "social"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "ranged",
+    "silent"
+   ]
+  },
+  "Sleet Storm": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "cold",
+    "water"
+   ],
+   "shape": [
+    "ranged",
+    "area"
+   ]
+  },
+  "Slow": {
+   "purpose": [
+    "control",
+    "debuff"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "ranged",
+    "multi"
+   ]
+  },
+  "Spirit Shroud": {
+   "purpose": [
+    "damage",
+    "buff"
+   ],
+   "flavor": [
+    "radiant",
+    "necrotic",
+    "cold"
+   ],
+   "shape": [
+    "self"
+   ]
+  },
+  "Stinking Cloud": {
+   "purpose": [
+    "control"
+   ],
+   "flavor": [
+    "poison"
+   ],
+   "shape": [
+    "ranged",
+    "area"
+   ]
+  },
+  "Summon Lesser Demons": {
+   "purpose": [
+    "summon",
+    "damage"
+   ],
+   "flavor": [
+    "necrotic"
+   ],
+   "shape": [
+    "ranged"
+   ]
+  },
+  "Thunder Step": {
+   "purpose": [
+    "escape",
+    "damage"
+   ],
+   "flavor": [
+    "thunder",
+    "teleport"
+   ],
+   "shape": [
+    "self",
+    "area",
+    "loud"
+   ]
+  },
+  "Tidal Wave": {
+   "purpose": [
+    "damage",
+    "control"
+   ],
+   "flavor": [
+    "water"
+   ],
+   "shape": [
+    "ranged",
+    "area",
+    "visible"
+   ]
+  },
+  "Tongues": {
+   "purpose": [
+    "social",
+    "utility"
+   ],
+   "flavor": [
+    "arcane"
+   ],
+   "shape": [
+    "touch"
+   ]
+  },
+  "Vampiric Touch": {
+   "purpose": [
+    "damage",
+    "heal"
+   ],
+   "flavor": [
+    "necrotic"
+   ],
+   "shape": [
+    "touch",
+    "melee",
+    "single"
+   ]
+  },
+  "Wall of Sand": {
+   "purpose": [
+    "control",
+    "protect"
+   ],
+   "flavor": [
+    "earth"
+   ],
+   "shape": [
+    "ranged",
+    "area"
+   ]
+  },
+  "Wall of Water": {
+   "purpose": [
+    "control",
+    "protect"
+   ],
+   "flavor": [
+    "water"
+   ],
+   "shape": [
+    "ranged",
+    "area"
+   ]
+  },
+  "Water Breathing": {
+   "purpose": [
+    "utility"
+   ],
+   "flavor": [
+    "water"
+   ],
+   "shape": [
+    "ranged",
+    "multi"
+   ]
+  },
+  "Water Walk": {
+   "purpose": [
+    "utility",
+    "escape"
+   ],
+   "flavor": [
+    "water"
+   ],
+   "shape": [
+    "ranged",
+    "multi"
+   ]
+  }
+ },
+ "implies": {
+  "_comment": "phrase -> extra tags the plain keywords miss (FB-165 beta fix 2)",
+  "set fire": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "visible"
+   ]
+  },
+  "set on fire": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "visible"
+   ]
+  },
+  "torch": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "visible"
+   ]
+  },
+  "ignite": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "visible"
+   ]
+  },
+  "burn down": {
+   "purpose": [
+    "damage"
+   ],
+   "flavor": [
+    "fire"
+   ],
+   "shape": [
+    "visible"
+   ]
+  },
+  "distract": {
+   "shape": [
+    "visible",
+    "loud"
+   ]
+  },
+  "distraction": {
+   "shape": [
+    "visible",
+    "loud"
+   ]
+  },
+  "diversion": {
+   "shape": [
+    "visible",
+    "loud"
+   ]
+  },
+  "teleport": {
+   "shape": [
+    "self"
+   ]
+  },
+  "onto the ship": {
+   "shape": [
+    "ranged"
+   ]
+  },
+  "knock": {
+   "purpose": [
+    "control"
+   ]
+  },
+  "lethal": {
+   "purpose": [
+    "damage"
+   ]
+  }
+ },
+ "coverage_floor": 0.6,
+ "components": {
+  "_comment": "COSTLY material components (gp value). Spells listed here are castable only when the caster's kit lists the component in `components_held` (FB-165 beta fix 4). A component pouch/focus covers every other material.",
+  "Nondetection": {
+   "gp": 25,
+   "item": "diamond dust",
+   "consumed": true
+  },
+  "Identify": {
+   "gp": 100,
+   "item": "pearl",
+   "consumed": false
+  },
+  "Find Familiar": {
+   "gp": 10,
+   "item": "charcoal, incense and herbs",
+   "consumed": true
+  },
+  "Continual Flame": {
+   "gp": 50,
+   "item": "ruby dust",
+   "consumed": true
+  },
+  "Arcane Lock": {
+   "gp": 25,
+   "item": "gold dust",
+   "consumed": true
+  },
+  "Magic Mouth": {
+   "gp": 10,
+   "item": "jade dust",
+   "consumed": true
+  },
+  "Glyph of Warding": {
+   "gp": 200,
+   "item": "diamond dust",
+   "consumed": true
+  },
+  "Magic Circle": {
+   "gp": 100,
+   "item": "silver and iron powder",
+   "consumed": true
+  },
+  "Chromatic Orb": {
+   "gp": 50,
+   "item": "diamond",
+   "consumed": false
+  },
+  "Illusory Script": {
+   "gp": 10,
+   "item": "lead-based ink",
+   "consumed": true
+  }
+ }
+}

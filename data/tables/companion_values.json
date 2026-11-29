@@ -1,0 +1,66 @@
+{
+ "schema": 1,
+ "id": "companion_values",
+ "dm_only": true,
+ "fb": "FB-174",
+ "doc": "_dm_only/COMPANION_VALUES_AND_TACTICS.md",
+ "scope": "all campaigns (engine-wide schema). Example entry only; author your own companions' value profiles.",
+ "scale": {
+  "+2": "champions",
+  "+1": "approves",
+  "0": "neutral",
+  "-1": "dislikes",
+  "-2": "refuses"
+ },
+ "acts": [
+  "steal",
+  "rob_by_force",
+  "loot_dead",
+  "kill_helpless",
+  "kill_innocent",
+  "mercy_spare",
+  "lie_deceive",
+  "intimidate",
+  "torture",
+  "flee_abandon",
+  "keep_word",
+  "betray_deal",
+  "desecrate_undeath",
+  "help_stranger",
+  "risk_self_for_others",
+  "obey_authority",
+  "defy_authority",
+  "bribe",
+  "reckless_violence",
+  "diplomacy_first"
+ ],
+ "companions": {
+  "example_ally": {
+   "values": {
+    "steal": 0,
+    "rob_by_force": 0,
+    "loot_dead": 0,
+    "kill_helpless": 0,
+    "kill_innocent": 0,
+    "mercy_spare": 0,
+    "lie_deceive": 0,
+    "intimidate": 0,
+    "torture": 0,
+    "flee_abandon": 0,
+    "keep_word": 0,
+    "betray_deal": 0,
+    "desecrate_undeath": 0,
+    "help_stranger": 0,
+    "risk_self_for_others": 0,
+    "obey_authority": 0,
+    "defy_authority": 0,
+    "bribe": 0,
+    "reckless_violence": 0,
+    "diplomacy_first": 0
+   },
+   "lever": "helping the weak",
+   "lever_cuts": "needless cruelty",
+   "note": "Generic example. Each companion weights the acts in 'acts' from -2..+2; build your own per NPC."
+  }
+ }
+}

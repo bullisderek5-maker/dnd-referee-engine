@@ -1,0 +1,7 @@
+{
+ "_comment": "TABLE SETTINGS (v2.1, editable). rage_version: 2024 (SRD 5.2.1: lasts to the end of your next turn, kept alive by an attack roll / forcing a save / a Bonus Action) or 2014 (SRD 5.1: 1 minute; ends early if at the end of your turn you have not attacked a hostile creature or taken damage since your last turn). display: full | lite | off (SOP-107 ENGINE strip). require_words: social checks aimed at an NPC need the player's spoken words (`say`); a bare `turn --move intimidation` returns NEEDS_WORDS. A runtime copy in $DND_ENGINE_HOME/table_settings.json overrides this file (tests use that).",
+ "rage_version": "2024",
+ "display": "lite",
+ "require_words": true,
+ "post_combat_pause": true
+}

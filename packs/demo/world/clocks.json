@@ -1,0 +1,15 @@
+{
+ "schema": "dnd-world-pack/1#clocks",
+ "status": "empty",
+ "clocks": [
+  {
+   "id": "main_clock",
+   "kind": "countdown",
+   "segments": 6,
+   "label": "",
+   "status": "placeholder",
+   "provenance": [],
+   "confidence": "draft"
+  }
+ ]
+}

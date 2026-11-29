@@ -1,0 +1,24 @@
+{
+ "_comment": "FB-21 RULE-CONFLICT COIN FLIP (the DM). Where two editions/readings of a rule conflict, or a rule is gray, a topic set to 'coin' (table setting rule_<id> = coin, or rage_version = coin) gets ONE logged fair coin flip (d2, dice service) per ACTION. The winner applies to that single action only and is never stored. Clear rules are never listed here. 'fixed' = the engine's built-in reading (default). 'a'/'b' pin a reading. option_a is flip 1, option_b is flip 2.",
+ "topics": [
+  {"id": "tavern_brawler_reroll", "topic": "Tavern Brawler reroll", "applies_to": "attack with Tavern Brawler (Sample Monk)",
+   "option_a": "2024 PHB origin feat: reroll a 1 on an Unarmed Strike damage die (must use the new roll); push 5 ft once per turn on an Attack-action Unarmed Strike hit",
+   "option_b": "the co-DM's reading: reroll a natural 1 on the attack d20 (supported by NO printed Tavern Brawler text; same effect as house rule pc_d20_nat1_reroll)",
+   "note": "Verified text: neither 2024 nor 2014 Tavern Brawler rerolls the attack d20. Not wired to the engine; the narrator asks the DM."},
+  {"id": "rage_version", "topic": "Rage 2024 vs 2014", "applies_to": "starting a Rage", "setting": "rage_version",
+   "option_a": "2024: lasts until the end of your next turn unless extended (Bonus Action, or attacking/forcing a save); up to 10 minutes",
+   "option_b": "2014 / SRD 5.1: ends after 1 minute or if you did not attack or take damage since your last turn"},
+  {"id": "initiative_surprise", "topic": "Surprise vs initiative", "applies_to": "start of combat",
+   "option_a": "2024: no surprise condition; a surprised creature has Disadvantage on its Initiative roll",
+   "option_b": "2014: surprised creatures cannot move or act on their first turn and cannot take reactions until it ends"},
+  {"id": "gwm_variants", "topic": "Great Weapon Master", "applies_to": "heavy-weapon attack",
+   "option_a": "2024: add Proficiency Bonus to damage of a Heavy-weapon hit on your turn; Hew bonus attack on a crit or kill",
+   "option_b": "2014: -5 to hit for +10 damage with a Heavy weapon; bonus-action attack on a crit or kill"},
+  {"id": "grapple_shove", "topic": "Grapple and Shove", "applies_to": "Grapple or Shove",
+   "option_a": "2024: Unarmed Strike options; the target makes a STR or DEX save against 8 + STR + PB",
+   "option_b": "2014: Athletics check contested by the target's Athletics or Acrobatics; Shove replaces one attack"},
+  {"id": "flurry_count", "topic": "Flurry of Blows count", "applies_to": "Flurry of Blows",
+   "option_a": "2024: spend 1 Focus Point, two Unarmed Strikes as a Bonus Action (Mercy may swap one for Hand of Healing at no extra Focus)",
+   "option_b": "2014: spend 1 ki point, two unarmed strikes as a Bonus Action after taking the Attack action"}
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "_comment": "Calendar of Harptos data for worldtime.py (FB-63). Month order, festival order, and 'Shieldmeet after Midsummer' are consistent with the engine clock.py and the DMG 2014 errata (verified via rules_lookup.py: only the Harptos heading and Shieldmeet-after-Midsummer are in the official library). Common-folk month names and festival blurbs are Forgotten Realms lore from memory: UNVERIFIED against the library. Sayings, day-of-tenday names, market day and rest day are HOMEBREW.",
+ "months": [
+  {"name": "Hammer", "folk": "Deepwinter", "season": "winter", "saying": ["Hammer's cold keeps the lazy honest.", "Deepwinter: burn the good wood or bury the old."]},
+  {"name": "Alturiak", "folk": "the Claw of Winter", "season": "winter", "saying": ["The Claw takes what Deepwinter left.", "Pray for a thin Claw and a fat larder."]},
+  {"name": "Ches", "folk": "the Claw of Sunsets", "season": "spring", "saying": ["First mud, then marigold.", "Ches brings the sun back late and keeps it longer."]},
+  {"name": "Tarsakh", "folk": "the Claw of Storms", "season": "spring", "saying": ["Reef down in the Claw of Storms.", "Sow in Tarsakh and pray to the sky."]},
+  {"name": "Mirtul", "folk": "the Melting", "season": "spring", "saying": ["When the Melting comes the roads come back.", "Mirtul: the last frost always lies."]},
+  {"name": "Kythorn", "folk": "the Time of Flowers", "season": "summer", "saying": ["Flowers by day, fevers by night.", "Kythorn weddings last a tenday."]},
+  {"name": "Flamerule", "folk": "Summertide", "season": "summer", "saying": ["Summertide: salt dries on the skin.", "Nobody argues in Flamerule; it is too hot."]},
+  {"name": "Eleasis", "folk": "Highsun", "season": "summer", "saying": ["Highsun ripens everything, tempers too.", "Mend the nets in Highsun, sell the catch in Fading."]},
+  {"name": "Eleint", "folk": "the Fading", "season": "autumn", "saying": ["The Fading takes the green first.", "Count your casks in the Fading."]},
+  {"name": "Marpenoth", "folk": "Leaffall", "season": "autumn", "saying": ["Leaffall: the last honest sailing weather.", "After Leaffall, the sea keeps its own counsel."]},
+  {"name": "Uktar", "folk": "the Rotting", "season": "autumn", "saying": ["The Rotting: damp in every bone.", "Uktar fogs hide more than they show."]},
+  {"name": "Nightal", "folk": "the Drawing Down", "season": "winter", "saying": ["The Drawing Down pulls the year to its knees.", "In Nightal even the tide seems tired."]}
+ ],
+ "festivals": [
+  {"name": "Midwinter", "after": "Hammer", "folk": "Midwinter", "blurb": "Midwinter feast: hearths lit, the old year's dead toasted, gifts and hard bargains forgiven for a night."},
+  {"name": "Greengrass", "after": "Tarsakh", "folk": "Greengrass", "blurb": "Greengrass: the first day of true spring; flowers and green sprigs, spring fairs, shrines to the growing gods."},
+  {"name": "Midsummer", "after": "Flamerule", "folk": "Midsummer", "blurb": "Midsummer: the long-light festival of music, courting and bonfires on the shore."},
+  {"name": "Highharvestide", "after": "Eleint", "folk": "Highharvestide", "blurb": "Highharvestide: harvest feast and the great trading fair; ships load grain and salt-fish for the lean season."},
+  {"name": "Feast of the Moon", "after": "Uktar", "folk": "the Feast of the Moon", "blurb": "Feast of the Moon: a night for ancestors and the lost; stories of the dead told by lantern light."}
+ ],
+ "shieldmeet": {"name": "Shieldmeet", "after": "Midsummer", "every_years": 4, "enabled_in_engine": false, "blurb": "Shieldmeet (leap year, the day after Midsummer): open courts, treaties renewed, tourneys and trade. The engine's 365-day year does not insert it; see the long-campaign report."},
+ "tenday_days": {
+  "1": {"ord": "first-day", "homebrew": "Tallyday", "note": "Reckoning: wages, rents and tabs come due."},
+  "2": {"ord": "second-day", "homebrew": null},
+  "3": {"ord": "third-day", "homebrew": null},
+  "4": {"ord": "fourth-day", "homebrew": null},
+  "5": {"ord": "fifth-day", "homebrew": "Marketday", "note": "Open market in every town; fishwives and farmers sell."},
+  "6": {"ord": "sixth-day", "homebrew": null},
+  "7": {"ord": "seventh-day", "homebrew": null},
+  "8": {"ord": "eighth-day", "homebrew": null},
+  "9": {"ord": "ninth-day", "homebrew": null},
+  "10": {"ord": "tenth-day", "homebrew": "Restday", "note": "Temple day; most honest work stops after the noon bell."}
+ },
+ "tenday_ordinals": ["first", "second", "third"],
+ "equinox_solstice": {"spring_equinox": ["Ches", 19], "summer_solstice": ["Kythorn", 20], "autumn_equinox": ["Eleint", 21], "winter_solstice": ["Nightal", 20], "note": "UNVERIFIED lore dates; the sun model uses a sine anchored to Ches 19 / Kythorn 20 / Nightal 20 (autumn equinox lands Eleint 19-20 in the model)."}
+}

@@ -1,0 +1,22 @@
+{
+ "_comment": "EDITABLE generic scene generators. Each table: dice or weights; values are facts for the narrator. 'road', 'market', 'dungeon_room', 'town_reaction'.",
+ "road": {"tables": [
+  {"id": "encounter_chance", "weighted": [["none", 70], ["sign_of_passage", 12], ["traveller", 8], ["patrol", 4], ["creature", 4], ["hazard", 2]]},
+  {"id": "distance_ft", "dice": "2d6*30"},
+  {"id": "surprise", "weighted": [["none", 60], ["party_surprised", 15], ["they_are_surprised", 25]]},
+  {"id": "signs", "weighted": [["old cart ruts", 3], ["fresh tracks going the other way", 3], ["a cold campfire", 2], ["crows circling", 1], ["a cairn with a scratched arrow", 1], ["nothing of note", 4]]}]},
+ "market": {"tables": [
+  {"id": "size", "weighted": [["a few stalls", 30], ["a modest market", 40], ["a bustling market", 25], ["a fair day", 5]]},
+  {"id": "prices", "weighted": [["fair", 60], ["high (+25%)", 25], ["cheap (-20%)", 15]]},
+  {"id": "notable_stall", "weighted": [["a smith with good blades", 2], ["a herbalist", 2], ["a fortune-teller", 1], ["a map-seller", 1], ["a horse trader", 2], ["a fence in a doorway", 1]]},
+  {"id": "trouble", "weighted": [["none", 80], ["pickpocket", 10], ["a quarrel over weights", 6], ["watch checking papers", 4]]}]},
+ "dungeon_room": {"tables": [
+  {"id": "contents", "weighted": [["empty", 35], ["furnishings of an earlier use", 20], ["a hazard (trap or collapsed floor)", 10], ["a resident creature group", 20], ["a puzzle or locked cache", 8], ["a shrine or oddity", 7]]},
+  {"id": "condition", "weighted": [["dry and intact", 40], ["damp, mouldy", 25], ["partly collapsed", 15], ["scorched", 10], ["recently used", 10]]},
+  {"id": "light", "weighted": [["dark", 55], ["dim torchlight", 25], ["bright (daylight shaft)", 10], ["glowing fungus", 10]]},
+  {"id": "sounds", "weighted": [["silence", 40], ["dripping water", 20], ["distant scraping", 15], ["whispering draught", 15], ["voices, far off", 10]]},
+  {"id": "smell", "weighted": [["stale air", 40], ["wet stone", 20], ["old smoke", 15], ["something rotten", 15], ["fresh bread (!)", 5], ["nothing", 5]]},
+  {"id": "treasure", "weighted": [["none", 55], ["a few coins", 20], ["a trinket of note", 12], ["a hidden stash (needs a search)", 8], ["a real prize", 5]]}]},
+ "town_reaction": {"tables": [
+  {"id": "reaction_2d6", "dice": "2d6", "entries": [[2, "hostile: refuse service, threaten to call the watch"], [3, "unfriendly"], [4, "unfriendly"], [5, "wary"], [6, "wary"], [7, "neutral"], [8, "neutral"], [9, "friendly"], [10, "friendly"], [11, "welcoming"], [12, "celebrated"]]}]}
+}

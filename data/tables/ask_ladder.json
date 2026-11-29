@@ -1,0 +1,98 @@
+{
+ "_comment": "FB-135. ASK-SIZE LADDER: how big is the ask? The rung adds to the DC the engine computes from the TARGET'S OWN PROFILE; the narrator cannot go below it. EDITABLE.",
+ "beast": {
+  "rungs": {
+   "calm": 0,
+   "tolerate": 2,
+   "accept_food": 3,
+   "follow": 5,
+   "handle": 6,
+   "ride": 8,
+   "bond": 10
+  },
+  "requires_stage": {
+   "follow": "fed",
+   "handle": "fed",
+   "ride": "trusting",
+   "bond": "trusting"
+  },
+  "threat_by_stage": {
+   "wild": 1.0,
+   "wary": 0.75,
+   "fed": 0.5,
+   "trusting": 0.25,
+   "bonded": 0.0
+  },
+  "threat_cap": 8,
+  "lockout_s": 3600,
+  "fail_trust": -1
+ },
+ "social": {
+  "rungs": {
+   "chat": 0,
+   "favor_small": 2,
+   "flirt": 2,
+   "favor_big": 5,
+   "secret": 5,
+   "betray_duty": 8,
+   "commit": 10
+  },
+  "lockout_rungs": [
+   "favor_small",
+   "flirt",
+   "favor_big",
+   "secret",
+   "betray_duty",
+   "commit"
+  ],
+  "lockout_s": 600
+ },
+ "resist_skills": [
+  "persuasion",
+  "intimidation",
+  "performance"
+ ],
+ "contest": {
+  "deception": "insight",
+  "insight": "deception",
+  "perception": "stealth",
+  "athletics": "athletics|acrobatics",
+  "acrobatics": "athletics|acrobatics"
+ },
+ "passive_vs": {
+  "stealth": "perception",
+  "sleight_of_hand": "perception"
+ },
+ "beast_skills": [
+  "animal_handling"
+ ],
+ "refuse_typed_dc": [
+  "deception",
+  "persuasion",
+  "intimidation",
+  "performance",
+  "insight",
+  "stealth",
+  "sleight_of_hand",
+  "animal_handling"
+ ],
+ "_refuse_note": "a typed --dc on these skills needs --vs (creature opposition) or --obstacle; perception/athletics/acrobatics only use opposition when --vs is given",
+ "perception_bubble": {
+  "_comment": "FB-135: every watcher has a passive-perception BUBBLE (ft). Default = ft_per_passive x passive Perception (override: creature record perception_bubble_ft). Light scales it. Nobody in range = stealth is automatic.",
+  "ft_per_passive": 5,
+  "light": {
+   "bright": 1.0,
+   "dim": 0.5,
+   "dark": 0.25,
+   "fog": 0.5
+  },
+  "darkvision_ignores_dark": true,
+  "cover": {
+   "none": false,
+   "half": true,
+   "three_quarters": true,
+   "full": true
+  },
+  "cover_needs_still": true
+ }
+}

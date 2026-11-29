@@ -1,0 +1,19 @@
+{
+ "_comment": "XP engine dials (the DM 3f). tiers = share of the XP needed for the next level; combat_factor multiplies the monster XP; distance multipliers come from the Director's route tag.",
+ "tiers": {"minor": 0.02, "standard": 0.05, "major": 0.10, "milestone": 0.15},
+ "combat_factor": 0.5,
+ "distance_multiplier": {"on-route": 1.0, "adjacent": 0.75, "tangent": 0.5, "off-route": 0.25},
+ "off_route_floor": true,
+ "target_mix": {"combat_hazard": 0.4, "other": 0.6},
+ "sources": {
+  "quest_objective": {"tiers": ["standard", "major", "milestone"]},
+  "discovery": {"tiers": ["minor", "standard"]},
+  "social_outcome": {"tiers": ["standard"], "note": "equal to the fight it replaces"},
+  "stealth_heist": {"tiers": ["minor", "standard", "major"], "by": "difficulty tier: easy/medium -> minor, hard -> standard, very hard+ -> major"},
+  "skill_use": {"tiers": ["minor"], "note": "first success of each skill per session"},
+  "combat": {"factor": 0.5},
+  "hazard": {"factor": 0.5},
+  "own_initiative": {"tiers": ["minor", "standard"]}
+ },
+ "pursuit_xp": {"enabled": false, "_comment": "FB-139 Pursuit XP master flag. OFF = the engine behaves exactly as before. Tables and the channel config: data/tables/pxp_config.json; per-campaign retuned thresholds: data/tables/pxp_campaigns.json."}
+}

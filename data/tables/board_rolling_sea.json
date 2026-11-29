@@ -1,0 +1,12 @@
+{"_comment": "FB-29 rolling-sea table: one d6 per ROUND on a ship deck (engine rolls). Sea state sets the lurch save DC and the table. Creatures adjacent to a rail, mast, rope or wheel (braced) have Advantage; Large+ creatures and creatures already prone are unaffected by the save. A table ruling, not printed rules.",
+ "states": {"calm": {"dc": 0, "rolls": {"1-6": "steady"}},
+            "moderate": {"dc": 10, "rolls": {"1-3": "steady", "4-5": "lurch", "6": "spray"}},
+            "rough": {"dc": 12, "rolls": {"1-2": "steady", "3-4": "lurch", "5": "heavy_lurch", "6": "spray"}},
+            "storm": {"dc": 15, "rolls": {"1": "steady", "2-3": "lurch", "4-5": "heavy_lurch", "6": "wave"}}},
+ "results": {"steady": "The deck holds steady.",
+             "lurch": "The deck lurches: Dex save (DC by sea) or fall Prone.",
+             "heavy_lurch": "A heavy roll: Dex save or Prone; loose barrels, crates and unlocked cannons slide 5 ft down the tilt.",
+             "spray": "Spray lashes the deck: open flames within 10 ft of the rail gutter; the weather side is Lightly Obscured.",
+             "wave": "A wave breaks over the deck: Str save (DC +2) or be swept 10 ft toward the lee rail (Prone, and over the rail if there is none); all unsecured objects slide 10 ft; fires on deck go out."},
+ "tilt": {"1": "port (north)", "2": "starboard (south)", "3": "bow (east)", "4": "stern (west)"},
+ "tilt_vec": {"1": [0, -1], "2": [0, 1], "3": [1, 0], "4": [-1, 0]}}

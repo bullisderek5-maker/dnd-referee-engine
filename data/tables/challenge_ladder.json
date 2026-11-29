@@ -1,0 +1,14 @@
+{
+ "_comment": "A6 / FB-135 challenge ladder. OPT-IN: only used when the campaign cfg has \"challenge_ladder\": true AND the call carries `npc-act --noticed` AND the NPC is an authority (guard, knight, veteran, captain, soldier, scout). The four options JOIN the normal weighted draw (npc_decisions.json); weights, mood categories and mods work exactly as for the other options. Nothing here decides the outcome of the dialogue: the narrator runs `check <pc> persuasion|deception|intimidation --vs <npc>`. A challenged PC cannot simply walk away unless the campaign cfg sets \"challenge_walk_away\": true (the DM's open question, default false = always roll).",
+ "options": {
+  "challenge": {"cat": "PARLEY", "base": 1.2, "says": "calls out a challenge: who goes there, and what business is it", "dialogue": true},
+  "order_off": {"cat": "DEFEND", "base": 0.6, "says": "orders the intruder to leave the place", "dialogue": true},
+  "detain": {"cat": "ATTACK", "base": 0.4, "says": "moves to detain the intruder", "dialogue": false},
+  "search": {"cat": "DEFEND", "base": 0.5, "says": "starts searching the area for whoever was there", "dialogue": false}
+ },
+ "mods": {
+  "watched": {"detain": 1.3, "search": 1.2},
+  "intimidated": {"order_off": 1.3, "detain": 0.6},
+  "restrained": {"challenge": 0, "order_off": 0, "detain": 0, "search": 0}
+ }
+}

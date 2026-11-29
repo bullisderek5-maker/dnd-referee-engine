@@ -1,0 +1,52 @@
+{
+ "_comment": "EDITABLE social tables (v2.1): mood descriptors (plain words, never band names), NPC reaction lines, `read` tiers, and the CAPTIVE parley tables: what a surrendered scout / bandit / cultist knows, in tiers (tier 1 on a plain success, tier 2 on +5, tier 3 on +10 or a natural 20). DM-only until a roll reveals them. A pack may add `captives` entries to extend a template's table (pack.json).",
+ "mood_descriptors": {
+  "PANIC": {"default": ["terrified", "breathing fast, eyes darting for a way out"], "hostile": ["terrified and spitting defiance anyway", "shaking too hard to hold a glare"]},
+  "COWARD": {"default": ["cowed", "flinching at every sudden movement"], "hostile": ["cowed but resentful", "glaring at the ground"]},
+  "WARY": {"default": ["watchful", "weighing every word before it leaves the mouth"], "hostile": ["guarded and sour", "watching hands, not faces"]},
+  "STEADY": {"default": ["composed", "calculating, looking for the angle"], "hostile": ["cold and calculating", "giving nothing away"], "friendly": ["composed and open", "willing to listen"]},
+  "AGGRESSIVE": {"default": ["defiant", "jaw set, chin lifted"], "hostile": ["sullen", "sneering, ready to bite"]},
+  "FANATIC": {"default": ["burning-eyed", "utterly certain, almost serene"], "hostile": ["burning-eyed and contemptuous", "praying under the breath"]}
+ },
+ "reactions": {
+  "success_big": {"default": ["answers freely, the fight gone out of them", "leans in and lowers their voice"]},
+  "success": {"default": ["hesitates, then gives a little ground", "swallows and nods once"]},
+  "fail": {"default": ["says nothing and looks away", "shakes their head slowly"]},
+  "fail_big": {"default": ["spits and turns their face from you", "goes rigid, shutting you out entirely"]}
+ },
+ "read": {"tiers": {"perception": "easy", "investigation": "medium", "insight": "medium", "medicine": "easy"}, "insight_secret_step_up": 1, "insight_fear_step_down": 1, "rich_margin": 5},
+ "captive_defaults": {
+  "scout": {"wants": "to live, and to be let go before the captain hears of it", "fears": "the captain's reprisal and the cold dark of the pass", "price": "its life and a safe road out; coin helps"},
+  "bandit": {"wants": "to keep a share of the take and walk free", "fears": "the gallows and the captain", "price": "its freedom and a few coins"},
+  "bandit_captain": {"wants": "to bargain from whatever strength is left", "fears": "losing face before the gang", "price": "ransom or a deal for the rest of the gang"},
+  "cultist": {"wants": "to protect the rite and the faith", "fears": "the leader's displeasure more than any blade", "price": "nothing offered will do; only faith bends it"},
+  "default": {"wants": "to survive", "fears": "being killed out of hand", "price": "mercy"}
+ },
+ "knowledge": {
+  "scout": [
+   {"tier": 1, "topic": "the patrol", "text": "The gang had scouts posted along the pass, watching for parties; they report to the captain at the gatehouse."},
+   {"tier": 2, "topic": "the numbers", "text": "More than the courtyard gang answer to the captain; there are others below the keep, and a hall of robed folk the gang pays to leave alone."},
+   {"tier": 3, "topic": "the paymaster", "text": "The coin that pays the gang comes stamped with a keep seal, delivered at night by someone nobody names."}
+  ],
+  "bandit": [
+   {"tier": 1, "topic": "the split", "text": "The captain takes the largest share; the rest is split by who brought in the most."},
+   {"tier": 2, "topic": "the captain's habits", "text": "The captain keeps a strongbox below the keep and never lets it out of sight."},
+   {"tier": 3, "topic": "the paymaster", "text": "A silent patron pays extra for travellers left alive and delivered below the keep."}
+  ],
+  "bandit_captain": [
+   {"tier": 1, "topic": "the gang", "text": "The gang is hired muscle, not family; most will not fight on once the captain falls."},
+   {"tier": 2, "topic": "the contract", "text": "The gang was paid in advance to hold the toll and ask no questions."},
+   {"tier": 3, "topic": "the patron", "text": "The patron wears a captain's seal and has not been seen by daylight."}
+  ],
+  "cultist": [
+   {"tier": 1, "topic": "the rite", "text": "The rite is held nightly in the keep hall, under the one who leads them."},
+   {"tier": 2, "topic": "the leader", "text": "The leader answers to something below the keep and speaks of a debt that must be paid in the dark."},
+   {"tier": 3, "topic": "the seal", "text": "The altar and the offerings carry the same seal as the gang's coin."}
+  ],
+  "default": [
+   {"tier": 1, "topic": "what they saw", "text": "They know who posted them here and what they were told to watch for."},
+   {"tier": 2, "topic": "who gave orders", "text": "They can name the one who gave the orders, though not where that person sleeps."},
+   {"tier": 3, "topic": "the reason", "text": "They suspect the real reason for the post, and are afraid of it."}
+  ]
+ }
+}

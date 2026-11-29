@@ -1,0 +1,75 @@
+{
+ "name": "ship_deck",
+ "description": "A two-masted ship about 95 ft long: quarterdeck and wheel aft (west), two masts with rigging, four cannons along the rails, a ballista forward, a deck hatch, loose barrels, a boarding plank out the starboard side. Bow points east; port is north, starboard is south.",
+ "size": [
+  26,
+  9
+ ],
+ "rows": [
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~=====================~~",
+  "~~~=PPccK.....K.....j..=~~",
+  "~~~=PPP....r.....r.....==~",
+  "~~~=PUP..h.M.....M..V..==~",
+  "~~~=PPP....r.....r.....==~",
+  "~~~=PPboK.....K........=~~",
+  "~~~=========p===========~~",
+  "~~~~~~~~~~~~p~~~~~~~~~~~~~"
+ ],
+ "legend": {
+  "~": {
+   "feat": "deep_water"
+  },
+  "=": {
+   "feat": "rail"
+  },
+  "P": {
+   "feat": "platform"
+  },
+  "U": {
+   "feat": "wheel"
+  },
+  "M": {
+   "feat": "mast"
+  },
+  "r": {
+   "feat": "rigging"
+  },
+  "K": {
+   "feat": "cannon"
+  },
+  "V": {
+   "feat": "ballista"
+  },
+  "h": {
+   "feat": "hatch"
+  },
+  "j": {
+   "feat": "rope_line"
+  },
+  "b": {
+   "feat": "barrel"
+  },
+  "o": {
+   "feat": "barrel_oil"
+  },
+  "c": {
+   "feat": "crate"
+  },
+  "p": {
+   "feat": "boarding_plank"
+  }
+ },
+ "extras": [],
+ "lighting": "bright",
+ "ship": true,
+ "sea": "moderate",
+ "keywords": [
+  "ship",
+  "deck",
+  "boat",
+  "galleon",
+  "sloop",
+  "sea"
+ ]
+}

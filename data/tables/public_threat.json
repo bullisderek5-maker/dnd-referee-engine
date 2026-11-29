@@ -1,0 +1,114 @@
+{
+ "_comment": "FB-135 CROWD REACTIONS. A thing a crowd can see (a creature, a weapon, a spell, a corpse) has a PUBLIC THREAT 0-5. Threat plus local temper minus mitigations picks a reaction. Reference: DMG NPC attitudes and reaction rolls; BG3 civilians who flee, shout for guards, or ignore what is not their business. EDITABLE.",
+ "threat": {
+  "cr_divisor": 2,
+  "cap": 5,
+  "type_add": {
+   "beast": 0,
+   "humanoid": 0,
+   "monstrosity": 1,
+   "aberration": 1,
+   "fiend": 1,
+   "undead": 1,
+   "construct": 0,
+   "elemental": 1,
+   "fey": 0,
+   "giant": 1,
+   "plant": 0,
+   "ooze": 0,
+   "celestial": 0,
+   "dragon": 2
+  },
+  "tame_beast_cr_floor": 0.25
+ },
+ "things": {
+  "drawn_weapon": 1,
+  "armed_party": 1,
+  "spell_cast": 2,
+  "violence_seen": 3,
+  "corpse": 2,
+  "fire": 2,
+  "monster_corpse": 1
+ },
+ "temper_by_kind": {
+  "city": 0.7,
+  "town": 1.0,
+  "hamlet": 1.3,
+  "frontier": 1.4,
+  "port": 0.8,
+  "sanctuary": 1.0,
+  "ship": 1.0,
+  "hostile": 0.0,
+  "camp": 1.0
+ },
+ "mitigations": {
+  "stage": {
+   "wild": 0,
+   "wary": 0,
+   "fed": 1,
+   "trusting": 2,
+   "bonded": 3
+  },
+  "token": 1,
+  "handler_calm_pass": 1,
+  "persuasion_pass": 1,
+  "crowd_small": 1,
+  "familiar_creature": 1
+ },
+ "reactions": {
+  "0": {
+   "id": "ignore",
+   "says": "nobody pays it any mind"
+  },
+  "1": {
+   "id": "stare",
+   "says": "heads turn; muttering; people give it room"
+  },
+  "2": {
+   "id": "avoid",
+   "says": "people cross the street, children pulled indoors, shops half-close; nobody picks a fight"
+  },
+  "3": {
+   "id": "flee_and_shout",
+   "says": "some flee, some shout for the guards; the guards are called"
+  },
+  "4": {
+   "id": "guards_and_refusal",
+   "says": "guards come at once to order it out; innkeepers refuse service; trade stops"
+  },
+  "5": {
+   "id": "panic_and_mob",
+   "says": "panic: people bolt, a crowd arms itself, the militia or the Watch turns out against it"
+  }
+ },
+ "consequences": {
+  "avoid": [
+   "lodging costs double or is refused",
+   "merchants quote higher"
+  ],
+  "flee_and_shout": [
+   "guards arrive within minutes",
+   "a witness reports to the authority"
+  ],
+  "guards_and_refusal": [
+   "leave the settlement or the guards act",
+   "no service in town",
+   "the creature may be ordered out or put down"
+  ],
+  "panic_and_mob": [
+   "the crowd or militia attacks the creature",
+   "the party is held accountable"
+  ]
+ },
+ "options": [
+  "calm the crowd (Persuasion, DC rises with threat)",
+  "leave the settlement",
+  "hide or stable the creature outside town",
+  "pay a fee or post a bond for it",
+  "show papers or a token that vouches for it"
+ ],
+ "calm_dc": {
+  "base": 10,
+  "per_threat": 2
+ }
+}

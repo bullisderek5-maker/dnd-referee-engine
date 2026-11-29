@@ -1,0 +1,106 @@
+{
+ "name": "keep_hall",
+ "description": "A great hall: long feast tables with benches, pillars in two rows, a hearth on the west wall, a raised dais with a throne-altar at the east end, arrow slits in the north wall, banners, a main door south and a lord's door east.",
+ "size": [
+  24,
+  13
+ ],
+ "rows": [
+  "###a######a######a######",
+  "#...!....!....!.......c#",
+  "#..O....O....O....O....#",
+  "#......................#",
+  "#...-------------..PPPP#",
+  "H...ttttttttttttt..PPPP#",
+  "H..................PPAP+",
+  "H..................PPPP#",
+  "#...-------------..PPPP#",
+  "#......................#",
+  "#..O....O....O....O....#",
+  "#....................bb#",
+  "###########+############"
+ ],
+ "legend": {
+  "#": {
+   "feat": "wall"
+  },
+  "a": {
+   "feat": "arrow_slit"
+  },
+  "H": {
+   "feat": "hearth"
+  },
+  "O": {
+   "feat": "pillar"
+  },
+  "-": {
+   "feat": "bench"
+  },
+  "t": {
+   "feat": "table_long"
+  },
+  "P": {
+   "feat": "platform"
+  },
+  "A": {
+   "feat": "altar"
+  },
+  "!": {
+   "feat": "banner"
+  },
+  "+": {
+   "feat": "door"
+  },
+  "b": {
+   "feat": "barrel"
+  },
+  "c": {
+   "feat": "crate"
+  }
+ },
+ "extras": [
+  {
+   "feat": "chandelier",
+   "at": [
+    6,
+    3
+   ]
+  },
+  {
+   "feat": "chandelier",
+   "at": [
+    11,
+    9
+   ]
+  },
+  {
+   "feat": "chandelier",
+   "at": [
+    16,
+    3
+   ]
+  },
+  {
+   "feat": "brazier",
+   "at": [
+    19,
+    3
+   ]
+  },
+  {
+   "feat": "brazier",
+   "at": [
+    19,
+    9
+   ]
+  }
+ ],
+ "lighting": "dim",
+ "keywords": [
+  "keep",
+  "hall",
+  "great hall",
+  "castle",
+  "throne room"
+ ]
+}

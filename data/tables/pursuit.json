@@ -1,0 +1,13 @@
+{
+ "_comment": "REGISTERED TABLES for fled creatures, lairs and pursuit (Octopus audit 2026-11-04, FB-104). Replaces the narrator's ad hoc d6 tables: same situation = same weights in every campaign. DM-ONLY.",
+ "recovery": {"fraction_of_max_per_hour": 0.0417, "beast_fraction_of_max_per_hour": 0.0625, "min_per_hour": 1, "note": "about a day to heal fully; beasts faster; undead and constructs do not heal this way (DM)"},
+ "return_per_hour": {"PANIC": 0.02, "COWARD": 0.05, "WARY": 0.12, "STEADY": 0.20, "AGGRESSIVE": 0.35, "FANATIC": 0.50},
+ "relocate_per_hour": {"PANIC": 0.30, "COWARD": 0.25, "WARY": 0.15, "STEADY": 0.10, "AGGRESSIVE": 0.05, "FANATIC": 0.02},
+ "hp_modifier": {"below_40pct": 0.5, "above_80pct": 1.5},
+ "min_hours_before_return": 1,
+ "return_kind_weights": {"stalks_the_camp": 40, "ambushes_a_lone_member": 30, "returns_with_friends": 20, "strikes_the_prize_or_loot": 10},
+ "chase": {"base_dc": 10, "dc_per_two_hours": 1, "max_dc": 25, "found_when_total_at_least_dc": true, "fumble_on_nat_1": "ambushed"},
+ "lair_layout_weights": {"dead_end": 25, "through_passage": 30, "second_exit": 20, "larger_chamber": 15, "flooded": 5, "occupied": 5},
+ "lair_extras": {"hidden_exit_chance_pct": 20, "trapped_pct": 10, "occupied_by": {"1": "its mate or young", "2": "scavengers", "3": "a second hunter", "4": "nothing but bones", "5": "a nest of eggs", "6": "treasure it hoards"}},
+ "search_exits": {"dc": 13, "modifier_for_through_passage": -2, "note": "Perception or Investigation; a through passage's current/draught gives advantage (Nature/Survival)"}
+}

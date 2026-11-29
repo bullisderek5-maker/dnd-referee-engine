@@ -1,0 +1,655 @@
+{
+ "schema": 1,
+ "built": "2026-11-04",
+ "dm_only_note": "Generic subclass progression tables (the 2024 SRD/PHB subclasses used by the engine). Per-character picks live in each campaign's own pack, not here.",
+ "rules": "Our own paraphrase; no book text. confidence: verified_local | web_summary | unverified_scan_needed. Paid books are never downloaded.",
+ "subclasses": {
+  "circle_of_the_sea": {
+   "name": "Circle of the Sea",
+   "source": "Player's Handbook (2024)",
+   "edition": "2024",
+   "native_level": 3,
+   "table_level": 3,
+   "confidence": "web_summary",
+   "scan_note": "Feature names/levels match web summaries (BoLS, dnd-wiki, dungeonmister); exact numbers (die counts, DCs, spells above 3rd) are from memory/summary. Check the 2024 PHB (the co-DM) before relying on numbers.",
+   "sources": [
+    "https://www.belloflostsouls.net/2024/09/dd-5-5e-an-ocean-of-power-inside-the-druids-new-circle-of-the-sea-subclass.html",
+    "https://dnd-wiki.org/wiki/Circle_of_the_Sea_(5e24)",
+    "https://dungeonmister.com/guides/circle-of-the-sea-druid-dnd-5e-2024-guide/"
+   ],
+   "spells": {
+    "3": [
+     "Fog Cloud",
+     "Gust of Wind",
+     "Ray of Frost",
+     "Shatter",
+     "Thunderwave"
+    ],
+    "5": [
+     "Lightning Bolt",
+     "Water Breathing"
+    ],
+    "7": [
+     "Control Water",
+     "Ice Storm"
+    ],
+    "9": [
+     "Conjure Elemental",
+     "Hold Monster"
+    ]
+   },
+   "spells_note": "Always prepared (do not count against prepared total). Level 3 list is the DM's stated list; levels 5-9 from model memory, UNVERIFIED.",
+   "features": [
+    {
+     "level": 3,
+     "name": "Circle of the Sea Spells",
+     "mechanics": "The listed spells are always prepared as you reach each druid level.",
+     "cost": ""
+    },
+    {
+     "level": 3,
+     "name": "Wrath of the Sea",
+     "mechanics": "Bonus Action: spend one Wild Shape use to wrap yourself in a small sea-storm emanation (about 5 ft) for 10 minutes. Each turn you can choose creatures in it to make a Constitution save or take cold damage (d6s equal to your Wisdom modifier, min 1) and be pushed away.",
+     "cost": "1 Wild Shape use"
+    },
+    {
+     "level": 6,
+     "name": "Aquatic Affinity",
+     "mechanics": "Wrath of the Sea emanation grows (to about 10 ft) and you gain a swim speed equal to your walking speed.",
+     "cost": ""
+    },
+    {
+     "level": 10,
+     "name": "Stormborn",
+     "mechanics": "While Wrath of the Sea is active you gain a fly speed and resistance to cold, lightning and thunder damage.",
+     "cost": ""
+    },
+    {
+     "level": 14,
+     "name": "Oceanic Gift",
+     "mechanics": "You can manifest the emanation around a willing creature instead of yourself, or spend two Wild Shape uses to have it on both of you.",
+     "cost": "2 Wild Shape uses (both-at-once option)"
+    }
+   ],
+   "resources": [
+    "Wild Shape uses (pay for Wrath of the Sea; regained as per the Druid table)",
+    "Wrath: 10 minutes per activation"
+   ],
+   "at_next_choice": "Subclass is chosen at level 3: Circle of the Sea is the pick (a design choice, official 2024 PHB, NOT the homebrew Circle of the Deep). At 3 she gains Wrath of the Sea plus five always-prepared spells; nothing more is chosen until 4 (ASI/feat).",
+   "player_choices": {
+    "3": "Subclass (already decided: Circle of the Sea)",
+    "4": "ASI or feat",
+    "8": "ASI or feat",
+    "12": "ASI or feat",
+    "16": "ASI or feat",
+    "19": "Epic Boon"
+   },
+   "id": "circle_of_the_sea",
+   "class": "Druid"
+  },
+  "the_sunless": {
+   "name": "The Sunless",
+   "source": "Tasha's Cauldron of Everything (2020)",
+   "edition": "2014 (legacy; used with 2024 rules)",
+   "native_level": 1,
+   "table_level": 3,
+   "confidence": "unverified_scan_needed",
+   "scan_note": "SCAN THE CO-DM'S BOOK TO VERIFY: the co-DM owns Tasha's Cauldron of Everything (unscanned). Feature names are corroborated by web summaries (dnd-wiki, wikidot, D&D Beyond Warlock 101), but every number below (uses, dice, ranges, expanded spells) is from model memory and not confirmed. Fan sites disagree with each other on tentacle details.",
+   "sources": [
+    "https://new.dnd-wiki.org/wiki/The_Sunless",
+    "https://dnd5e.wikidot.com/warlock:sunless",
+    "https://www.dndbeyond.com/posts/1069-warlock-101-sunless-patron-from-tashas-cauldron"
+   ],
+   "spells": {
+    "1": [
+     "Create or Destroy Water",
+     "Thunderwave"
+    ],
+    "3": [
+     "Gust of Wind",
+     "Silence"
+    ],
+    "5": [
+     "Lightning Bolt",
+     "Water Breathing"
+    ],
+    "7": [
+     "Control Water",
+     "Summon Aberration"
+    ],
+    "9": [
+     "Bigby's Hand",
+     "Cone of Cold"
+    ]
+   },
+   "spells_note": "2014 'expanded spell list': these are ADDED to the warlock choices, they are not automatically prepared (2014 mode). Keys are SPELL levels (2014 layout). Under 2024 mode a DM may rule them always-prepared: ask the DM/the co-DM. UNVERIFIED.",
+   "features": [
+    {
+     "level": 3,
+     "name": "Expanded Spell List",
+     "mechanics": "Extra warlock spell choices (see spells). Native level 1 in Tasha's; arrives at 3 here because the 2024 warlock picks a patron at 3.",
+     "cost": ""
+    },
+    {
+     "level": 3,
+     "name": "Tentacle of the Deeps",
+     "mechanics": "Bonus Action: summon a spectral tentacle (about 10 ft long) at a point within 60 ft; it lasts a minute, you can move it and attack with it as a bonus action for cold damage (d8) and to slow the target by 10 ft.",
+     "cost": "PB uses per long rest (UNVERIFIED)"
+    },
+    {
+     "level": 3,
+     "name": "Gift of the Sea",
+     "mechanics": "You gain a swim speed (40 ft in the printed text; unverified) and can breathe water.",
+     "cost": ""
+    },
+    {
+     "level": 6,
+     "name": "Oceanic Soul",
+     "mechanics": "Resistance to cold damage; while fully underwater you can speak to others who are also submerged within range, and they understand you.",
+     "cost": ""
+    },
+    {
+     "level": 6,
+     "name": "Guardian Coil",
+     "mechanics": "Your tentacle can use a reaction to reduce damage dealt to you or an ally near it (d8, becoming 2d8 at 10).",
+     "cost": "reaction; uses tied to Tentacle"
+    },
+    {
+     "level": 10,
+     "name": "Grasping Tentacles",
+     "mechanics": "Once per long rest cast Evard's Black Tentacles without a slot; while concentrating on it you gain temporary hit points equal to your warlock level; recharges by spending a Pact Magic slot.",
+     "cost": "1/long rest, or a Pact slot"
+    },
+    {
+     "level": 14,
+     "name": "Sunless Plunge",
+     "mechanics": "Action: teleport yourself and up to five willing allies to a body of water you have seen (range depends on warlock level, up to about a mile).",
+     "cost": "1/short or long rest"
+    }
+   ],
+   "resources": [
+    "Tentacle uses (proficiency bonus per long rest, UNVERIFIED)",
+    "Grasping Tentacles (1/long rest, L10)",
+    "Sunless Plunge (1/short rest, L14)",
+    "Pact Magic slots (shared with the class; Pact slots refresh on short rest)"
+   ],
+   "at_next_choice": "Patron/subclass chosen at level 3: The Sunless (the DM ruling; patron is the Kraken-Sovereign, canon id kraken_sovereign). At 3 he gains the expanded spells, Tentacle of the Deeps and Gift of the Sea together (all three would have been level 1 features natively). Invocations and Pact Boon are separate choices at 2/3 per the class table.",
+   "player_choices": {
+    "3": "Subclass (decided: The Sunless); Pact Boon if the table uses it",
+    "4": "ASI or feat",
+    "5": "Invocation swap",
+    "6": "Sunless features arrive (no choice)",
+    "8": "ASI or feat",
+    "10": "Grasping Tentacles (no choice)",
+    "12": "ASI or feat",
+    "14": "Sunless Plunge (no choice)",
+    "16": "ASI or feat"
+   },
+   "extra": {
+    "lore_ref": "canon id kraken_sovereign (lore/kraken_sovereign.md): the pact is the mechanical channel; keep the patron unnamed and not a god.",
+    "edition_note": "Native Tasha's levels are 1/6/10/14 (patron chosen at 1). Under the 2024 rules a patron is chosen at 3, so the level-1 package lands at 3; 6/10/14 stay."
+   },
+   "id": "the_sunless",
+   "class": "Warlock"
+  },
+  "college_of_satire": {
+   "name": "College of Satire",
+   "source": "Unearthed Arcana: Kits of Old (2016 playtest, legacy)",
+   "edition": "2014 UA playtest (legacy; allowed under D-006)",
+   "native_level": 3,
+   "table_level": 3,
+   "confidence": "unverified_scan_needed",
+   "scan_note": "UA PDF not in the local library (04_PLAYTEST_UA has no 2016 file). Levels/features below follow the engine sheet's own plan text (the DM 2026-11-03) and a web search that confirmed only the Thieves' Tools proficiency and the jester theme. DATE CONFLICT: web sources say Kits of Old was released 2016-01-04; the sheet says April 2016. Fetch the UA PDF (free, WotC) or check D&D Beyond to verify.",
+   "sources": [
+    "https://www.tribality.com/2016/01/04/wotc-unearthed-arcana-kits-of-old/",
+    "https://dnd5e.wikidot.com/bard:satire-ua",
+    "https://media.wizards.com/2017/dnd/downloads/UA-RevisedSubclasses.pdf"
+   ],
+   "spells": {},
+   "spells_note": "No subclass spell list.",
+   "features": [
+    {
+     "level": 3,
+     "name": "Bonus Proficiencies",
+     "mechanics": "Thieves' tools, Sleight of Hand, and one more skill of your choice.",
+     "cost": ""
+    },
+    {
+     "level": 3,
+     "name": "Tumbling Fool",
+     "mechanics": "Bonus Action: Dash and Disengage together; also gain a climb speed and take half falling damage.",
+     "cost": "Bonus Action (use limits UNVERIFIED)"
+    },
+    {
+     "level": 6,
+     "name": "Fool's Insight",
+     "mechanics": "Cast Detect Thoughts using a Bardic-Inspiration-style resource; on a failed save the target blurts out an embarrassing gaffe. Uses equal to Charisma modifier.",
+     "cost": "Charisma-modifier uses"
+    },
+    {
+     "level": 14,
+     "name": "Fool's Luck",
+     "mechanics": "A luck-twisting reroll/rescue effect (exact text not confirmed; check UA).",
+     "cost": "UNVERIFIED"
+    }
+   ],
+   "resources": [
+    "Bardic Inspiration (class resource, d6 at 3, d8 at 5)",
+    "Fool's Insight uses (CHA mod)"
+   ],
+   "at_next_choice": "College is chosen at level 3: College of Satire (the DM, replaces the old College of Spirits plan). At 3 a companion gains the proficiency package and Tumbling Fool. Next subclass step is 6 (Fool's Insight). NOTE: his sheet's old `progression_plan` block still describes College of Spirits; `subclass_plan` supersedes it.",
+   "player_choices": {
+    "3": "College (decided: Satire); +1 skill",
+    "4": "ASI or feat",
+    "5": "Bardic Inspiration to d8",
+    "6": "Fool's Insight (no choice)",
+    "8": "ASI or feat",
+    "10": "Magic Secrets + Expertise",
+    "12": "ASI or feat",
+    "14": "Fool's Luck (no choice)",
+    "16": "ASI or feat"
+   },
+   "id": "college_of_satire",
+   "class": "Bard"
+  },
+  "oath_of_the_crown": {
+   "name": "Oath of the Crown",
+   "source": "Sword Coast Adventurer's Guide (2015)",
+   "edition": "2014 (legacy; used with 2024 rules)",
+   "native_level": 3,
+   "table_level": 3,
+   "confidence": "unverified_scan_needed",
+   "scan_note": "SCAG is not in the local library (only an errata PDF). Names/levels from model memory; a web search confirmed Champion Challenge, Turn the Tide and Divine Allegiance as the oath's features. Numbers unverified; scan or buy-check before use.",
+   "sources": [
+    "https://dnd5e.wikidot.com/paladin:crown",
+    "https://www.nerdsandscoundrels.com/oath-of-the-crown"
+   ],
+   "spells": {
+    "3": [
+     "Command",
+     "Compelled Duel"
+    ],
+    "5": [
+     "Warding Bond",
+     "Zone of Truth"
+    ],
+    "9": [
+     "Aura of Vitality",
+     "Spirit Guardians"
+    ],
+    "13": [
+     "Banishment",
+     "Guardian of Faith"
+    ],
+    "17": [
+     "Circle of Power",
+     "Geas"
+    ]
+   },
+   "spells_note": "Oath spells always prepared. Keys are PALADIN levels. UNVERIFIED (SCAG unscanned).",
+   "features": [
+    {
+     "level": 3,
+     "name": "Tenets of the Crown",
+     "mechanics": "Law, Loyalty, Courage, Responsibility (the oath's four tenets).",
+     "cost": ""
+    },
+    {
+     "level": 3,
+     "name": "Oath Spells",
+     "mechanics": "Always-prepared spells at paladin levels 3/5/9/13/17 (see spells).",
+     "cost": ""
+    },
+    {
+     "level": 3,
+     "name": "Channel Divinity: Champion Challenge",
+     "mechanics": "Bonus Action: creatures of your choice within 30 ft must pass a Wisdom save or be unable to willingly move more than 30 ft away from you.",
+     "cost": "1 Channel Divinity"
+    },
+    {
+     "level": 3,
+     "name": "Channel Divinity: Turn the Tide",
+     "mechanics": "Bonus Action: creatures of your choice within 30 ft who can hear you and are at half HP or less regain 1d6 + Charisma modifier HP.",
+     "cost": "1 Channel Divinity"
+    },
+    {
+     "level": 7,
+     "name": "Divine Allegiance",
+     "mechanics": "Reaction: when a creature within 5 ft is damaged, you take that damage instead (ignoring resistance/immunity).",
+     "cost": "reaction"
+    },
+    {
+     "level": 15,
+     "name": "Unyielding Spirit",
+     "mechanics": "Advantage on saving throws against being paralyzed or stunned.",
+     "cost": ""
+    },
+    {
+     "level": 20,
+     "name": "Exalted Champion",
+     "mechanics": "Action: for an hour gain resistance to nonmagical B/P/S, your allies near you get advantage on death saves and Wisdom saves.",
+     "cost": "1/long rest"
+    }
+   ],
+   "resources": [
+    "Channel Divinity uses (class)",
+    "Lay on Hands pool (class)",
+    "Divine Allegiance reaction",
+    "Exalted Champion 1/long rest"
+   ],
+   "at_next_choice": "Oath chosen at level 3: Oath of the Crown (the DM 2026-11-03). a companion gains Champion Challenge, Turn the Tide and the first oath spells at 3; next oath step is 5 (spells), then 7 (Divine Allegiance).",
+   "player_choices": {
+    "3": "Oath (decided: Crown); Fighting Style already taken at 2",
+    "4": "ASI or feat",
+    "8": "ASI or feat",
+    "12": "ASI or feat",
+    "16": "ASI or feat"
+   },
+   "extra": {
+    "break_pivot": "oathbreaker_ua2025 (2024-rules playtest, verified in library) or oathbreaker_dmg2014 (legacy). See oath_break rules in this file. oath.py `break` sets status 'fallen' only; this data is advisory and is NOT wired to oath.py (the DM ruling: no forced fall, FB-69)."
+   },
+   "id": "oath_of_the_crown",
+   "class": "Paladin"
+  },
+  "path_of_the_giant": {
+   "name": "Path of the Giant",
+   "class": "Barbarian",
+   "source": "Bigby Presents: Glory of the Giants (2023), as carried on the DM's own sheet",
+   "edition": "2023 supplement (legacy; used with 2024 rules at this table)",
+   "native_level": 3,
+   "table_level": 3,
+   "confidence": "unverified_scan_needed",
+   "scan_note": "Levels 3 to 5 match the DM's printed L5 sheet text (Characters/the printed sheet: Giant's Havoc = Giant Stature + Crushing Throw, Giant's Power = Thaumaturgy + Giant language). Level 6, 10 and 14 feature names are from model memory and the numbers are NOT confirmed. verify against the official book before relying on anything past level 5. No paid book text is bundled.",
+   "sources": [
+    "the DM's sheet builder: the printed sheet",
+    "pcs/campaign_sheets/demo_pass/sample_a_l5.json (local)"
+   ],
+   "spells": {},
+   "spells_note": "No subclass spell list. The Thaumaturgy cantrip comes with Giant's Power; Fairy magic (Faerie Fire, Enlarge/Reduce) is a species feature, not a subclass one.",
+   "features": [
+    {
+     "level": 3,
+     "name": "Giant's Havoc: Giant Stature",
+     "mechanics": "While raging you become Large (10-ft space) and every melee attack and Opportunity Attack gains 5 ft of reach (10 ft total). Held gear grows with you. Needs room (open air counts).",
+     "cost": "Rage (no extra cost)"
+    },
+    {
+     "level": 3,
+     "name": "Giant's Havoc: Crushing Throw",
+     "mechanics": "While raging, a thrown Strength weapon adds your Rage damage bonus to the throw (it is the same bonus; never counted twice).",
+     "cost": "Rage"
+    },
+    {
+     "level": 3,
+     "name": "Giant's Power",
+     "mechanics": "You speak and read Giant. You know the Thaumaturgy cantrip (Wisdom); Booming Voice gives Advantage on Intimidation. Not while raging.",
+     "cost": "at will"
+    },
+    {
+     "level": 6,
+     "name": "Elemental Cleaver",
+     "mechanics": "UNVERIFIED: a weapon you hold can be infused with an elemental damage type for a while when you rage, with a thrown-weapon return option.",
+     "cost": "Rage (UNVERIFIED)"
+    },
+    {
+     "level": 10,
+     "name": "Mighty Impel",
+     "mechanics": "UNVERIFIED: a Bonus Action to hurl a nearby creature or ally a short way while raging.",
+     "cost": "Bonus Action (UNVERIFIED)"
+    },
+    {
+     "level": 14,
+     "name": "Demiurgic Colossus",
+     "mechanics": "UNVERIFIED: the capstone of the path; Giant Stature grows (a size larger, longer reach).",
+     "cost": "UNVERIFIED"
+    }
+   ],
+   "resources": [
+    "Rage uses (3 at level 5; 1 back per Short Rest, all per Long Rest)",
+    "Giant Stature and Crushing Throw ride on an active Rage"
+   ],
+   "at_next_choice": "Level 6 is the next feature (Elemental Cleaver, unverified). Level 5 already gave Extra Attack and Fast Movement; nothing is chosen until level 8 (ASI or feat).",
+   "player_choices": "None until level 8 (ASI or feat). The subclass is already decided.",
+   "id": "path_of_the_giant"
+  },
+  "warrior_of_mercy": {
+   "name": "Warrior of Mercy",
+   "class": "Monk",
+   "source": "Player's Handbook (2024)",
+   "edition": "2024",
+   "native_level": 3,
+   "table_level": 3,
+   "confidence": "web_summary",
+   "scan_note": "Feature names and levels match the co-DM's sheet builder (secondary-source text, single source) and the usual public summaries; exact numbers at levels 6, 11 and 17 are from memory. Check the co-DM's 2024 PHB before relying on them. Level 3 numbers (Hand of Harm +1d8+3, Hand of Healing 1d8+3) match the sheet.",
+   "sources": [
+    "the co-DM's sheet builder: Characters/_build_matt_monk_owlin_l5.py (local)",
+    "pcs/campaign_sheets/demo_pass/sample_c_l5.json (local)"
+   ],
+   "spells": {},
+   "spells_note": "No subclass spell list.",
+   "features": [
+    {
+     "level": 3,
+     "name": "Hand of Harm",
+     "mechanics": "Once per turn when you hit with a Monk weapon or Unarmed Strike, spend 1 Focus Point to add Martial Arts die + Wisdom modifier necrotic damage (the sheet shows +1d8+3).",
+     "cost": "1 Focus Point"
+    },
+    {
+     "level": 3,
+     "name": "Hand of Healing",
+     "mechanics": "Magic action, touch: spend 1 Focus Point to heal Martial Arts die + Wisdom modifier (1d8+3). Free (no Focus) when it replaces one strike of a Flurry of Blows.",
+     "cost": "1 Focus Point, or free inside Flurry"
+    },
+    {
+     "level": 3,
+     "name": "Implements of Mercy",
+     "mechanics": "Proficiency in Insight and Medicine and with the Herbalism Kit.",
+     "cost": ""
+    },
+    {
+     "level": 6,
+     "name": "Physician's Touch",
+     "mechanics": "Hand of Harm can also inflict Poisoned until the end of your next turn; Hand of Healing can end a condition (such as Blinded, Deafened, Paralyzed, Poisoned or Stunned) on the target. Numbers from memory.",
+     "cost": "as the Hands"
+    },
+    {
+     "level": 11,
+     "name": "Flurry of Healing and Harm",
+     "mechanics": "Each strike of Flurry of Blows can be Hand of Harm or Hand of Healing at no extra Focus (limited uses per Long Rest). Numbers from memory.",
+     "cost": "free inside Flurry; uses UNVERIFIED"
+    },
+    {
+     "level": 17,
+     "name": "Hand of Ultimate Mercy",
+     "mechanics": "Restore a creature that died within the last 24 hours (limited uses). Numbers from memory.",
+     "cost": "Focus Points; uses UNVERIFIED"
+    }
+   ],
+   "resources": [
+    "Focus Points (5 at level 5; Focus save DC 14)",
+    "Uncanny Metabolism (1 per Long Rest)",
+    "Hand of Healing and Hand of Harm spend Focus"
+   ],
+   "at_next_choice": "Level 6 adds Physician's Touch (to the Hands) and Empowered Strikes from the Monk table; level 4 was already the Speedy feat. Nothing else is chosen until level 8 (ASI or feat).",
+   "player_choices": "None until level 8 (ASI or feat). The subclass is already decided.",
+   "id": "warrior_of_mercy"
+  }
+ },
+ "retainer": {
+  "oathbreaker": {
+   "oathbreaker_ua2025": {
+    "name": "Oathbreaker (UA 2025 revision)",
+    "source": "Unearthed Arcana 2025: Updated Subclasses (playtest, 2024 rules)",
+    "edition": "2024 playtest",
+    "native_level": 3,
+    "table_level": 3,
+    "confidence": "verified_local",
+    "scan_note": "Read in the local library: 04_PLAYTEST_UA/2024_era/2025_UA_UA2025_Updated_Subclasses.txt. Playtest, may differ from final print.",
+    "sources": [
+     "source: 2025 Unearthed Arcana — Updated Subclasses (playtest)"
+    ],
+    "spells": {
+     "3": [
+      "Hellish Rebuke",
+      "Witch Bolt"
+     ],
+     "5": [
+      "Crown of Madness",
+      "Darkness"
+     ],
+     "9": [
+      "Fear",
+      "Summon Undead"
+     ],
+     "13": [
+      "Blight",
+      "Phantasmal Killer"
+     ],
+     "17": [
+      "Contagion",
+      "Steel Wind Strike"
+     ]
+    },
+    "spells_note": "Always prepared; keys are paladin levels.",
+    "features": [
+     {
+      "level": 3,
+      "name": "Channel Divinity: Conjure Undead",
+      "mechanics": "Bonus Action: summon Skeleton/Zombie allies (half your Charisma modifier, min 1) within 30 ft for 1 minute; they act right after you.",
+      "cost": "1 Channel Divinity"
+     },
+     {
+      "level": 3,
+      "name": "Channel Divinity: Dreadful Aspect",
+      "mechanics": "Right after casting Divine Smite: creatures of your choice in a 30-ft emanation make a Wisdom save or are Frightened for a minute (repeat save each turn).",
+      "cost": "1 Channel Divinity"
+     },
+     {
+      "level": 3,
+      "name": "Oathbreaker Spells",
+      "mechanics": "Always-prepared spell list (see spells).",
+      "cost": ""
+     },
+     {
+      "level": 7,
+      "name": "Aura of Hate",
+      "mechanics": "You and allied Fiends/Undead in your Aura of Protection add Charisma-modifier necrotic damage to melee hits.",
+      "cost": ""
+     },
+     {
+      "level": 15,
+      "name": "Supernatural Resistance",
+      "mechanics": "Resistance to bludgeoning, piercing and slashing damage.",
+      "cost": ""
+     },
+     {
+      "level": 20,
+      "name": "Dread Lord",
+      "mechanics": "Bonus Action: 10 minutes of unholy gloom in your aura (magical darkness you and allies see through; frightened foes in the aura take psychic damage; Shadow Strike necrotic attack).",
+      "cost": "1/long rest, or a level 5 slot"
+     }
+    ],
+    "resources": [
+     "Channel Divinity uses"
+    ],
+    "at_next_choice": "n/a (an Oathbreaker is reached by play, not chosen).",
+    "id": "oathbreaker_ua2025",
+    "class": "Paladin"
+   },
+   "oathbreaker_dmg2014": {
+    "name": "Oathbreaker (DMG 2014)",
+    "source": "Dungeon Master's Guide (2014)",
+    "edition": "2014 (legacy)",
+    "native_level": 3,
+    "table_level": 3,
+    "confidence": "unverified_scan_needed",
+    "scan_note": "2014 DMG not in the local library (only an errata PDF). Names/levels from memory; the 2025 UA entry above is the verified cousin. Scan DMG ch.4 to verify.",
+    "sources": [
+     "https://dnd5e.wikidot.com/paladin:oathbreaker"
+    ],
+    "spells": {
+     "3": [
+      "Hellish Rebuke",
+      "Inflict Wounds"
+     ],
+     "5": [
+      "Crown of Madness",
+      "Darkness"
+     ],
+     "9": [
+      "Animate Dead",
+      "Bestow Curse"
+     ],
+     "13": [
+      "Blight",
+      "Confusion"
+     ],
+     "17": [
+      "Contagion",
+      "Dominate Person"
+     ]
+    },
+    "spells_note": "Always prepared; keys are paladin levels. UNVERIFIED.",
+    "features": [
+     {
+      "level": 3,
+      "name": "Channel Divinity: Control Undead",
+      "mechanics": "Action: one undead (CR no higher than your paladin level) makes a Wisdom save or obeys you for 24 hours.",
+      "cost": "1 Channel Divinity"
+     },
+     {
+      "level": 3,
+      "name": "Channel Divinity: Dreadful Aspect",
+      "mechanics": "Action: creatures of your choice within 30 ft make a Wisdom save or are frightened for a minute (repeat saves).",
+      "cost": "1 Channel Divinity"
+     },
+     {
+      "level": 7,
+      "name": "Aura of Hate",
+      "mechanics": "You and nearby Fiends/Undead add Charisma modifier to melee weapon damage (aura 10 ft, 30 ft at 18).",
+      "cost": ""
+     },
+     {
+      "level": 15,
+      "name": "Supernatural Resistance",
+      "mechanics": "Resistance to nonmagical bludgeoning, piercing and slashing damage.",
+      "cost": ""
+     },
+     {
+      "level": 20,
+      "name": "Dread Lord",
+      "mechanics": "Action: a 30-ft aura of gloom for a minute that dims light, frightens foes who start in it (psychic damage) and lets you make bonus-action shadow strikes.",
+      "cost": "1/long rest"
+     }
+    ],
+    "resources": [
+     "Channel Divinity uses"
+    ],
+    "at_next_choice": "n/a (reached by play).",
+    "id": "oathbreaker_dmg2014",
+    "class": "Paladin"
+   }
+  },
+  "oath_break_rules": {
+   "summary": "How an oath is lost and what replaces it (advisory data; the engine never forces it).",
+   "engine_rule": "FB-69 / the DM 2026-11-03: no forced Oathbreaker path, no guardrails. oath.py `break` (a DM judgement of a real violation by her own act or knowing complicity) sets status 'fallen'. This data is read by humans / `subclass show`, not by oath.py.",
+   "lost_on_break": [
+    "The oath's Channel Divinity options (Champion Challenge, Turn the Tide) and the oath features not yet reached",
+    "Always-prepared oath spells from the oath's list",
+    "Class features (Lay on Hands, Divine Smite, Aura of Protection, spell slots) are KEPT"
+   ],
+   "gained_if_oathbreaker": [
+    "Replace the lost oath with Oathbreaker at the DM's discretion, at whatever paladin level she has reached: Oathbreaker spells, Channel Divinity (Conjure/Control Undead, Dreadful Aspect), Aura of Hate at 7, Supernatural Resistance at 15, Dread Lord at 20",
+    "Tenets become fear, power at any cost, goal first (UA 2025 wording)"
+   ],
+   "atonement_path": [
+    "Do not become Oathbreaker: seek atonement. Legacy rule: a cleric or the spell Atonement can restore a fallen paladin who is genuinely contrite; the DM may also demand a quest or deed.",
+    "UA 2025 wording: a deed great and noble that atones for past evils, at DM discretion.",
+    "Atonement spell: 5th-level, casting about an hour, incense component; exact numbers UNVERIFIED (not in the SRD text in the library)."
+   ],
+   "confidence": "unverified_scan_needed",
+   "verified_part": "2025 UA Oathbreaker text read locally (the 'lose benefits and gain Oathbreaker' and 'atone through a great deed' lines).",
+   "retention_note": "Fully tabulated on retainer for a companion; use only if play breaks the oath."
+  }
+ }
+}

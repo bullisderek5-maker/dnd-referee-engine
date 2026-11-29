@@ -1,0 +1,386 @@
+{
+ "_comment": "FB-64 player-safe TELLS. 'tells' = what an onlooker sees (narrator may use freely, no numbers, no secrets). 'lines' = what the person may say. {n} = name. Captain voice is second-person SENSATION only (the PC is the player's character: the engine describes the body, never decides what he does).",
+ "voices": {
+  "stoic": {
+   "tired": {
+    "tells": [
+     "{n} rubs the back of her neck once and straightens.",
+     "{n}'s answers come a half-beat slower."
+    ],
+    "lines": [
+     "Fine."
+    ]
+   },
+   "weary": {
+    "tells": [
+     "{n} holds the rail a little longer than she needs to.",
+     "{n} blinks, hard, and takes the next watch without being asked."
+    ],
+    "lines": [
+     "I'll take the next watch. I'm fine."
+    ]
+   },
+   "ragged": {
+    "tells": [
+     "{n}'s eyes keep drifting off the horizon and coming back with effort.",
+     "{n} answers in single words, jaw set."
+    ],
+    "lines": [
+     "It is nothing. See to the helm."
+    ]
+   },
+   "collapse": {
+    "tells": [
+     "{n} stands very still, and then the stillness is not the usual kind: she has gone dull-eyed and is swaying.",
+     "{n} stops mid-sentence and has to be spoken to twice."
+    ],
+    "lines": [
+     "...Say that again."
+    ]
+   }
+  },
+  "theatrical": {
+   "tired": {
+    "tells": [
+     "{n} yawns enormously, with a flourish, and claims it is art.",
+     "{n}'s tune trails off into a hum."
+    ],
+    "lines": [
+     "Is it not a little late for heroics?",
+     "I could sing, but I would prefer to lie down in a heap."
+    ]
+   },
+   "weary": {
+    "tells": [
+     "{n} slumps against the mast like a dying hero.",
+     "{n} complains, to anyone, about the injustice of the hour."
+    ],
+    "lines": [
+     "I am wasting away. Write that down, someone."
+    ]
+   },
+   "ragged": {
+    "tells": [
+     "{n} sings one verse badly and abandons it, which is unlike him.",
+     "{n} is witty only by reflex now; the sparkle has gone out of it."
+    ],
+    "lines": [
+     "I will be funny tomorrow. Tomorrow I will be magnificent."
+    ]
+   },
+   "collapse": {
+    "tells": [
+     "{n} is asleep on his feet, one hand still on the lute.",
+     "{n} laughs at nothing, then stops, then looks lost."
+    ],
+    "lines": [
+     "Did someone say something? I was in a lovely dream."
+    ]
+   }
+  },
+  "gruff": {
+   "tired": {
+    "tells": [
+     "{n} grunts and stretches his back until it cracks.",
+     "{n} hums lower and slower than usual."
+    ],
+    "lines": [
+     "Long day."
+    ]
+   },
+   "weary": {
+    "tells": [
+     "{n} drinks his tea and does not taste it.",
+     "{n} snaps at the apprentice, then apologizes with a nod."
+    ],
+    "lines": [
+     "I'll sleep when the hull's tight."
+    ]
+   },
+   "ragged": {
+    "tells": [
+     "{n} measures twice and cuts wrong, and looks at the board as if it had lied.",
+     "{n}'s hands are steady but his eyes are not."
+    ],
+    "lines": [
+     "Don't hand me the knife. Not now."
+    ]
+   },
+   "collapse": {
+    "tells": [
+     "{n} sits on a tool chest and is asleep before he knows it.",
+     "{n} stares at a plank a long time."
+    ],
+    "lines": [
+     "...Hm? No. No, I'm up."
+    ]
+   }
+  },
+  "wry": {
+   "tired": {
+    "tells": [
+     "{n} cracks a joke that doesn't quite land, and smiles at it anyway.",
+     "{n} stifles a yawn behind a fist."
+    ],
+    "lines": [
+     "Don't mind me. I'm resting my eyes. Standing."
+    ]
+   },
+   "weary": {
+    "tells": [
+     "{n} drifts to the rail and leans his whole weight on it.",
+     "{n}'s patter has dried up."
+    ],
+    "lines": [
+     "Anyone got a spare pair of eyes?"
+    ]
+   },
+   "ragged": {
+    "tells": [
+     "{n} loses count of the cards in his own hand.",
+     "{n} swears softly at the glare off the water."
+    ],
+    "lines": [
+     "Somebody else watch the water. I mean it."
+    ]
+   },
+   "collapse": {
+    "tells": [
+     "{n} sags where he sits, chin on chest.",
+     "{n} jerks upright with a start he pretends was on purpose."
+    ],
+    "lines": [
+     "I saw... never mind."
+    ]
+   }
+  },
+  "precise": {
+   "tired": {
+    "tells": [
+     "{n} rereads the same line of his chart.",
+     "{n} caps the ink, uncaps it, caps it again."
+    ],
+    "lines": [
+     "A moment. I want to check that."
+    ]
+   },
+   "weary": {
+    "tells": [
+     "{n} corrects a figure he already had right, then corrects it back.",
+     "{n} presses the heel of his hand against one eye."
+    ],
+    "lines": [
+     "Do not trust my arithmetic past the next watch."
+    ]
+   },
+   "ragged": {
+    "tells": [
+     "{n}'s bearings wander a degree and he does not notice until he is told.",
+     "{n} speaks softly, as if volume cost something."
+    ],
+    "lines": [
+     "Have someone else take the sounding."
+    ]
+   },
+   "collapse": {
+    "tells": [
+     "{n} lays his cheek on the chart table for a moment that is not a moment.",
+     "{n} reads the sounding aloud and gets it wrong."
+    ],
+    "lines": [
+     "...Was that a hundred fathoms or ten?"
+    ]
+   }
+  },
+  "earnest": {
+   "tired": {
+    "tells": [
+     "{n} shakes out his shoulders and squares up.",
+     "{n} rubs his eyes with the heel of a glove."
+    ],
+    "lines": [
+     "Ready when you are, Captain."
+    ]
+   },
+   "weary": {
+    "tells": [
+     "{n} stands too straight, the way a man does when he is holding himself up.",
+     "{n} volunteers for the next job, a shade too quickly."
+    ],
+    "lines": [
+     "I can hold the line. I can hold it."
+    ]
+   },
+   "ragged": {
+    "tells": [
+     "{n} listens with his whole face and hears half of it.",
+     "{n} says 'aye' without having heard the question."
+    ],
+    "lines": [
+     "Just point me, sir."
+    ]
+   },
+   "collapse": {
+    "tells": [
+     "{n} is leaning on his boarding axe like a staff.",
+     "{n} stands his post with his eyes closed."
+    ],
+    "lines": [
+     "Aye... aye."
+    ]
+   }
+  },
+  "cocky": {
+   "tired": {
+    "tells": [
+     "{n} stretches like a cat and calls it warming up.",
+     "{n} lets a joke go unsaid, which is its own news."
+    ],
+    "lines": [
+     "Don't worry, I've fought on less."
+    ]
+   },
+   "weary": {
+    "tells": [
+     "{n} smirks but the smirk is slow.",
+     "{n}'s blade is in her hand more often, as if for company."
+    ],
+    "lines": [
+     "Wake me when it's interesting."
+    ]
+   },
+   "ragged": {
+    "tells": [
+     "{n} snaps at someone over nothing and does not take it back.",
+     "{n}'s footwork is a hair behind where it should be."
+    ],
+    "lines": [
+     "I said I'm fine!"
+    ]
+   },
+   "collapse": {
+    "tells": [
+     "{n} sits against the bulkhead with her cutlass across her knees, eyes closed.",
+     "{n} says something sharp, then loses the thread."
+    ],
+    "lines": [
+     "I could... just sit a moment."
+    ]
+   }
+  },
+  "captain": {
+   "tired": {
+    "tells": [
+     "Your eyes feel gritty; the horizon is a touch softer than it was.",
+     "A yawn pulls at your jaw."
+    ],
+    "lines": []
+   },
+   "weary": {
+    "tells": [
+     "The watch bell seems to arrive sooner than it should; your thoughts need a second pass.",
+     "Your shoulders ache with a weight that has no cargo."
+    ],
+    "lines": []
+   },
+   "ragged": {
+    "tells": [
+     "The horizon swims; you have to look twice at things.",
+     "Words take effort to find."
+    ],
+    "lines": []
+   },
+   "collapse": {
+    "tells": [
+     "Your body wants the deck under you and does not much care what you want.",
+     "Time skips: you are standing somewhere and do not remember arriving."
+    ],
+    "lines": []
+   }
+  },
+  "plain": {
+   "tired": {
+    "tells": [
+     "{n} yawns.",
+     "{n} sits down when there's a chance."
+    ],
+    "lines": [
+     "Aye."
+    ]
+   },
+   "weary": {
+    "tells": [
+     "{n} moves slow and talks less.",
+     "{n} rubs his eyes and keeps hauling."
+    ],
+    "lines": [
+     "Cold up here. Long night."
+    ]
+   },
+   "ragged": {
+    "tells": [
+     "{n} keeps nodding off at the line.",
+     "{n} jumps when spoken to."
+    ],
+    "lines": [
+     "Sorry, sir. Didn't catch that."
+    ]
+   },
+   "collapse": {
+    "tells": [
+     "{n} is asleep where he stands, one hand on a halyard.",
+     "{n} cannot be made to follow an order twice."
+    ],
+    "lines": [
+     "..."
+    ]
+   }
+  }
+ },
+ "comfort": {
+  "high": [
+   "{n} settles into the place like it was made for {him}.",
+   "{n} looks easier here; the shoulders come down."
+  ],
+  "low": [
+   "{n} keeps shifting, never quite settled.",
+   "{n} is short with everyone and glances for a way out."
+  ]
+ },
+ "atoms": {
+  "open_air": "the open air",
+  "salt_wind": "the salt wind",
+  "sea_air": "the sea air",
+  "forge_heat": "the forge-warmth",
+  "cave_stone": "stone around {him}",
+  "crowd": "a crowd",
+  "music": "music",
+  "charts": "the charts",
+  "enclosed": "a closed space",
+  "calm_still": "the long calm",
+  "dark": "the dark",
+  "quiet": "quiet",
+  "sun_bright": "the glare",
+  "twilight": "the twilight",
+  "moonlight": "the moonlight",
+  "wild_places": "wild ground",
+  "bench": "a bench and tools",
+  "tide": "the tide",
+  "storm": "the storm",
+  "cold": "the cold",
+  "solitude": "being alone"
+ },
+ "stimulant_tells": {
+  "tea": "{n} wraps both hands around a cup of strong tea.",
+  "coffee": "{n} drinks black coffee in two scalding swallows.",
+  "grog": "{n} takes a tot of grog and grins faintly.",
+  "magic": "A bright clarity sits in {n}'s eyes that was not there a minute ago.",
+  "adrenaline": "{n}'s eyes snap wide; the weariness is somewhere else for now."
+ },
+ "lapse": [
+  "{n} nods off for a breath at the post and catches {him}self with a start.",
+  "{n}'s eyes close for a long blink; the line goes slack."
+ ],
+ "strip": "fatigue: {list}",
+ "renewed_tell": "{n} looks bright and easy, the way someone does fresh from the water."
+}

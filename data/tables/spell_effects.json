@@ -1,0 +1,1744 @@
+{
+ "_comment": "FB-34 spell area effects (data-driven; spellfx.py). Fields: shape{type sphere|cube|cone|line|wall|point|targets|none, size_ft, per_level_ft, centered, width_ft}, origin point|self|creature, spawn[] (features on the board: name,sym,props,cells area|origin,hidden,type,panel_cells), effects[]{when[cast|enter|start|end],save{ability,half},damage{dice,type,per_level,cantrip},on_fail[],on_success[],on_always[],once_per_turn,per_cell,damage_on}, presence[], elements[] (fire|cold|water|fire_ignite), dispels, options{}, anchor, affects, attack, on_hit, reposition. Numbers: SRD 5.2.1 / 2024 rules from memory except where verified=true (checked in the SRD text via rules_lookup); everything is table-adjustable. Free-form: `spellfx cast narrator custom ...`.",
+ "spells": {
+  "fog_cloud": {
+   "name": "Fog Cloud",
+   "level": 1,
+   "school": "Conjuration",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "1 hour",
+   "range_ft": 120,
+   "origin": "point",
+   "shape": {
+    "type": "sphere",
+    "size_ft": 20,
+    "per_level_ft": 20
+   },
+   "spawn": [
+    {
+     "name": "fog cloud",
+     "sym": "%",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       225,
+       225,
+       235
+      ],
+      "obscure": "heavy",
+      "tags": [
+       "fog",
+       "obscure"
+      ]
+     }
+    }
+   ],
+   "text": "Sphere of fog, radius 20 ft (+20 ft per slot above 1st). Heavily Obscured. Concentration up to 1 hour."
+  },
+  "darkness": {
+   "name": "Darkness",
+   "level": 2,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "10 minutes",
+   "range_ft": 60,
+   "origin": "point",
+   "shape": {
+    "type": "sphere",
+    "size_ft": 15
+   },
+   "spawn": [
+    {
+     "name": "magical darkness",
+     "sym": "#",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       20,
+       20,
+       30
+      ],
+      "light": "dark",
+      "obscure": "heavy",
+      "tags": [
+       "darkness",
+       "magical_darkness"
+      ],
+      "spell_level": 2
+     }
+    }
+   ],
+   "text": "Magical Darkness fills a 15-ft-radius sphere; blocks Darkvision (Sage Advice). Daylight (3rd) dispels the overlap."
+  },
+  "web": {
+   "name": "Web",
+   "level": 2,
+   "school": "Conjuration",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "1 hour",
+   "range_ft": 60,
+   "origin": "point",
+   "shape": {
+    "type": "cube",
+    "size_ft": 20,
+    "centered": true
+   },
+   "spawn": [
+    {
+     "name": "webs",
+     "sym": "W",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       225,
+       225,
+       235
+      ],
+      "difficult": true,
+      "obscure": "light",
+      "flammable": "high",
+      "tags": [
+       "web",
+       "flammable"
+      ],
+      "desc": "thick sticky webbing"
+     }
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "cast",
+      "enter",
+      "start"
+     ],
+     "once_per_turn": true,
+     "save": {
+      "ability": "dex"
+     },
+     "on_fail": [
+      {
+       "status": "restrained",
+       "link": true,
+       "escape_dc": true,
+       "escape_ability": "str"
+      }
+     ]
+    }
+   ],
+   "text": "Dex save or Restrained until the spell ends; free yourself with an action Str check vs the spell DC. Area is Difficult Terrain, lightly obscured; webs burn away to fire (2d4 fire to creatures caught)."
+  },
+  "entangle": {
+   "name": "Entangle",
+   "level": 1,
+   "school": "Conjuration",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "1 minute",
+   "range_ft": 90,
+   "origin": "point",
+   "shape": {
+    "type": "cube",
+    "size_ft": 20,
+    "centered": true
+   },
+   "spawn": [
+    {
+     "name": "grasping weeds",
+     "sym": "w",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       60,
+       150,
+       60
+      ],
+      "difficult": true,
+      "flammable": "normal",
+      "tags": [
+       "plant",
+       "entangle",
+       "flammable"
+      ],
+      "ruling_flammable": "table ruling: grasping weeds burn"
+     }
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "cast"
+     ],
+     "save": {
+      "ability": "str"
+     },
+     "on_fail": [
+      {
+       "status": "restrained",
+       "link": true,
+       "escape_dc": true,
+       "escape_ability": "str"
+      }
+     ]
+    }
+   ],
+   "text": "20-ft square of grasping weeds: Difficult Terrain; Str save or Restrained until the spell ends."
+  },
+  "grease": {
+   "name": "Grease",
+   "level": 1,
+   "school": "Conjuration",
+   "src": "SRD 5.2.1",
+   "verified": true,
+   "concentration": false,
+   "duration": "1 minute",
+   "range_ft": 60,
+   "origin": "point",
+   "shape": {
+    "type": "cube",
+    "size_ft": 10,
+    "centered": true
+   },
+   "spawn": [
+    {
+     "name": "grease",
+     "sym": "g",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       190,
+       170,
+       90
+      ],
+      "difficult": true,
+      "slick": true,
+      "flammable": "none",
+      "tags": [
+       "grease",
+       "slick"
+      ],
+      "desc": "nonflammable slick grease (SRD 5.2.1 says Nonflammable)"
+     }
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "cast",
+      "enter",
+      "end"
+     ],
+     "once_per_turn": true,
+     "save": {
+      "ability": "dex"
+     },
+     "on_fail": [
+      {
+       "status": "prone"
+      }
+     ]
+    }
+   ],
+   "text": "10-ft square, Difficult Terrain. Creatures standing there when it appears, entering, or ending their turn: Dex save or Prone. Nonflammable (2024). Verified in SRD 5.2.1 via rules_lookup."
+  },
+  "spike_growth": {
+   "name": "Spike Growth",
+   "level": 2,
+   "school": "Transmutation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "10 minutes",
+   "range_ft": 150,
+   "origin": "point",
+   "shape": {
+    "type": "sphere",
+    "size_ft": 20
+   },
+   "spawn": [
+    {
+     "name": "spike growth",
+     "sym": "v",
+     "cells": "area",
+     "hidden": true,
+     "props": {
+      "color": [
+       110,
+       140,
+       60
+      ],
+      "difficult": true,
+      "tags": [
+       "plant",
+       "spikes"
+      ]
+     }
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "enter"
+     ],
+     "per_cell": true,
+     "damage": {
+      "dice": "2d4",
+      "type": "piercing"
+     }
+    }
+   ],
+   "text": "20-ft radius of hidden thorns: Difficult Terrain; 2d4 piercing for every 5 ft a creature moves (each cell entered). Hidden from players until revealed."
+  },
+  "wall_of_fire": {
+   "name": "Wall of Fire",
+   "level": 4,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "1 minute",
+   "range_ft": 120,
+   "origin": "point",
+   "shape": {
+    "type": "wall",
+    "size_ft": 60,
+    "width_ft": 5,
+    "length_option": true
+   },
+   "spawn": [
+    {
+     "name": "wall of fire",
+     "sym": "^",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       250,
+       140,
+       30
+      ],
+      "light": {
+       "bright": 30,
+       "dim": 30
+      },
+      "tags": [
+       "fire",
+       "wall_of_fire"
+      ],
+      "fire_visual": true
+     }
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "cast",
+      "enter",
+      "end"
+     ],
+     "once_per_turn": true,
+     "save": {
+      "ability": "dex",
+      "half": true
+     },
+     "damage": {
+      "dice": "5d8",
+      "type": "fire",
+      "per_level": "1d8"
+     }
+    }
+   ],
+   "elements": [
+    "fire"
+   ],
+   "elements_each_tick": true,
+   "text": "Wall of flames (60 ft long default). 5d8 fire (Dex half) to creatures in it when it appears, entering, or ending a turn inside (or within 10 ft of the hot side: add --side). Flammable objects in it ignite."
+  },
+  "wall_of_stone": {
+   "name": "Wall of Stone",
+   "level": 5,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "10 minutes",
+   "range_ft": 120,
+   "origin": "point",
+   "shape": {
+    "type": "wall",
+    "size_ft": 60,
+    "width_ft": 5
+   },
+   "spawn": [
+    {
+     "name": "stone wall panel",
+     "sym": "#",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       150,
+       150,
+       160
+      ],
+      "blocks_move": true,
+      "blocks_los": true,
+      "hp": 180,
+      "ac": 15,
+      "material": "stone",
+      "size": "Large",
+      "height_ft": 10,
+      "tags": [
+       "stone_wall",
+       "wall"
+      ]
+     },
+     "panel_cells": 2
+    }
+   ],
+   "text": "Panels 10x10 ft, 6 in thick, AC 15, 30 HP per inch (180). Opaque. Permanent if concentration holds the full 10 minutes (use `end` to drop it)."
+  },
+  "wall_of_ice": {
+   "name": "Wall of Ice",
+   "level": 6,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "10 minutes",
+   "range_ft": 120,
+   "origin": "point",
+   "shape": {
+    "type": "wall",
+    "size_ft": 60,
+    "width_ft": 5
+   },
+   "spawn": [
+    {
+     "name": "ice wall panel",
+     "sym": "I",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       170,
+       220,
+       245
+      ],
+      "blocks_move": true,
+      "cover": "three_quarters",
+      "hp": 30,
+      "ac": 12,
+      "material": "ice",
+      "size": "Large",
+      "height_ft": 10,
+      "tags": [
+       "ice",
+       "ice_wall",
+       "wall"
+      ],
+      "vulnerable": "fire"
+     },
+     "panel_cells": 2
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "cast"
+     ],
+     "save": {
+      "ability": "dex",
+      "half": true
+     },
+     "damage": {
+      "dice": "10d6",
+      "type": "cold",
+      "per_level": "2d6"
+     }
+    }
+   ],
+   "elements": [
+    "cold"
+   ],
+   "text": "Ice panels 10x10x1 ft, AC 12, 30 HP each, vulnerable to fire. Creatures in a panel's space when it appears: Dex save, 10d6 cold (half)."
+  },
+  "create_bonfire": {
+   "name": "Create Bonfire",
+   "level": 0,
+   "school": "Conjuration",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "1 minute",
+   "range_ft": 60,
+   "origin": "point",
+   "shape": {
+    "type": "cube",
+    "size_ft": 5,
+    "centered": true
+   },
+   "spawn": [
+    {
+     "name": "bonfire",
+     "sym": "*",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       250,
+       140,
+       30
+      ],
+      "light": {
+       "bright": 10,
+       "dim": 10
+      },
+      "tags": [
+       "fire",
+       "bonfire"
+      ]
+     }
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "cast",
+      "enter",
+      "end"
+     ],
+     "once_per_turn": true,
+     "save": {
+      "ability": "dex"
+     },
+     "damage": {
+      "dice": "1d8",
+      "type": "fire",
+      "cantrip": true
+     }
+    }
+   ],
+   "elements": [
+    "fire"
+   ],
+   "elements_each_tick": true,
+   "text": "5-ft cube of flame. Dex save or 1d8 fire (scales at 5/11/17) when it appears, entering, or ending a turn there. Ignites flammables."
+  },
+  "fireball": {
+   "name": "Fireball",
+   "level": 3,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "instant",
+   "range_ft": 150,
+   "origin": "point",
+   "shape": {
+    "type": "sphere",
+    "size_ft": 20
+   },
+   "effects": [
+    {
+     "when": [
+      "cast"
+     ],
+     "save": {
+      "ability": "dex",
+      "half": true
+     },
+     "damage": {
+      "dice": "8d6",
+      "type": "fire",
+      "per_level": "1d6"
+     }
+    }
+   ],
+   "elements": [
+    "fire"
+   ],
+   "text": "20-ft radius burst, 8d6 fire (+1d6 per slot above 3rd), Dex half. Flammable objects in the area that are not worn or carried ignite. Spreads around corners (line of effect)."
+  },
+  "cone_of_cold": {
+   "name": "Cone of Cold",
+   "level": 5,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "instant",
+   "range_ft": 0,
+   "origin": "self",
+   "shape": {
+    "type": "cone",
+    "size_ft": 60
+   },
+   "effects": [
+    {
+     "when": [
+      "cast"
+     ],
+     "save": {
+      "ability": "con",
+      "half": true
+     },
+     "damage": {
+      "dice": "8d8",
+      "type": "cold",
+      "per_level": "1d8"
+     }
+    }
+   ],
+   "elements": [
+    "cold"
+   ],
+   "freezes_water_ruling": "table ruling: still water in the cone freezes to Difficult-Terrain ice",
+   "text": "60-ft cone, 8d8 cold (+1d8 per slot above 5th), Con half."
+  },
+  "lightning_bolt": {
+   "name": "Lightning Bolt",
+   "level": 3,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "instant",
+   "range_ft": 0,
+   "origin": "self",
+   "shape": {
+    "type": "line",
+    "size_ft": 100,
+    "width_ft": 5
+   },
+   "effects": [
+    {
+     "when": [
+      "cast"
+     ],
+     "save": {
+      "ability": "dex",
+      "half": true
+     },
+     "damage": {
+      "dice": "8d6",
+      "type": "lightning",
+      "per_level": "1d6"
+     }
+    }
+   ],
+   "elements": [
+    "fire_ignite"
+   ],
+   "text": "100-ft line 5 ft wide, 8d6 lightning (+1d6 per slot above 3rd), Dex half. Ignites flammable objects not worn or carried."
+  },
+  "silence": {
+   "name": "Silence",
+   "level": 2,
+   "school": "Illusion",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "10 minutes",
+   "range_ft": 120,
+   "origin": "point",
+   "shape": {
+    "type": "sphere",
+    "size_ft": 20
+   },
+   "spawn": [
+    {
+     "name": "zone of silence",
+     "sym": "~",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       180,
+       180,
+       200
+      ],
+      "tags": [
+       "silence"
+      ],
+      "sound": false
+     }
+    }
+   ],
+   "presence": [
+    {
+     "status": "silenced"
+    },
+    {
+     "status": "deafened"
+    }
+   ],
+   "text": "20-ft radius: no sound; creatures inside are Deafened and immune to thunder; verbal-component spells fail inside."
+  },
+  "sleet_storm": {
+   "name": "Sleet Storm",
+   "level": 3,
+   "school": "Conjuration",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "1 minute",
+   "range_ft": 150,
+   "origin": "point",
+   "shape": {
+    "type": "sphere",
+    "size_ft": 40
+   },
+   "spawn": [
+    {
+     "name": "sleet storm",
+     "sym": "/",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       200,
+       225,
+       245
+      ],
+      "difficult": true,
+      "obscure": "heavy",
+      "slick": true,
+      "tags": [
+       "sleet",
+       "obscure",
+       "water"
+      ]
+     }
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "cast",
+      "enter",
+      "start"
+     ],
+     "once_per_turn": true,
+     "save": {
+      "ability": "dex"
+     },
+     "on_fail": [
+      {
+       "status": "prone"
+      }
+     ]
+    }
+   ],
+   "elements": [
+    "water"
+   ],
+   "text": "40-ft radius: heavily obscured Difficult Terrain; Dex save or Prone on entering/starting a turn; exposed flames are doused. Concentration saves in it have Disadvantage (apply by hand)."
+  },
+  "stinking_cloud": {
+   "name": "Stinking Cloud",
+   "level": 3,
+   "school": "Conjuration",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "1 minute",
+   "range_ft": 90,
+   "origin": "point",
+   "shape": {
+    "type": "sphere",
+    "size_ft": 20
+   },
+   "spawn": [
+    {
+     "name": "stinking cloud",
+     "sym": "s",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       170,
+       190,
+       70
+      ],
+      "obscure": "heavy",
+      "tags": [
+       "gas",
+       "obscure",
+       "poison"
+      ]
+     }
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "enter",
+      "start"
+     ],
+     "once_per_turn": true,
+     "save": {
+      "ability": "con"
+     },
+     "on_fail": [
+      {
+       "status": "poisoned",
+       "duration": "1 round",
+       "ends": "end_of_turn"
+      },
+      {
+       "status": "incapacitated",
+       "duration": "1 round",
+       "ends": "end_of_turn"
+      }
+     ]
+    }
+   ],
+   "text": "20-ft radius gas, heavily obscured. Con save at the start of its turn / on entering or be Poisoned and Incapacitated (retching) until the end of that turn."
+  },
+  "cloud_of_daggers": {
+   "name": "Cloud of Daggers",
+   "level": 2,
+   "school": "Conjuration",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "1 minute",
+   "range_ft": 60,
+   "origin": "point",
+   "shape": {
+    "type": "cube",
+    "size_ft": 5,
+    "centered": true
+   },
+   "spawn": [
+    {
+     "name": "cloud of daggers",
+     "sym": "+",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       190,
+       190,
+       205
+      ],
+      "tags": [
+       "blades"
+      ]
+     }
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "enter",
+      "start"
+     ],
+     "once_per_turn": true,
+     "damage": {
+      "dice": "4d4",
+      "type": "slashing",
+      "per_level": "2d4"
+     }
+    }
+   ],
+   "text": "5-ft cube of whirling blades: 4d4 slashing (+2d4 per slot above 2nd), no save, when a creature enters first time on a turn or starts its turn there."
+  },
+  "moonbeam": {
+   "name": "Moonbeam",
+   "level": 2,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "1 minute",
+   "range_ft": 120,
+   "origin": "point",
+   "shape": {
+    "type": "sphere",
+    "size_ft": 5
+   },
+   "movable_ft": 60,
+   "spawn": [
+    {
+     "name": "moonbeam",
+     "sym": "o",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       210,
+       220,
+       255
+      ],
+      "light": "dim",
+      "tags": [
+       "radiant",
+       "moonbeam"
+      ]
+     }
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "cast",
+      "enter",
+      "end"
+     ],
+     "once_per_turn": true,
+     "save": {
+      "ability": "con",
+      "half": true
+     },
+     "damage": {
+      "dice": "2d10",
+      "type": "radiant",
+      "per_level": "1d10"
+     }
+    }
+   ],
+   "text": "5-ft radius beam: Con save, 2d10 radiant (+1d10 per slot above 2nd), half on success; dim light. Move it 60 ft as an action (`spellfx move`)."
+  },
+  "spirit_guardians": {
+   "name": "Spirit Guardians",
+   "level": 3,
+   "school": "Conjuration",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "10 minutes",
+   "range_ft": 0,
+   "origin": "self",
+   "shape": {
+    "type": "sphere",
+    "size_ft": 15
+   },
+   "anchor": "caster",
+   "affects": "enemies",
+   "spawn": [
+    {
+     "name": "spirit guardians",
+     "sym": "@",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       255,
+       240,
+       170
+      ],
+      "difficult": true,
+      "tags": [
+       "radiant",
+       "aura"
+      ]
+     }
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "enter",
+      "start"
+     ],
+     "once_per_turn": true,
+     "save": {
+      "ability": "wis",
+      "half": true
+     },
+     "damage": {
+      "dice": "3d8",
+      "type": "radiant",
+      "per_level": "1d8"
+     }
+    }
+   ],
+   "options": {
+    "necrotic": {
+     "damage_type": "necrotic"
+    }
+   },
+   "text": "15-ft aura that follows the caster. Enemies: Wis save, 3d8 radiant or necrotic (+1d8 per slot above 3rd), half on success; their Speed is halved inside (Difficult Terrain here)."
+  },
+  "hunger_of_hadar": {
+   "name": "Hunger of Hadar",
+   "level": 3,
+   "school": "Conjuration",
+   "src": "PHB 2024 (not in SRD; numbers from memory - verify)",
+   "verified": false,
+   "concentration": true,
+   "duration": "1 minute",
+   "range_ft": 150,
+   "origin": "point",
+   "shape": {
+    "type": "sphere",
+    "size_ft": 20
+   },
+   "spawn": [
+    {
+     "name": "black hole",
+     "sym": "H",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       30,
+       10,
+       50
+      ],
+      "light": "dark",
+      "obscure": "heavy",
+      "difficult": true,
+      "tags": [
+       "darkness",
+       "void"
+      ],
+      "spell_level": 3
+     }
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "start"
+     ],
+     "once_per_turn": true,
+     "damage": {
+      "dice": "2d6",
+      "type": "cold"
+     }
+    },
+    {
+     "when": [
+      "end"
+     ],
+     "once_per_turn": true,
+     "save": {
+      "ability": "dex"
+     },
+     "damage": {
+      "dice": "2d6",
+      "type": "acid"
+     },
+     "damage_on": "fail"
+    }
+   ],
+   "text": "20-ft sphere of void: Darkness, Difficult Terrain; 2d6 cold at the start of a turn there; at the end of a turn Dex save or 2d6 acid."
+  },
+  "plant_growth": {
+   "name": "Plant Growth",
+   "level": 3,
+   "school": "Transmutation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "until dispelled",
+   "range_ft": 150,
+   "origin": "point",
+   "shape": {
+    "type": "sphere",
+    "size_ft": 100
+   },
+   "spawn": [
+    {
+     "name": "overgrowth",
+     "sym": "P",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       40,
+       120,
+       50
+      ],
+      "difficult": true,
+      "tags": [
+       "plant",
+       "overgrowth"
+      ],
+      "move_cost": "each 1 ft of movement costs 4 ft"
+     }
+    }
+   ],
+   "text": "Overgrowth: plants in a 100-ft radius become thick; each foot moved costs 4 ft. (Enrichment option is a farming effect.)"
+  },
+  "earthquake": {
+   "name": "Earthquake",
+   "level": 8,
+   "school": "Transmutation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "1 minute",
+   "range_ft": 500,
+   "origin": "point",
+   "shape": {
+    "type": "sphere",
+    "size_ft": 100
+   },
+   "spawn": [
+    {
+     "name": "earthquake",
+     "sym": "z",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       120,
+       90,
+       60
+      ],
+      "difficult": true,
+      "tags": [
+       "earthquake",
+       "ground"
+      ]
+     }
+    }
+   ],
+   "effects": [
+    {
+     "when": [
+      "cast",
+      "start"
+     ],
+     "once_per_turn": true,
+     "save": {
+      "ability": "dex"
+     },
+     "on_fail": [
+      {
+       "status": "prone"
+      }
+     ]
+    }
+   ],
+   "text": "100-ft radius: Difficult Terrain; creatures on the ground: Dex save or Prone at the start of each turn. Fissures and structure damage: place with `boardfeat.py feature-add pit ...` or the free-form creator."
+  },
+  "control_water": {
+   "name": "Control Water",
+   "level": 4,
+   "school": "Transmutation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "10 minutes",
+   "range_ft": 300,
+   "origin": "point",
+   "shape": {
+    "type": "cube",
+    "size_ft": 100,
+    "centered": true
+   },
+   "default_option": "flood",
+   "options": {
+    "flood": {
+     "spawn": [
+      {
+       "name": "flood",
+       "sym": "=",
+       "cells": "area",
+       "hidden": false,
+       "props": {
+        "color": [
+         70,
+         130,
+         230
+        ],
+        "deep_water": true,
+        "depth_ft": 0,
+        "tags": [
+         "water",
+         "flood"
+        ]
+       },
+       "type": "deep_water"
+      }
+     ],
+     "elements": [
+      "water"
+     ],
+     "text": "Water in the area rises (up to 20 ft). Becomes deep water here."
+    },
+    "part_water": {
+     "spawn": [],
+     "remove_water": true,
+     "text": "Water parts: water features in the area are cleared away for the duration."
+    },
+    "redirect_flow": {
+     "spawn": [],
+     "narrative": true,
+     "text": "A flowing current changes course; narrate it (no board change)."
+    },
+    "whirlpool": {
+     "shape": {
+      "type": "sphere",
+      "size_ft": 25
+     },
+     "spawn": [
+      {
+       "name": "whirlpool",
+       "sym": "@",
+       "cells": "area",
+       "hidden": false,
+       "props": {
+        "color": [
+         70,
+         130,
+         230
+        ],
+        "deep_water": true,
+        "difficult": true,
+        "tags": [
+         "water",
+         "whirlpool"
+        ]
+       },
+       "type": "deep_water"
+      }
+     ],
+     "effects": [
+      {
+       "when": [
+        "cast",
+        "enter",
+        "end"
+       ],
+       "once_per_turn": true,
+       "save": {
+        "ability": "str"
+       },
+       "damage": {
+        "dice": "2d8",
+        "type": "bludgeoning"
+       },
+       "damage_on": "fail",
+       "on_fail": [
+        {
+         "pull_to_origin": 10
+        }
+       ]
+      }
+     ],
+     "text": "A whirlpool (50 ft across): Str save or 2d8 bludgeoning and pulled toward the center."
+    }
+   },
+   "text": "Options: flood, part_water, redirect_flow, whirlpool (`--option`)."
+  },
+  "create_or_destroy_water": {
+   "name": "Create or Destroy Water",
+   "level": 1,
+   "school": "Transmutation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "instant",
+   "range_ft": 30,
+   "origin": "point",
+   "shape": {
+    "type": "cube",
+    "size_ft": 30,
+    "centered": true
+   },
+   "default_option": "create",
+   "options": {
+    "create": {
+     "elements": [
+      "water"
+     ],
+     "text": "Rain falls in the cube and douses unprotected flames."
+    },
+    "destroy": {
+     "destroy_tags": [
+      "fog",
+      "water",
+      "gas"
+     ],
+     "text": "Water in the cube is destroyed: fog and open water in the area vanish."
+    }
+   },
+   "text": "Create (rain; douses exposed flames) or destroy (fog and water in a 30-ft cube) (`--option create|destroy`)."
+  },
+  "light": {
+   "name": "Light",
+   "level": 0,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "1 hour",
+   "range_ft": 5,
+   "origin": "point",
+   "shape": {
+    "type": "point"
+   },
+   "spawn": [
+    {
+     "name": "light",
+     "sym": "*",
+     "cells": "origin",
+     "hidden": false,
+     "props": {
+      "color": [
+       250,
+       230,
+       120
+      ],
+      "light": {
+       "bright": 20,
+       "dim": 20
+      },
+      "tags": [
+       "light",
+       "magical_light"
+      ],
+      "spell_level": 0
+     }
+    }
+   ],
+   "text": "An object (here: the origin cell) sheds bright light 20 ft, dim 20 ft more, for 1 hour."
+  },
+  "daylight": {
+   "name": "Daylight",
+   "level": 3,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "1 hour",
+   "range_ft": 150,
+   "origin": "point",
+   "shape": {
+    "type": "point"
+   },
+   "spawn": [
+    {
+     "name": "daylight",
+     "sym": "*",
+     "cells": "origin",
+     "hidden": false,
+     "props": {
+      "color": [
+       250,
+       230,
+       120
+      ],
+      "light": {
+       "bright": 60,
+       "dim": 60
+      },
+      "tags": [
+       "light",
+       "magical_light",
+       "daylight"
+      ],
+      "spell_level": 3
+     }
+    }
+   ],
+   "dispels": {
+    "tag": "darkness",
+    "max_level": 3
+   },
+   "text": "Sphere of bright light 60 ft + dim 60 ft; dispels a Darkness spell of level 3 or lower in the overlap."
+  },
+  "faerie_fire": {
+   "name": "Faerie Fire",
+   "level": 1,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": true,
+   "duration": "1 minute",
+   "range_ft": 60,
+   "origin": "point",
+   "shape": {
+    "type": "cube",
+    "size_ft": 20,
+    "centered": true
+   },
+   "effects": [
+    {
+     "when": [
+      "cast"
+     ],
+     "save": {
+      "ability": "dex"
+     },
+     "on_fail": [
+      {
+       "status": "faerie_fire",
+       "link": true
+      }
+     ]
+    }
+   ],
+   "text": "20-ft cube: Dex save or outlined in light (attacks against them have Advantage; no benefit from Invisible). Concentration."
+  },
+  "thunderwave": {
+   "name": "Thunderwave",
+   "level": 1,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "instant",
+   "range_ft": 0,
+   "origin": "self",
+   "exclude_caster": true,
+   "shape": {
+    "type": "cube",
+    "size_ft": 15
+   },
+   "effects": [
+    {
+     "when": [
+      "cast"
+     ],
+     "save": {
+      "ability": "con",
+      "half": true
+     },
+     "damage": {
+      "dice": "2d8",
+      "type": "thunder",
+      "per_level": "1d8"
+     },
+     "on_fail": [
+      {
+       "push": 10
+      }
+     ]
+    }
+   ],
+   "text": "15-ft cube from you: Con save, 2d8 thunder (+1d8 per slot above 1st), half on success; failed save also pushes 10 ft. Audible 300 ft."
+  },
+  "misty_step": {
+   "name": "Misty Step",
+   "level": 2,
+   "school": "Conjuration",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "instant",
+   "range_ft": 0,
+   "origin": "self",
+   "shape": {
+    "type": "none"
+   },
+   "reposition": {
+    "teleport_ft": 30
+   },
+   "text": "Bonus Action: teleport up to 30 ft to an unoccupied space you can see (`--to CELL`)."
+  },
+  "mage_hand": {
+   "name": "Mage Hand",
+   "level": 0,
+   "school": "Conjuration",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "1 minute",
+   "range_ft": 30,
+   "origin": "point",
+   "shape": {
+    "type": "point"
+   },
+   "movable_ft": 30,
+   "spawn": [
+    {
+     "name": "spectral hand",
+     "sym": "h",
+     "cells": "origin",
+     "hidden": false,
+     "props": {
+      "color": [
+       160,
+       200,
+       255
+      ],
+      "tags": [
+       "mage_hand",
+       "minor"
+      ]
+     }
+    }
+   ],
+   "text": "A spectral hand (Tiny, 30 ft move) carries or manipulates a light object; it cannot attack. Move with `spellfx move`."
+  },
+  "prestidigitation": {
+   "name": "Prestidigitation",
+   "level": 0,
+   "school": "Transmutation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "1 hour",
+   "range_ft": 10,
+   "origin": "point",
+   "shape": {
+    "type": "point"
+   },
+   "default_option": "sensory",
+   "options": {
+    "sensory": {
+     "narrative": true,
+     "text": "Harmless sensory effect (sound, smell, color): narrate it."
+    },
+    "light": {
+     "spawn": [
+      {
+       "name": "small flame",
+       "sym": "*",
+       "cells": "origin",
+       "hidden": false,
+       "props": {
+        "color": [
+         250,
+         230,
+         120
+        ],
+        "light": {
+         "bright": 0,
+         "dim": 5
+        },
+        "tags": [
+         "light",
+         "minor"
+        ],
+        "spell_level": 0
+       }
+      }
+     ],
+     "text": "Light/snuff a candle-sized flame (dim 5 ft)."
+    },
+    "snuff": {
+     "elements": [
+      "water"
+     ],
+     "text": "Snuffs a small flame in the target cell."
+    },
+    "clean": {
+     "narrative": true,
+     "text": "Clean or soil a 1-ft cube."
+    },
+    "mark": {
+     "narrative": true,
+     "text": "A mark or symbol for 1 hour."
+    }
+   },
+   "text": "Minor effects (`--option sensory|light|snuff|clean|mark`)."
+  },
+  "booming_blade": {
+   "name": "Booming Blade",
+   "level": 0,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "1 round",
+   "range_ft": 5,
+   "origin": "creature",
+   "shape": {
+    "type": "targets",
+    "max": 1
+   },
+   "attack": {
+    "kind": "melee_spell_weapon",
+    "resolved_elsewhere_ok": true
+   },
+   "on_hit": {
+    "damage": {
+     "dice": "1d8",
+     "type": "thunder",
+     "cantrip_tiers": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "status": [
+     {
+      "status": "booming_blade",
+      "duration": "1 round",
+      "on_move": {
+       "damage_cantrip": "1d8",
+       "type": "thunder",
+       "tier_plus": 1
+      }
+     }
+    ]
+   },
+   "text": "Weapon attack; on a hit the target is sheathed in thunder: if it willingly moves 5+ ft before your next turn it takes 1d8 thunder (2d8/3d8/4d8 at 5/11/17). Extra 1d8 at 5th. Resolve the weapon attack with the normal attack command, then `--hit`."
+  },
+  "ray_of_frost": {
+   "name": "Ray of Frost",
+   "level": 0,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "instant",
+   "range_ft": 60,
+   "origin": "creature",
+   "shape": {
+    "type": "targets",
+    "max": 1
+   },
+   "attack": {
+    "kind": "ranged_spell"
+   },
+   "on_hit": {
+    "damage": {
+     "dice": "1d8",
+     "type": "cold",
+     "cantrip": true
+    },
+    "status": [
+     {
+      "status": "ray_of_frost",
+      "duration": "1 round"
+     }
+    ]
+   },
+   "elements": [
+    "cold"
+   ],
+   "freezes_water_ruling": "table ruling: a ray hitting open water freezes that cell",
+   "text": "Ranged spell attack, 1d8 cold (scales 5/11/17); target's Speed is reduced by 10 ft until the start of your next turn."
+  },
+  "eldritch_blast": {
+   "name": "Eldritch Blast",
+   "level": 0,
+   "school": "Evocation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "instant",
+   "range_ft": 120,
+   "origin": "creature",
+   "shape": {
+    "type": "targets",
+    "max": 4
+   },
+   "attack": {
+    "kind": "ranged_spell",
+    "beams": "cantrip"
+   },
+   "on_hit": {
+    "damage": {
+     "dice": "1d10",
+     "type": "force"
+    }
+   },
+   "options": {
+    "repelling_blast": {
+     "on_hit_extra": {
+      "push": 10
+     }
+    }
+   },
+   "text": "One beam (2/3/4 at levels 5/11/17), each a ranged spell attack, 1d10 force. Repelling Blast invocation (`--option repelling_blast`): push each hit target up to 10 ft straight away."
+  },
+  "water_breathing": {
+   "name": "Water Breathing",
+   "level": 3,
+   "school": "Transmutation",
+   "src": "SRD 5.2.1",
+   "verified": false,
+   "concentration": false,
+   "duration": "24 hours",
+   "range_ft": 30,
+   "origin": "creature",
+   "shape": {
+    "type": "targets",
+    "max": 10
+   },
+   "effects": [
+    {
+     "when": [
+      "cast"
+     ],
+     "on_always": [
+      {
+       "status": "water_breathing",
+       "duration": "24 hours"
+      }
+     ]
+    }
+   ],
+   "text": "Up to 10 willing creatures can breathe underwater for 24 hours (ritual). Cancels `drowning` on them."
+  },
+  "tentacle_of_the_deeps": {
+   "name": "Tentacle of the Deeps (Sunless)",
+   "level": 3,
+   "school": "Conjuration",
+   "src": "TCE Sunless Warlock (secondary source - verify against the book)",
+   "verified": false,
+   "concentration": false,
+   "duration": "1 minute",
+   "range_ft": 60,
+   "origin": "point",
+   "shape": {
+    "type": "cube",
+    "size_ft": 10,
+    "centered": true
+   },
+   "strike_range_ft": 5,
+   "spawn": [
+    {
+     "name": "spectral tentacle",
+     "sym": "T",
+     "cells": "area",
+     "hidden": false,
+     "props": {
+      "color": [
+       40,
+       90,
+       130
+      ],
+      "tags": [
+       "tentacle",
+       "water",
+       "sunless"
+      ]
+     }
+    }
+   ],
+   "strike": {
+    "attack": {
+     "kind": "melee_spell",
+     "reach_from_feature_ft": 5
+    },
+    "on_hit": {
+     "damage": {
+      "dice": "1d8",
+      "type": "cold"
+     },
+     "status": [
+      {
+       "status": "tentacle_slowed",
+       "duration": "1 round"
+      }
+     ]
+    }
+   },
+   "text": "Bonus Action: a 10-ft cube of spectral tentacle appears (60 ft, 1 minute). When it appears and as a bonus action later (`spellfx strike`), a melee spell attack against a creature within 5 ft of it: 1d8 cold and Speed -10 ft until your next turn. Uses = proficiency bonus per long rest."
+  }
+ }
+}

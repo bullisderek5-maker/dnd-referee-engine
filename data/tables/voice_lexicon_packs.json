@@ -1,0 +1,1340 @@
+{
+ "schema": 1,
+ "version": 1,
+ "note": "Reusable lexicon packs (voice.py). A character's profile lists the packs it draws from and records each pack version; packs are versioned so a later edit cannot silently drift a locked profile. Idioms in provisional packs wait for the DM's confirmation. Taboo lists are advisory for `voice lint`.",
+ "modern_slang_global": [
+  "okay",
+  "ok",
+  "guys",
+  "dude",
+  "awesome",
+  "cool",
+  "totally",
+  "literally",
+  "basically",
+  "no worries",
+  "my bad",
+  "hang on a sec",
+  "chill out",
+  "vibe",
+  "lit",
+  "bro",
+  "sis",
+  "wifi",
+  "phone",
+  "computer",
+  "download",
+  "internet",
+  "boss",
+  "hello there",
+  "yeah",
+  "nope",
+  "gonna",
+  "wanna",
+  "kinda",
+  "sorta",
+  "gotta"
+ ],
+ "packs": {
+  "fae_court_flamboyant": {
+   "id": "fae_court_flamboyant",
+   "v": 1,
+   "label": "Fae court, flamboyant",
+   "kind": "culture",
+   "summary": "A fairy's fae-court diction rendered as flamboyant, affectionate modern gay-speak (dm_loop 000c). The narrator translates the player's words into it; intent, actions and numbers are unchanged. A celebration of the character, never a mockery. Adults-only table.",
+   "words": [
+    "honey",
+    "bestie",
+    "mother",
+    "queen",
+    "darling",
+    "gorgeous",
+    "iconic",
+    "slay",
+    "serving",
+    "the tea",
+    "it's giving ...",
+    "gagged",
+    "period",
+    "sparkle",
+    "glitter",
+    "fabulous",
+    "divine",
+    "chaos"
+   ],
+   "idioms": [
+    "Yes, queen.",
+    "Slay.",
+    "The tea is scalding.",
+    "It's giving ... [noun].",
+    "I am GAGGED.",
+    "Period.",
+    "Not me [verb]-ing at a time like this.",
+    "Be serious, darling, I am being serious."
+   ],
+   "oaths": [
+    "Oh my stars!",
+    "Sweet moonlight!",
+    "By the Court's own glitter!",
+    "Mercy!"
+   ],
+   "address": {
+    "superior": "'Captain, my captain' / 'captain-darling'",
+    "peer": "honey / bestie / darling",
+    "inferior": "sweetie / darling",
+    "stranger": "gorgeous / honey (flirts easily; afraid of big angry men)"
+   },
+   "syntax": {
+    "sentence_length": "1-3 short sentences, a flourish, then the point",
+    "contractions": "many",
+    "formality": "casual and theatrical",
+    "rhythm": "bright, quick, hyperbolic; jokes speed up right before he is truly scared"
+   },
+   "accent": "No dialect spelling. A sing-song, rising cadence; stress on adjectives; emphasis by repetition. Mechanical text and the ENGINE strip stay plain.",
+   "taboo": [
+    "gay-bashing slurs",
+    "mockery of the character",
+    "slurs of any kind"
+   ],
+   "allow_modern": [
+    "slay",
+    "queen",
+    "bestie",
+    "the tea",
+    "it's giving",
+    "gagged",
+    "period",
+    "iconic",
+    "serving",
+    "mother",
+    "honey",
+    "yas"
+   ],
+   "notes": "Do not let the flamboyance flatten into a joke: he is loyal, brave in his way, and frightened of big angry men. When the co-DM types plain words, the narrator translates; intent and numbers never change.",
+   "source": "dm_loop 000c, companion_profile_tansy",
+   "status": "locked"
+  },
+  "satire_college": {
+   "id": "satire_college",
+   "v": 1,
+   "label": "College of Satire",
+   "kind": "college",
+   "summary": "A bard of the satire school: truth told through lampoon, puncturing the pompous, speaking the unspeakable as a joke. Warm teeth, not cruelty.",
+   "words": [
+    "lampoon",
+    "ballad",
+    "jest",
+    "verse",
+    "pompous",
+    "puffed-up",
+    "the punchline",
+    "the audience",
+    "the crowd",
+    "a turn",
+    "encore",
+    "heckler",
+    "the fool's licence"
+   ],
+   "idioms": [
+    "A joke is a truth with its shoes off.",
+    "Nobody sues a song.",
+    "Bow to the audience, never to the crown.",
+    "If it stings, it was aimed well.",
+    "Laugh first; they cannot hang a man who is laughing."
+   ],
+   "oaths": [
+    "Curtain and candle!",
+    "Encore!"
+   ],
+   "address": {
+    "superior": "mock-courtly ('Your Splendid Eminence')",
+    "peer": "by name or nickname",
+    "inferior": "by nickname",
+    "stranger": "'audience'"
+   },
+   "syntax": {
+    "sentence_length": "varied; builds to a turn",
+    "contractions": "many",
+    "formality": "playful-formal",
+    "rhythm": "setup, beat, turn"
+   },
+   "accent": "Stagey; projecting; emphasis on the last word of a line.",
+   "taboo": [
+    "cruelty for its own sake"
+   ],
+   "allow_modern": [],
+   "notes": "a companion's college is Satire (the DM; replaces the old College of Spirits plan). Flavour only; mechanics live in the subclass table (college_of_satire). Idioms are provisional until the DM confirms.",
+   "source": "the DM request 2026-11-04",
+   "status": "provisional"
+  },
+  "dwarven_craftsman": {
+   "id": "dwarven_craftsman",
+   "v": 1,
+   "label": "Dwarven craftsman",
+   "kind": "species",
+   "summary": "Gravel, dry jokes, work-and-metal figures of speech; plain, practical; respect measured in how well a thing is made.",
+   "words": [
+    "anvil",
+    "forge",
+    "temper",
+    "grain",
+    "seam",
+    "plumb",
+    "true",
+    "joint",
+    "rivet",
+    "mend",
+    "burn",
+    "stone",
+    "keel",
+    "hull",
+    "timber",
+    "scar"
+   ],
+   "idioms": [
+    "Measure twice.",
+    "Well made is well said.",
+    "It'll hold, or it won't, and I'll know which by morning.",
+    "Every seam tells.",
+    "Stone doesn't argue.",
+    "Hurts less if you don't look."
+   ],
+   "oaths": [
+    "By the anvil.",
+    "Forge and ash.",
+    "Stone's sake."
+   ],
+   "address": {
+    "superior": "Captain (once 'young master', then never again)",
+    "peer": "by name or trade",
+    "inferior": "lad / lass (kindly)",
+    "stranger": "friend, until proved otherwise"
+   },
+   "syntax": {
+    "sentence_length": "short",
+    "contractions": "many",
+    "formality": "plain",
+    "rhythm": "gravelly, dry; the joke lands flat on purpose"
+   },
+   "accent": "Low and rough. Hard consonants. A faint dropped final g in casual talk ('workin'') is the most spelling allowed.",
+   "taboo": [
+    "pretty",
+    "adorable"
+   ],
+   "allow_modern": [],
+   "notes": "",
+   "source": "cast.json voice (the mate)",
+   "status": "locked"
+  },
+  "species_human": {
+   "id": "species_human",
+   "v": 1,
+   "label": "Human (generic)",
+   "kind": "species",
+   "summary": "Plain port-town speech; the common tongue's default.",
+   "words": [
+    "aye",
+    "nay",
+    "friend",
+    "coin"
+   ],
+   "idioms": [
+    "Fair enough.",
+    "That's the way of it."
+   ],
+   "oaths": [
+    "Hell.",
+    "Gods above."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Plain; regional touch from origin, no spelling changes.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "species_elf": {
+   "id": "species_elf",
+   "v": 2,
+   "label": "Elf (generic)",
+   "kind": "species",
+   "summary": "Archaic-formal, a long memory that frames the present as recent; courteous distance. Measured and vowel-long; 'I remember when' as a reflex. (Norse/Latin/archaic-Greek/Hebrew archaic-formal as inspiration, never a phonetic impression.)",
+   "words": [
+    "long ago",
+    "the old days",
+    "folly",
+    "hasty",
+    "an age",
+    "the stars",
+    "the seasons",
+    "in time",
+    "ere",
+    "memory"
+   ],
+   "idioms": [
+    "I remember when.",
+    "We called it otherwise, long ago.",
+    "You are in a hurry; the hurry is yours, not mine.",
+    "Time enough.",
+    "The young are always certain."
+   ],
+   "oaths": [
+    "By the stars.",
+    "By root and star."
+   ],
+   "address": {},
+   "syntax": {
+    "sentence_length": "medium",
+    "contractions": "few",
+    "formality": "courteous, archaic-formal",
+    "rhythm": "level and even; silences read as thought, not rudeness"
+   },
+   "accent": "Light and even; long vowels; few contractions. Measured courtesy; frames centuries as recent. Described, never spelled.",
+   "taboo": [
+    "dude",
+    "awesome",
+    "no worries",
+    "my bad"
+   ],
+   "allow_modern": [],
+   "notes": "Enriched 2026-11-28 (FB-onion, section 3.2) from the stub. Layer-1 core for elves; regional accent and era sit on top. Idioms PROVISIONAL.",
+   "source": "PROPOSAL 3.2; PHB'14/'24 elf; MToF Trance",
+   "status": "provisional"
+  },
+  "species_dwarf": {
+   "id": "species_dwarf",
+   "v": 1,
+   "label": "Dwarf (generic)",
+   "kind": "species",
+   "summary": "Gruff, craft-minded, clan-proud.",
+   "words": [
+    "clan",
+    "stone",
+    "craft",
+    "oath-debt"
+   ],
+   "idioms": [
+    "A debt is a debt."
+   ],
+   "oaths": [
+    "By the forge."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Low and rough; hard consonants.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "species_halfling": {
+   "id": "species_halfling",
+   "v": 2,
+   "label": "Halfling (generic)",
+   "kind": "species",
+   "summary": "Warm, practical, fond of food and hearth; understatement about danger ('a bit of bother'). Deflects fear with domesticity; a longer memory than a human under the warmth. (West-Country / rural-pastoral English as inspiration.)",
+   "words": [
+    "hearth",
+    "supper",
+    "folk",
+    "trouble",
+    "a bit of bother",
+    "second breakfast",
+    "home",
+    "kettle",
+    "neighbour",
+    "after supper"
+   ],
+   "idioms": [
+    "No harm in asking.",
+    "That's a problem for after supper.",
+    "We don't go looking for trouble; it knows the way.",
+    "A full kettle and no fuss.",
+    "Nothing a good meal won't mend."
+   ],
+   "oaths": [
+    "Goodness.",
+    "Bless and keep us."
+   ],
+   "address": {},
+   "syntax": {
+    "sentence_length": "short to medium",
+    "contractions": "many",
+    "formality": "warm, informal",
+    "rhythm": "light and quick; friendly; danger named gently"
+   },
+   "accent": "Light and quick; warm and practical; understates danger. Local flavour in word choice only.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "Enriched 2026-11-28 (FB-onion, section 3.6) from the stub. Idioms PROVISIONAL.",
+   "source": "PROPOSAL 3.6; PHB'14 halfling",
+   "status": "provisional"
+  },
+  "species_gnome": {
+   "id": "species_gnome",
+   "v": 2,
+   "label": "Gnome (generic)",
+   "kind": "species",
+   "summary": "Rapid, bright, tangents-with-a-point; clockwork and academic figures; a long deep memory worn lightly. Trails into a tangent and snaps back with the actual answer; delighted by problems.",
+   "words": [
+    "curious",
+    "contraption",
+    "fascinating",
+    "mechanism",
+    "wait-wait",
+    "better than interesting",
+    "the hard one",
+    "gears",
+    "a notion",
+    "precisely"
+   ],
+   "idioms": [
+    "Now that's interesting.",
+    "Now that's interesting -- no, wait, it's better than interesting--",
+    "Give me the hard one.",
+    "Gears and gizmos!",
+    "There -- that's the one, the answer, I had it the whole time."
+   ],
+   "oaths": [
+    "Gears and gizmos!",
+    "By cog and spring!"
+   ],
+   "address": {},
+   "syntax": {
+    "sentence_length": "medium, with tangents",
+    "contractions": "many",
+    "formality": "bright, informal",
+    "rhythm": "high and quick; trails into a tangent and snaps back with the answer"
+   },
+   "accent": "High, quick; trails into tangents and snaps back. Invented compound words; a long memory worn lightly.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "Enriched 2026-11-28 (FB-onion, section 3.7) from the stub. Idioms PROVISIONAL.",
+   "source": "PROPOSAL 3.7; PHB'14 gnome",
+   "status": "provisional"
+  },
+  "species_orc": {
+   "id": "species_orc",
+   "v": 2,
+   "label": "Orc (generic)",
+   "kind": "species",
+   "summary": "Blunt, consonant-heavy, short -- strength and word are nearly one concept; courtesy is economy, not coldness. Says the hard thing first; silence over small talk. (Half-orcs usually Common-native with orc idiom leaking under stress.)",
+   "words": [
+    "strength",
+    "kin",
+    "blood",
+    "word",
+    "done",
+    "iron",
+    "stand",
+    "the pack",
+    "enough",
+    "plain"
+   ],
+   "idioms": [
+    "My word is my blood.",
+    "You ask. I answer. Done.",
+    "Strength is kept, not spent.",
+    "Say the hard thing first.",
+    "Small talk is for the weak-jawed."
+   ],
+   "oaths": [
+    "Blood and iron.",
+    "By blood and word."
+   ],
+   "address": {},
+   "syntax": {
+    "sentence_length": "very short",
+    "contractions": "some",
+    "formality": "plain, blunt",
+    "rhythm": "low and plain; short sentences; the hard thing first"
+   },
+   "accent": "Low, plain, consonant-heavy; short sentences. Courtesy by economy. Described, never a phonetic caricature.",
+   "taboo": [
+    "vibe",
+    "no worries"
+   ],
+   "allow_modern": [],
+   "notes": "Enriched 2026-11-28 (FB-onion, section 3.8) from the stub. Half-orc blend: Common core, orc idiom leaks under stress. Idioms PROVISIONAL.",
+   "source": "PROPOSAL 3.8; PHB'24 orc, Volo's",
+   "status": "provisional"
+  },
+  "species_goliath": {
+   "id": "species_goliath",
+   "v": 1,
+   "label": "Goliath (generic)",
+   "kind": "species",
+   "summary": "Spare, stoic, deed-counting.",
+   "words": [
+    "deed",
+    "earn",
+    "fair",
+    "mountain"
+   ],
+   "idioms": [
+    "Earn it."
+   ],
+   "oaths": [
+    "Sky and stone."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Slow and low.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "species_tiefling": {
+   "id": "species_tiefling",
+   "v": 1,
+   "label": "Tiefling (generic)",
+   "kind": "species",
+   "summary": "Self-possessed with a guarded edge; practised at being judged; dry or formal as armour.",
+   "words": [
+    "measure",
+    "reputation",
+    "stare",
+    "earn"
+   ],
+   "idioms": [
+    "Judge me by the deed."
+   ],
+   "oaths": [
+    "Hells."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Controlled, even; the edge is in what is not said.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "species_fey": {
+   "id": "species_fey",
+   "v": 1,
+   "label": "Fey (generic)",
+   "kind": "species",
+   "summary": "Playful, formal-in-odd-places, bargain-minded; names and promises matter.",
+   "words": [
+    "bargain",
+    "promise",
+    "name",
+    "boon"
+   ],
+   "idioms": [
+    "A promise is a promise."
+   ],
+   "oaths": [
+    "Oh my stars."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Musical, shifting.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "species_beast": {
+   "id": "species_beast",
+   "v": 1,
+   "label": "Beast / monster (non-speaking)",
+   "kind": "species",
+   "summary": "Does not speak. Use sound, posture, behaviour. Intelligent monsters get a real profile via `voice ensure`.",
+   "words": [],
+   "idioms": [],
+   "oaths": [],
+   "address": {},
+   "syntax": {},
+   "accent": "Growls, hisses, calls. No words.",
+   "taboo": [
+    "any spoken sentence"
+   ],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "role_merchant": {
+   "id": "role_merchant",
+   "v": 1,
+   "label": "Merchant",
+   "kind": "role",
+   "summary": "Haggling, flattering, price-first.",
+   "words": [
+    "fair price",
+    "stock",
+    "coin",
+    "bargain"
+   ],
+   "idioms": [
+    "For you, a special price."
+   ],
+   "oaths": [
+    "Gods' sake."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Warm, quick.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "role_guard": {
+   "id": "role_guard",
+   "v": 1,
+   "label": "Guard / watch",
+   "kind": "role",
+   "summary": "Short, procedural, suspicious by training.",
+   "words": [
+    "halt",
+    "move along",
+    "papers",
+    "state your business"
+   ],
+   "idioms": [
+    "State your business."
+   ],
+   "oaths": [
+    "Hell."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Flat, bored authority.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "role_pirate_raider": {
+   "id": "role_pirate_raider",
+   "v": 1,
+   "label": "Pirate / raider",
+   "kind": "role",
+   "summary": "Rough, threatening, lean; NOT cartoon pirate talk.",
+   "words": [
+    "cut",
+    "take",
+    "share",
+    "hold"
+   ],
+   "idioms": [
+    "Hand it over."
+   ],
+   "oaths": [
+    "Damn you."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Rough, direct. No 'arr'.",
+   "taboo": [
+    "arr",
+    "matey",
+    "ye",
+    "shiver me timbers"
+   ],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "role_noble": {
+   "id": "role_noble",
+   "v": 1,
+   "label": "Noble",
+   "kind": "role",
+   "summary": "Formal, entitled, indirect.",
+   "words": [
+    "we",
+    "one",
+    "house",
+    "standing"
+   ],
+   "idioms": [
+    "One does hope."
+   ],
+   "oaths": [
+    "Heavens."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Polished.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "role_priest": {
+   "id": "role_priest",
+   "v": 1,
+   "label": "Priest / cleric",
+   "kind": "role",
+   "summary": "Gentle or stern; speaks in blessings and warnings.",
+   "words": [
+    "blessing",
+    "mercy",
+    "rite",
+    "faith"
+   ],
+   "idioms": [
+    "Walk in light."
+   ],
+   "oaths": [
+    "Gods preserve us."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Even, ritual cadence.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "role_scholar": {
+   "id": "role_scholar",
+   "v": 1,
+   "label": "Scholar / sage",
+   "kind": "role",
+   "summary": "Qualifying, citing, precise.",
+   "words": [
+    "as the texts say",
+    "in my reading",
+    "it is held that"
+   ],
+   "idioms": [
+    "It is held that."
+   ],
+   "oaths": [
+    "Good grief."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Pedantic, careful.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "role_commoner": {
+   "id": "role_commoner",
+   "v": 1,
+   "label": "Commoner / dockhand",
+   "kind": "role",
+   "summary": "Plain, practical, wary of trouble.",
+   "words": [
+    "work",
+    "pay",
+    "trouble",
+    "folk"
+   ],
+   "idioms": [
+    "I don't want no trouble."
+   ],
+   "oaths": [
+    "Gods."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Plain; local flavour in word choice only.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "role_thief": {
+   "id": "role_thief",
+   "v": 1,
+   "label": "Thief / fixer",
+   "kind": "role",
+   "summary": "Soft-voiced, quick, observant.",
+   "words": [
+    "mark",
+    "angle",
+    "quiet",
+    "a word"
+   ],
+   "idioms": [
+    "A word in your ear."
+   ],
+   "oaths": [
+    "Hell."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Low, fast.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "role_sailor": {
+   "id": "role_sailor",
+   "v": 1,
+   "label": "Sailor (ordinary)",
+   "kind": "role",
+   "summary": "Plain US-Navy-leaning ship terms, no deep slang.",
+   "words": [
+    "aye",
+    "watch",
+    "deck",
+    "line"
+   ],
+   "idioms": [
+    "Aye."
+   ],
+   "oaths": [
+    "Damn the weather."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Plain.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "role_cultist": {
+   "id": "role_cultist",
+   "v": 1,
+   "label": "Cultist / zealot",
+   "kind": "role",
+   "summary": "Rapt, certain, repeating the creed.",
+   "words": [
+    "the faithful",
+    "the sign",
+    "it is written"
+   ],
+   "idioms": [
+    "It is written."
+   ],
+   "oaths": [
+    "For the Deep."
+   ],
+   "address": {},
+   "syntax": {},
+   "accent": "Hushed, intense.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "temper_dry_guarded": {
+   "id": "temper_dry_guarded",
+   "v": 1,
+   "label": "Dry and guarded",
+   "kind": "personality",
+   "summary": "Says little; dry jokes; commands with understatement.",
+   "words": [],
+   "idioms": [
+    "Noted.",
+    "If you say so."
+   ],
+   "oaths": [],
+   "address": {},
+   "syntax": {
+    "sentence_length": "short",
+    "formality": "formal",
+    "rhythm": "understated"
+   },
+   "accent": "",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "temper_warm_open": {
+   "id": "temper_warm_open",
+   "v": 1,
+   "label": "Warm and open",
+   "kind": "personality",
+   "summary": "Friendly, thanks easily, asks after people.",
+   "words": [],
+   "idioms": [
+    "How are you holding up?"
+   ],
+   "oaths": [],
+   "address": {},
+   "syntax": {
+    "sentence_length": "medium",
+    "contractions": "many",
+    "rhythm": "easy"
+   },
+   "accent": "",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "temper_blunt_bold": {
+   "id": "temper_blunt_bold",
+   "v": 1,
+   "label": "Blunt and bold",
+   "kind": "personality",
+   "summary": "Says it plain and loud; acts first.",
+   "words": [],
+   "idioms": [
+    "Let's go."
+   ],
+   "oaths": [],
+   "address": {},
+   "syntax": {
+    "sentence_length": "short",
+    "rhythm": "blunt"
+   },
+   "accent": "",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "temper_careful_formal": {
+   "id": "temper_careful_formal",
+   "v": 1,
+   "label": "Careful and formal",
+   "kind": "personality",
+   "summary": "Qualifies, double-checks, polite.",
+   "words": [],
+   "idioms": [
+    "If I may."
+   ],
+   "oaths": [],
+   "address": {},
+   "syntax": {
+    "sentence_length": "medium",
+    "formality": "high",
+    "rhythm": "hedged"
+   },
+   "accent": "",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "temper_sly_smooth": {
+   "id": "temper_sly_smooth",
+   "v": 1,
+   "label": "Sly and smooth",
+   "kind": "personality",
+   "summary": "Flattering, double-edged, patient.",
+   "words": [],
+   "idioms": [
+    "Between us."
+   ],
+   "oaths": [],
+   "address": {},
+   "syntax": {
+    "sentence_length": "medium",
+    "rhythm": "flowing"
+   },
+   "accent": "",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "temper_grim_devout": {
+   "id": "temper_grim_devout",
+   "v": 1,
+   "label": "Grim and devout",
+   "kind": "personality",
+   "summary": "Weighs every word; speaks of duty and faith.",
+   "words": [],
+   "idioms": [
+    "It is as it is."
+   ],
+   "oaths": [],
+   "address": {},
+   "syntax": {
+    "sentence_length": "short",
+    "formality": "grave"
+   },
+   "accent": "",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "",
+   "source": "",
+   "status": "generic"
+  },
+  "species_merfolk": {
+   "id": "species_merfolk",
+   "v": 1,
+   "label": "Merfolk (aquatic, water-medium)",
+   "kind": "species",
+   "summary": "Aquan/Primordial native (the tide-song medium); air-Common is effortful (learner -> fluent_accented), with a beat of translation lag in air. Reuses the sea_elf WATER-STRAND: in water, tone carries the feeling; words carry less. Even sparser than sea elves; prone to sound-words a non-sea listener cannot parse.",
+   "words": [
+    "the deep",
+    "the tide-song",
+    "below",
+    "the current",
+    "fathoms",
+    "the hum",
+    "two taps",
+    "surface-folk",
+    "the water",
+    "slack"
+   ],
+   "idioms": [
+    "Surface-folk talk to fill the water. We do not.",
+    "Below you. Two taps.",
+    "The deep hums wrong.",
+    "We do not anchor here.",
+    "The tide does not argue."
+   ],
+   "oaths": [
+    "By the tide.",
+    "Salt and depth.",
+    "By the deep hum."
+   ],
+   "address": {
+    "superior": "by title",
+    "peer": "by name",
+    "inferior": "by name",
+    "stranger": "'surface-folk' when wary; otherwise by title"
+   },
+   "syntax": {
+    "sentence_length": "very short",
+    "contractions": "few",
+    "formality": "spare, literal",
+    "rhythm": "a beat of translation lag in air; long silences; few words, heavy weight"
+   },
+   "accent": "Short, literal, a translation-beat behind in air; renders sound-words ('the deep hums wrong') non-sea listeners can't parse. Water-strand: tone carries feeling (see sea_languages.md). No spelling changes.",
+   "taboo": [
+    "dude",
+    "awesome",
+    "no worries",
+    "y'all"
+   ],
+   "allow_modern": [],
+   "notes": "FB-onion section 3.4. Reuses the sea_elf / sea_languages.md water-strand (tide-song) rules; drop the elf heritage register. House rule: Aquan is a water-only medium in the demo setting. Idioms PROVISIONAL.",
+   "source": "PROPOSAL 3.4; sea_elf pack; sea_languages.md",
+   "status": "provisional"
+  },
+  "species_triton": {
+   "id": "species_triton",
+   "v": 1,
+   "label": "Triton (aquatic, haughty, long-horizoned)",
+   "kind": "species",
+   "summary": "As merfolk on the water-strand, but with a haughty, long-horizoned note: sea-folk who regard the surface as provincial (Volo's). Air-Common fluent_accented; short, literal, a beat of lag; the disdain is in what is withheld, never in volume.",
+   "words": [
+    "the deep",
+    "the tide-song",
+    "the surface",
+    "the roof of the world",
+    "below",
+    "the current",
+    "provincial",
+    "the old deeps",
+    "fathoms",
+    "slack"
+   ],
+   "idioms": [
+    "You live on the roof of the world and call it the world.",
+    "Surface matters pass.",
+    "Below you. Two taps.",
+    "We have watched longer than your charts.",
+    "The deep keeps its own counsel."
+   ],
+   "oaths": [
+    "By the deep.",
+    "Salt and depth.",
+    "By the old deeps."
+   ],
+   "address": {
+    "superior": "by title (sparingly)",
+    "peer": "by name",
+    "inferior": "by name",
+    "stranger": "'surface-folk'"
+   },
+   "syntax": {
+    "sentence_length": "short",
+    "contractions": "few",
+    "formality": "formal, cool, a touch haughty",
+    "rhythm": "measured; disdain in what is withheld, never in volume"
+   },
+   "accent": "Short, literal, a translation-beat in air; a cool, long-horizoned haughtiness. Water-strand as merfolk. Described, never spelled.",
+   "taboo": [
+    "dude",
+    "awesome",
+    "no worries",
+    "y'all"
+   ],
+   "allow_modern": [],
+   "notes": "FB-onion section 3.4. Merfolk water-strand + a haughty surface-is-provincial note (Volo's). Idioms PROVISIONAL.",
+   "source": "PROPOSAL 3.4; Volo's triton; sea_elf pack",
+   "status": "provisional"
+  },
+  "druidic_ritual": {
+   "id": "druidic_ritual",
+   "v": 1,
+   "label": "Druidic / sea-liturgy (ritual register)",
+   "kind": "faith",
+   "summary": "Sea-liturgy and ritual cadence: names a god PLAINLY and does not preach; claims no miracles; speaks of the god, not of his palace. a companion's druid layer, pulled out of prose into a reusable Layer-4 pack for clerics/druids of the sea.",
+   "words": [
+    "the The sea patron",
+    "the The sea patron",
+    "the watch",
+    "a small shell (offering)",
+    "the rite",
+    "sea-green",
+    "the circle",
+    "the old words"
+   ],
+   "idioms": [
+    "The The sea patron keeps the sea; I keep the watch.",
+    "I name him; I do not preach him.",
+    "A small shell is offering enough.",
+    "The sea is to be respected, not ruled.",
+    "The rite is kept, or it is not."
+   ],
+   "oaths": [
+    "By the The sea patron.",
+    "Salt and depth."
+   ],
+   "address": {},
+   "syntax": {
+    "formality": "grave, plain-devout",
+    "rhythm": "measured; names the god once, plainly, then stops"
+   },
+   "accent": "Grave and plain; names the god once and plainly, never a sermon. Ritual cadence under prayer.",
+   "taboo": [
+    "preachy",
+    "hallelujah"
+   ],
+   "allow_modern": [],
+   "notes": "FB-onion section 5 (NEW). a druid's implicit register, now reusable. Pairs with Circle of the Sea. Idioms PROVISIONAL.",
+   "source": "PROPOSAL 5; knowledge.json sea_patron/circle_of_the_sea",
+   "status": "provisional"
+  },
+  "thieves_cant": {
+   "id": "thieves_cant",
+   "v": 1,
+   "label": "Thieves' cant (quiet doubled-meaning register)",
+   "kind": "role",
+   "summary": "Doubled meanings, said quiet: the surface sentence is innocent, the real one rides under it. 'A word in your ear.' For fixers, smugglers and quay-rats. Glosses itself once; drops to plain speech when truly afraid.",
+   "words": [
+    "a word in your ear",
+    "the quiet way",
+    "friends of the trade",
+    "the drop",
+    "chalk and talk",
+    "warm (watched)",
+    "cold (safe)",
+    "the fence"
+   ],
+   "idioms": [
+    "A word in your ear.",
+    "Friends of the trade, you and I.",
+    "It's warm out there; best go cold a while.",
+    "I never saw you, and you'll do the same for me."
+   ],
+   "oaths": [
+    "On the quiet."
+   ],
+   "address": {
+    "stranger": "friend / squire"
+   },
+   "syntax": {
+    "sentence_length": "short",
+    "formality": "soft, oblique",
+    "rhythm": "quiet; the real meaning rides under the plain one"
+   },
+   "accent": "Soft and oblique; innocent on the surface, pointed underneath. Self-translates once so the table follows.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "FB-onion section 5 (NEW). Self-translate once (FB-178). Idioms PROVISIONAL.",
+   "source": "PROPOSAL 5",
+   "status": "provisional"
+  },
+  "arcane_scholar": {
+   "id": "arcane_scholar",
+   "v": 1,
+   "label": "Arcane scholar / sage (precise, citing register)",
+   "kind": "role",
+   "summary": "Qualifies, cites, hedges precisely: 'In my reading...'. For wizards and sages; reads a contract or a ward like a text. Precision as habit; drops the citations and goes plain under fear.",
+   "words": [
+    "in my reading",
+    "the texts",
+    "a working",
+    "as I understand it",
+    "precisely",
+    "the literature",
+    "a glyph",
+    "to be exact"
+   ],
+   "idioms": [
+    "In my reading, it is otherwise.",
+    "To be precise -- and precision matters here --",
+    "The texts disagree, which is itself instructive.",
+    "I qualify that: as I understand it."
+   ],
+   "oaths": [
+    "By the First Word."
+   ],
+   "address": {},
+   "syntax": {
+    "sentence_length": "medium",
+    "contractions": "few",
+    "formality": "precise, qualified",
+    "rhythm": "measured; cites and hedges before it concludes"
+   },
+   "accent": "Precise and qualifying; cites and hedges; reads the world like a text. Self-translates its terms once.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "FB-onion section 5 (NEW). Idioms PROVISIONAL.",
+   "source": "PROPOSAL 5",
+   "status": "provisional"
+  },
+  "chirurgeon": {
+   "id": "chirurgeon",
+   "v": 1,
+   "label": "Chirurgeon / ship's surgeon (triage-plain register)",
+   "kind": "role",
+   "summary": "Triage-plain, body-first: 'hold still, don't look.' For a ship's surgeon or field healer. Commands the body before it soothes the mind; gentlest words come after the work is done.",
+   "words": [
+    "hold still",
+    "don't look",
+    "the wound",
+    "it'll keep",
+    "bind it",
+    "lie back",
+    "breathe",
+    "you'll live",
+    "pressure"
+   ],
+   "idioms": [
+    "Hold still. Don't look.",
+    "You've a hole in your luck, not in you.",
+    "It'll keep till I've seen to the bleeder.",
+    "Breathe. I've had worse on this table.",
+    "Don't move -- there."
+   ],
+   "oaths": [
+    "Steady, now."
+   ],
+   "address": {},
+   "syntax": {
+    "sentence_length": "very short",
+    "formality": "plain, commanding-then-kind",
+    "rhythm": "orders to the body first; the kindness comes after the work"
+   },
+   "accent": "Triage-plain; body-first commands, gentleness after. Calm by design.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "FB-onion section 5 (NEW). Echoes the mate the carpenter-surgeon's 'Easy, Captain.' Idioms PROVISIONAL.",
+   "source": "PROPOSAL 5; STORY_BIBLE the mate",
+   "status": "provisional"
+  },
+  "dockwork_labor": {
+   "id": "dockwork_labor",
+   "v": 1,
+   "label": "Dockwork / stevedore (load-and-tide register)",
+   "kind": "role",
+   "summary": "Load-and-tide talk, blunt and superstitious: the working words of stevedores and deckhands. Counts in tides and loads; a quiet superstition under the bluntness (the bell, the turn, a bad-luck berth).",
+   "words": [
+    "the load",
+    "the tide's turn",
+    "handsomely",
+    "the berth",
+    "walk it back",
+    "mind your feet",
+    "the sling",
+    "bad-luck berth",
+    "heave"
+   ],
+   "idioms": [
+    "Mind the tide's turn.",
+    "Walk it back, handsomely now.",
+    "Load's not square till it's square.",
+    "Don't whistle on the load -- you'll call weather.",
+    "The bell's for trouble; keep your head down."
+   ],
+   "oaths": [
+    "Tide and tackle."
+   ],
+   "address": {
+    "superior": "boss / Captain"
+   },
+   "syntax": {
+    "sentence_length": "short",
+    "contractions": "many",
+    "formality": "blunt, working",
+    "rhythm": "orders paced to the load and the tide; superstition under the bluntness"
+   },
+   "accent": "Blunt working talk, counted in tides and loads; a quayside superstition under it. Local words, never spelled accent.",
+   "taboo": [],
+   "allow_modern": [],
+   "notes": "FB-onion section 5 (NEW). Pairs with region_the_harbor_quay. Idioms PROVISIONAL.",
+   "source": "PROPOSAL 5; STORY_BIBLE the harbor",
+   "status": "provisional"
+  },
+  "highland_clan": {
+   "id": "highland_clan",
+   "v": 1,
+   "label": "Highland clan (kin-first proverb register)",
+   "kind": "culture",
+   "summary": "Slow, proverb-heavy, kin-first: the clan-culture REGISTER an inland highlander carries (kin-oath, hospitality code, a proverb where a quayman would hurry). A Layer-4 culture pack that STACKS WITH region_highland_hold (the Layer-2 place accent) -- the register you carry vs the place you're from.",
+   "words": [
+    "kin",
+    "the clan",
+    "a kinsman's word",
+    "hearth-right",
+    "the long table",
+    "proper",
+    "elder",
+    "a debt of salt"
+   ],
+   "idioms": [
+    "Kin first, then the coin.",
+    "A kinsman's word is the hold's word.",
+    "Sit, eat -- we'll talk after.",
+    "Slow water cuts the deepest stone.",
+    "The elders had a saying for this."
+   ],
+   "oaths": [
+    "Stone and kin.",
+    "By my father's hold."
+   ],
+   "address": {
+    "stranger": "friend",
+    "superior": "elder"
+   },
+   "syntax": {
+    "sentence_length": "short to medium",
+    "formality": "warm-formal, proverb-weighted",
+    "rhythm": "slow and deliberate; a proverb where another would hurry; kin before business"
+   },
+   "accent": "Slow, kin-first, proverb-heavy; hospitality before business. (Celtic/Isles cadence as inspiration, never a phonetic impression.)",
+   "taboo": [
+    "vibe",
+    "no worries"
+   ],
+   "allow_modern": [],
+   "notes": "FB-onion section 5 (NEW). Culture REGISTER (Layer 4); complements region_highland_hold (Layer 2 place accent) -- stack both for an inland clansman. Idioms PROVISIONAL.",
+   "source": "PROPOSAL 5 / 3.5",
+   "status": "provisional"
+  }
+ }
+}

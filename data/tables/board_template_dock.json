@@ -1,0 +1,70 @@
+{
+ "name": "dock",
+ "description": "A wooden pier running north into deep water from a gravel quay, shallows along the shore, pilings and lamp posts, crates and casks on the planks, a hay-less warehouse with one door, and a handcart.",
+ "size": [
+  24,
+  12
+ ],
+ "rows": [
+  "~~~~~~~~~~=L=~~~~~~~~~~~",
+  "~~~~~~~~~i===i~~~~~~~~~~",
+  "~~~~~~~~~~===~~~~~~~~~~~",
+  "~~~~~~~~~i=cci~~~~~~~~~~",
+  "~~~~~~~~~~===~~~~~~~~~~~",
+  ",,,,,,,,,ib==i,,,,,,,,,,",
+  ",,,,,,,,,,==o,,,,,,,,,,,",
+  "..d......iL==i..........",
+  "...............####+####",
+  ".....Q.........#.......#",
+  "...c...b.......#.......#",
+  "...............#########"
+ ],
+ "legend": {
+  "~": {
+   "feat": "deep_water"
+  },
+  ",": {
+   "feat": "shoal"
+  },
+  "=": {
+   "feat": "pier"
+  },
+  "i": {
+   "feat": "piling"
+  },
+  "#": {
+   "feat": "wall"
+  },
+  "+": {
+   "feat": "door"
+  },
+  "L": {
+   "feat": "lamp_post"
+  },
+  "c": {
+   "feat": "crate"
+  },
+  "b": {
+   "feat": "barrel"
+  },
+  "o": {
+   "feat": "barrel_oil"
+  },
+  "Q": {
+   "feat": "cart"
+  },
+  "d": {
+   "feat": "driftwood"
+  }
+ },
+ "extras": [],
+ "lighting": "dim",
+ "keywords": [
+  "dock",
+  "pier",
+  "harbor",
+  "harbour",
+  "quay",
+  "wharf"
+ ]
+}

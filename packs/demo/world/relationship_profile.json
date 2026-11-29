@@ -1,0 +1,7 @@
+{
+ "schema": "dnd-world-pack/1#relationship_profile",
+ "status": "empty",
+ "profile": null,
+ "axes": [],
+ "note": "no relationship profile yet (profiles are built in a later phase); another campaign's profile is not reused"
+}

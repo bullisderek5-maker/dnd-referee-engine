@@ -1,0 +1,10 @@
+{"_comment": "FB-29. SRD 5.2.1 / Free Rules 2024 'Breaking Objects' tables (Rules Glossary): Object AC by substance and Object HP by size (Fragile / Resilient). Objects are immune to poison and psychic. Big objects/walls use a damage threshold. resist/vuln lines are DM-option suggestions in the SRD text (paper/cloth vulnerable to fire; bludgeoning for smashing).",
+ "ac": {"cloth": 11, "paper": 11, "rope": 11, "crystal": 13, "glass": 13, "ice": 13, "wood": 15, "stone": 17, "iron": 19, "steel": 19, "mithral": 21, "adamantine": 23},
+ "hp": {"Tiny": {"fragile": 2, "resilient": 5, "dice_fragile": "1d4", "dice_resilient": "2d4"},
+        "Small": {"fragile": 3, "resilient": 10, "dice_fragile": "1d6", "dice_resilient": "3d6"},
+        "Medium": {"fragile": 4, "resilient": 18, "dice_fragile": "1d8", "dice_resilient": "4d8"},
+        "Large": {"fragile": 5, "resilient": 27, "dice_fragile": "1d10", "dice_resilient": "5d10"}},
+ "immune": ["poison", "psychic"],
+ "material_mods": {"cloth": {"vulnerable": ["fire"]}, "paper": {"vulnerable": ["fire"]}, "rope": {"vulnerable": ["fire"]}, "ice": {"vulnerable": ["fire"]}, "glass": {"vulnerable": ["thunder"]}, "wood": {}, "stone": {"resist": ["piercing"]}, "iron": {"resist": ["piercing"]}},
+ "force_door_dc": {"_note": "table ruling, not printed 2024 text: stuck/closed 10, locked 15, barred 20; thieves' tools pick DC 15", "closed": 10, "locked": 15, "barred": 20},
+ "siege": {"_note": "2014 DMG siege equipment (p.255-ish) approximations; verify before relying", "ballista": {"attack": 6, "dice": "3d10", "type": "piercing", "range": "120/480", "hp": 50, "ac": 15}, "cannon": {"attack": 6, "dice": "8d10", "type": "bludgeoning", "range": "600/2400", "hp": 75, "ac": 19}}}

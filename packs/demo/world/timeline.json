@@ -1,0 +1,6 @@
+{
+ "schema": "dnd-world-pack/1#timeline",
+ "status": "empty",
+ "_comment": "Ordered world events. Each: {id, when, title, summary, tags:[]}.",
+ "events": []
+}

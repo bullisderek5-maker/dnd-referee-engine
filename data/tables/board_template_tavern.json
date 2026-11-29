@@ -1,0 +1,77 @@
+{
+ "name": "tavern",
+ "description": "A common room: hearth in the north wall, three long tables with benches, a bar counter, ale casks and one oil cask, stairs up at the southwest, one front door south, two shuttered windows north.",
+ "size": [
+  22,
+  12
+ ],
+ "rows": [
+  "######WW######WW######",
+  "#..HHH............bb.#",
+  "#.................c..#",
+  "#..TT...TT...TT......#",
+  "#..--...--...--......#",
+  "#....................#",
+  "#..TT.........T......#",
+  "#..--.........-......#",
+  "#.TTTTTTTT.......bo..#",
+  "#....................#",
+  "#.>>.................#",
+  "##########+###########"
+ ],
+ "legend": {
+  "#": {
+   "feat": "wall"
+  },
+  "W": {
+   "feat": "window"
+  },
+  "H": {
+   "feat": "hearth"
+  },
+  "+": {
+   "feat": "door"
+  },
+  "T": {
+   "feat": "table"
+  },
+  "-": {
+   "feat": "bench"
+  },
+  "b": {
+   "feat": "barrel"
+  },
+  "o": {
+   "feat": "barrel_oil"
+  },
+  "c": {
+   "feat": "crate"
+  },
+  ">": {
+   "feat": "stairs"
+  }
+ },
+ "extras": [
+  {
+   "feat": "chandelier",
+   "at": [
+    8,
+    5
+   ]
+  },
+  {
+   "feat": "chandelier",
+   "at": [
+    13,
+    5
+   ]
+  }
+ ],
+ "lighting": "dim",
+ "keywords": [
+  "tavern",
+  "inn",
+  "pub",
+  "common room"
+ ]
+}

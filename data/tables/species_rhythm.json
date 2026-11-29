@@ -1,0 +1,1983 @@
+{
+ "_comment": "FB-64 species rhythm table: PLAYABLE and CREW species plus common creature types. RHYTHM FIELDS ARE HOMEBREW defaults (the DM's directive 2026-11-03: race/species first, character profile on top). Sleep traits marked official_sleep_verified were checked in the rules library (SRD 5.2.1 Elf Trance; Eberron Forge of the Artificer p.38 Warforged Sentry's Rest + Tireless; Ravenloft Undead Endurance; SRD 5.2.1 Sunlight Sensitivity on kobold/specter/wight). Vampire Sunlight Hypersensitivity is NOT in the library: flagged unverified. Read by fatigue.py; the ecology agent may read this file (activity_peak/activity_low are hour ranges [start,end) on a 24h clock, wrapping past midnight when start>end). Do not rename keys without telling both. 'renewal' (sea elf, triton, water genasi): days-since-immersion gradient, see DESIGN_FATIGUE_AND_COMFORT.md.",
+ "schema": 1,
+ "hours": "24h world clock; ranges wrap",
+ "chronotype_values": [
+  "lark",
+  "neutral",
+  "owl",
+  "nocturnal",
+  "crepuscular"
+ ],
+ "fields": {
+  "chronotype": "feeds fatigue circadian curve; nocturnal/crepuscular map to owl for the dip but peak/low windows show real activity",
+  "likes/dislikes": "atom weights from comfort_environments.json",
+  "away": "penalty for being away too long: kind excess = too many hours in the atom, absence = too long without it; hours = grace, load_per_hour = fatigue load added after grace",
+  "sleep.mode": "sleep | trance | inert | coffin | none"
+ },
+ "species": {
+  "human": {
+   "label": "Human",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    8,
+    20
+   ],
+   "activity_low": [
+    1,
+    6
+   ],
+   "likes": {
+    "open_air": 0.2,
+    "warm": 0.2
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "Baseline: no strong environment; defaults come from role and profile.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "half_elf": {
+   "label": "Half-elf",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    8,
+    22
+   ],
+   "activity_low": [
+    2,
+    6
+   ],
+   "likes": {
+    "open_air": 0.3,
+    "wild_places": 0.2
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0,
+    "notes": "2014 half-elf has no trance; 2024 rules drop half-elf as species (use Elf or Human)."
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "Mild lean to open ground.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "half_orc": {
+   "label": "Half-orc",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    8,
+    20
+   ],
+   "activity_low": [
+    1,
+    6
+   ],
+   "likes": {
+    "warm": 0.3,
+    "crowd": 0.2
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Baseline hardy; camp-fire and company.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "orc": {
+   "label": "Orc",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "owl",
+   "activity_peak": [
+    16,
+    4
+   ],
+   "activity_low": [
+    8,
+    14
+   ],
+   "likes": {
+    "dark": 0.5,
+    "warm": 0.3,
+    "wild_places": 0.4
+   },
+   "dislikes": {
+    "sun_bright": 0.3
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0,
+    "note": "2024 Orc: Relentless Endurance, Adrenaline Rush; no sleep trait."
+   },
+   "sun": null,
+   "away": {
+    "atom": "sun_bright",
+    "kind": "excess",
+    "hours": 10,
+    "load_per_hour": 0.3
+   },
+   "official_sleep_verified": true,
+   "notes": "Night-leaning campaigners; hot sun a mild drain.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "dwarf": {
+   "label": "Dwarf",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    7,
+    17
+   ],
+   "activity_low": [
+    20,
+    5
+   ],
+   "likes": {
+    "cave_stone": 1,
+    "mountain": 0.9,
+    "stone_floor": 0.6,
+    "forge_heat": 0.8,
+    "warm": 0.5,
+    "enclosed": 0.4
+   },
+   "dislikes": {
+    "sun_bright": 0.4,
+    "open_air": 0.3,
+    "salt_wind": 0.2
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": {
+    "atom": "sun_bright",
+    "kind": "excess",
+    "hours": 8,
+    "load_per_hour": 0.5
+   },
+   "official_sleep_verified": true,
+   "notes": "Tire from prolonged sun and open exposure; at home in caves, stone and mountains (the DM's extension, homebrew).",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "duergar": {
+   "label": "Duergar",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "owl",
+   "activity_peak": [
+    19,
+    5
+   ],
+   "activity_low": [
+    9,
+    16
+   ],
+   "likes": {
+    "cave_stone": 1,
+    "dark": 0.9,
+    "enclosed": 0.6
+   },
+   "dislikes": {
+    "sun_bright": 1.5,
+    "open_air": 0.5
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": {
+    "mechanic": "disadvantage on attack rolls and sight-based checks in sunlight (2014 duergar)",
+    "verified": false
+   },
+   "away": {
+    "atom": "sun_bright",
+    "kind": "excess",
+    "hours": 4,
+    "load_per_hour": 1.0
+   },
+   "official_sleep_verified": false,
+   "notes": "Underdark dweller; 2014 Sunlight Sensitivity (disadvantage on attacks and sight Perception in direct sunlight) - 2014 MM/SCAG text, NOT in the library, verify.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "elf": {
+   "label": "Elf",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    6,
+    22
+   ],
+   "activity_low": [
+    2,
+    5
+   ],
+   "likes": {
+    "wild_places": 0.7,
+    "moonlight": 0.6,
+    "twilight": 0.5,
+    "open_air": 0.4
+   },
+   "dislikes": {
+    "cave_stone": 0.3,
+    "enclosed": 0.4
+   },
+   "sleep": {
+    "mode": "trance",
+    "long_rest_hours": 4,
+    "boost_mult": 2.0,
+    "conscious": true,
+    "text": "Trance: no need to sleep, magic can't put you to sleep, Long Rest in 4 hours of trancelike meditation (SRD 5.2.1 Elf; 2014 PHB same)."
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "Trance is official; the lean to open wild places is flavour.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "sea_elf": {
+   "label": "Sea elf",
+   "creature_type": "humanoid",
+   "aliases": [
+    "sea-elf"
+   ],
+   "chronotype": "neutral",
+   "activity_peak": [
+    5,
+    21
+   ],
+   "activity_low": [
+    2,
+    5
+   ],
+   "likes": {
+    "open_air": 0.8,
+    "salt_wind": 1,
+    "sea_air": 1,
+    "tide": 0.9,
+    "motion": 0.5,
+    "moonlight": 0.4,
+    "immersion": 3.0
+   },
+   "dislikes": {
+    "enclosed": 0.8,
+    "dark": 0.4,
+    "calm_still": 0.6,
+    "cave_stone": 0.4,
+    "stone_floor": 0.3
+   },
+   "sleep": {
+    "mode": "trance",
+    "long_rest_hours": 4,
+    "boost_mult": 2.0,
+    "conscious": true,
+    "text": "Trance: no need to sleep, magic can't put you to sleep, Long Rest in 4 hours of trancelike meditation (SRD 5.2.1 Elf; 2014 PHB same)."
+   },
+   "sun": null,
+   "away": {
+    "atom": "sea_air",
+    "kind": "absence",
+    "hours": 24,
+    "load_per_hour": 0.2
+   },
+   "official_sleep_verified": true,
+   "notes": "Open sea, salt air and tides; long calm and enclosed dark wear on them (the DM's extension, homebrew). Renewal rule (the DM's DM ruling): see 'renewal'.",
+   "source": "homebrew rhythm; sleep trait official-verified",
+   "renewal": {
+    "kind": "immersion",
+    "label": "sea renewal",
+    "reset_minutes": 10,
+    "partial_halves": true,
+    "air_factor_at_sea": 0.5,
+    "immersion_resets_fatigue": true,
+    "note": "DM ruling (the DM 2026-11-03): not tied to the sea, but the sea renews them 'like Superman in the sun'. Immersion >= 10 min resets dryness fully (and, by default, fatigue load to fresh); salt air at sea halves how fast dryness builds; drinking enough water softens it. Homebrew.",
+    "stages": [
+     {
+      "min_days": 0,
+      "id": "renewed",
+      "label": "renewed",
+      "load": 0,
+      "checks": "",
+      "water_x": 1.0,
+      "tells": []
+     },
+     {
+      "min_days": 1,
+      "id": "salt_hungry",
+      "label": "salt-hungry",
+      "load": 0,
+      "checks": "",
+      "water_x": 1.5,
+      "tells": [
+       "{n} licks dry lips and reaches for the water cask.",
+       "{n}'s skin looks a shade duller than yesterday."
+      ]
+     },
+     {
+      "min_days": 2,
+      "id": "parched",
+      "label": "parched",
+      "load": 2,
+      "checks": "-1",
+      "water_x": 2.0,
+      "tells": [
+       "{n} drinks water constantly, cup after cup, and still looks thirsty.",
+       "{n}'s lips are cracking and {n} is short with people."
+      ]
+     },
+     {
+      "min_days": 4,
+      "id": "withered",
+      "label": "withered",
+      "load": 4,
+      "checks": "-2",
+      "water_x": 3.0,
+      "tells": [
+       "{n}'s skin has gone dry and flaky; {n} moves sluggishly and snaps at small things.",
+       "{n} keeps looking at the water like a person looks at a door."
+      ]
+     },
+     {
+      "min_days": 7,
+      "id": "desiccated",
+      "label": "desiccated",
+      "load": 6,
+      "checks": "disadvantage",
+      "water_x": 4.0,
+      "tells": [
+       "{n}'s skin is dull and cracked, and every movement is an effort; {n} cannot drink enough.",
+       "{n} is hoarse, irritable and slow, and plainly needs the sea."
+      ]
+     }
+    ]
+   }
+  },
+  "high_elf": {
+   "label": "High elf",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    6,
+    22
+   ],
+   "activity_low": [
+    2,
+    5
+   ],
+   "likes": {
+    "charts": 0.5,
+    "quiet": 0.4,
+    "moonlight": 0.4
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "trance",
+    "long_rest_hours": 4,
+    "boost_mult": 2.0,
+    "conscious": true,
+    "text": "Trance: no need to sleep, magic can't put you to sleep, Long Rest in 4 hours of trancelike meditation (SRD 5.2.1 Elf; 2014 PHB same)."
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "Trance official.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "wood_elf": {
+   "label": "Wood elf",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    5,
+    21
+   ],
+   "activity_low": [
+    2,
+    5
+   ],
+   "likes": {
+    "wild_places": 1,
+    "twilight": 0.7,
+    "open_air": 0.6
+   },
+   "dislikes": {
+    "enclosed": 0.6,
+    "cave_stone": 0.4
+   },
+   "sleep": {
+    "mode": "trance",
+    "long_rest_hours": 4,
+    "boost_mult": 2.0,
+    "conscious": true,
+    "text": "Trance: no need to sleep, magic can't put you to sleep, Long Rest in 4 hours of trancelike meditation (SRD 5.2.1 Elf; 2014 PHB same)."
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "Forest; dislikes being walled in.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "drow": {
+   "label": "Drow",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "owl",
+   "activity_peak": [
+    19,
+    6
+   ],
+   "activity_low": [
+    9,
+    16
+   ],
+   "likes": {
+    "dark": 0.9,
+    "cave_stone": 0.9,
+    "enclosed": 0.4
+   },
+   "dislikes": {
+    "sun_bright": 1.5
+   },
+   "sleep": {
+    "mode": "trance",
+    "long_rest_hours": 4,
+    "boost_mult": 2.0,
+    "conscious": true,
+    "text": "Trance: no need to sleep, magic can't put you to sleep, Long Rest in 4 hours of trancelike meditation (SRD 5.2.1 Elf; 2014 PHB same)."
+   },
+   "sun": {
+    "mechanic": "disadvantage on attack rolls and Wisdom (Perception) checks that rely on sight in direct sunlight (2014 drow)",
+    "verified": false
+   },
+   "away": {
+    "atom": "sun_bright",
+    "kind": "excess",
+    "hours": 4,
+    "load_per_hour": 1.0
+   },
+   "official_sleep_verified": true,
+   "notes": "2014 Sunlight Sensitivity: disadvantage on attacks and sight Perception in direct sunlight (2014 PHB; not in this library's 2024 SRD, verify).",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "eladrin": {
+   "label": "Eladrin",
+   "creature_type": "fey (2024 humanoid-elf)",
+   "aliases": [],
+   "chronotype": "owl",
+   "activity_peak": [
+    17,
+    3
+   ],
+   "activity_low": [
+    8,
+    14
+   ],
+   "likes": {
+    "twilight": 1,
+    "moonlight": 0.9,
+    "wild_places": 0.8
+   },
+   "dislikes": {
+    "enclosed": 0.4
+   },
+   "sleep": {
+    "mode": "trance",
+    "long_rest_hours": 4,
+    "boost_mult": 2.0,
+    "conscious": true,
+    "text": "Trance: no need to sleep, magic can't put you to sleep, Long Rest in 4 hours of trancelike meditation (SRD 5.2.1 Elf; 2014 PHB same)."
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Fey Step elves; the season changes mood, not tracked.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "shadar_kai": {
+   "label": "Shadar-kai",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "owl",
+   "activity_peak": [
+    18,
+    4
+   ],
+   "activity_low": [
+    8,
+    15
+   ],
+   "likes": {
+    "dark": 0.8,
+    "cold": 0.6,
+    "quiet": 0.5
+   },
+   "dislikes": {
+    "sun_bright": 0.5,
+    "warm": 0.3
+   },
+   "sleep": {
+    "mode": "trance",
+    "long_rest_hours": 4,
+    "boost_mult": 2.0,
+    "conscious": true,
+    "text": "Trance: no need to sleep, magic can't put you to sleep, Long Rest in 4 hours of trancelike meditation (SRD 5.2.1 Elf; 2014 PHB same)."
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Raven Queen's elves; pale and cold-loving.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "gnome": {
+   "label": "Gnome",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    8,
+    20
+   ],
+   "activity_low": [
+    1,
+    5
+   ],
+   "likes": {
+    "bench": 0.8,
+    "charts": 0.4,
+    "cave_stone": 0.4,
+    "wild_places": 0.3
+   },
+   "dislikes": {
+    "calm_still": 0.3
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "Tinkerers and burrowers; busy hands.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "deep_gnome": {
+   "label": "Deep gnome (svirfneblin)",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    10,
+    22
+   ],
+   "activity_low": [
+    3,
+    8
+   ],
+   "likes": {
+    "cave_stone": 1,
+    "dark": 0.7,
+    "quiet": 0.5
+   },
+   "dislikes": {
+    "sun_bright": 0.6,
+    "open_air": 0.5
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Underdark; light is a strain, not a mechanic.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "halfling": {
+   "label": "Halfling",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    7,
+    21
+   ],
+   "activity_low": [
+    13,
+    15
+   ],
+   "likes": {
+    "warm": 0.7,
+    "drink_and_talk": 0.6,
+    "enclosed": 0.3,
+    "calm_still": 0.3
+   },
+   "dislikes": {
+    "storm": 0.4,
+    "cold": 0.4
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "Hearth and a full table; the afternoon nap is a habit.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "dragonborn": {
+   "label": "Dragonborn",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    8,
+    20
+   ],
+   "activity_low": [
+    1,
+    6
+   ],
+   "likes": {
+    "warm": 0.5,
+    "sun_bright": 0.3,
+    "crowd": 0.2
+   },
+   "dislikes": {
+    "cold": 0.5
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "Warm-blooded by custom (homebrew lean), sleep normal.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "tiefling": {
+   "label": "Tiefling",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "owl",
+   "activity_peak": [
+    12,
+    2
+   ],
+   "activity_low": [
+    6,
+    10
+   ],
+   "likes": {
+    "dark": 0.3,
+    "warm": 0.5,
+    "crowd": 0.3,
+    "music": 0.3
+   },
+   "dislikes": {
+    "cold": 0.3
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "Slight night lean (homebrew); infernal heat feels like home.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "aasimar": {
+   "label": "Aasimar",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "lark",
+   "activity_peak": [
+    6,
+    18
+   ],
+   "activity_low": [
+    22,
+    4
+   ],
+   "likes": {
+    "sun_bright": 0.6,
+    "open_air": 0.5,
+    "mountain": 0.3
+   },
+   "dislikes": {
+    "dark": 0.3
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "Radiant lean (homebrew): dawn people.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "goliath": {
+   "label": "Goliath",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "lark",
+   "activity_peak": [
+    5,
+    17
+   ],
+   "activity_low": [
+    21,
+    3
+   ],
+   "likes": {
+    "mountain": 1,
+    "open_air": 0.7,
+    "cold": 0.4,
+    "stone_floor": 0.4
+   },
+   "dislikes": {
+    "enclosed": 0.5,
+    "calm_still": 0.4
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "High, cold, open stone.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "genasi_air": {
+   "label": "Air genasi",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    8,
+    20
+   ],
+   "activity_low": [
+    2,
+    6
+   ],
+   "likes": {
+    "open_air": 0.9,
+    "salt_wind": 0.5,
+    "mountain": 0.3
+   },
+   "dislikes": {
+    "enclosed": 0.8
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Open air; hates close rooms.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "genasi_earth": {
+   "label": "Earth genasi",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    8,
+    19
+   ],
+   "activity_low": [
+    1,
+    6
+   ],
+   "likes": {
+    "cave_stone": 0.8,
+    "mountain": 0.6,
+    "stone_floor": 0.6
+   },
+   "dislikes": {
+    "salt_wind": 0.2
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Stone.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "genasi_fire": {
+   "label": "Fire genasi",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    10,
+    22
+   ],
+   "activity_low": [
+    3,
+    7
+   ],
+   "likes": {
+    "warm": 1,
+    "forge_heat": 0.9
+   },
+   "dislikes": {
+    "cold": 0.9,
+    "storm": 0.4
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Warmth.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "genasi_water": {
+   "label": "Water genasi",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    6,
+    21
+   ],
+   "activity_low": [
+    2,
+    5
+   ],
+   "likes": {
+    "sea_air": 0.9,
+    "tide": 0.7,
+    "salt_wind": 0.6,
+    "open_air": 0.5,
+    "immersion": 3.0
+   },
+   "dislikes": {
+    "calm_still": 0.3
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Water and wind.",
+   "source": "homebrew rhythm; sleep trait official-verified",
+   "renewal": {
+    "kind": "immersion",
+    "label": "sea renewal",
+    "reset_minutes": 10,
+    "partial_halves": true,
+    "air_factor_at_sea": 0.5,
+    "immersion_resets_fatigue": true,
+    "note": "DM ruling (the DM 2026-11-03): not tied to the sea, but the sea renews them 'like Superman in the sun'. Immersion >= 10 min resets dryness fully (and, by default, fatigue load to fresh); salt air at sea halves how fast dryness builds; drinking enough water softens it. Homebrew.",
+    "stages": [
+     {
+      "min_days": 0,
+      "id": "renewed",
+      "label": "renewed",
+      "load": 0,
+      "checks": "",
+      "water_x": 1.0,
+      "tells": []
+     },
+     {
+      "min_days": 1,
+      "id": "salt_hungry",
+      "label": "salt-hungry",
+      "load": 0,
+      "checks": "",
+      "water_x": 1.5,
+      "tells": [
+       "{n} licks dry lips and reaches for the water cask.",
+       "{n}'s skin looks a shade duller than yesterday."
+      ]
+     },
+     {
+      "min_days": 2,
+      "id": "parched",
+      "label": "parched",
+      "load": 2,
+      "checks": "-1",
+      "water_x": 2.0,
+      "tells": [
+       "{n} drinks water constantly, cup after cup, and still looks thirsty.",
+       "{n}'s lips are cracking and {n} is short with people."
+      ]
+     },
+     {
+      "min_days": 4,
+      "id": "withered",
+      "label": "withered",
+      "load": 4,
+      "checks": "-2",
+      "water_x": 3.0,
+      "tells": [
+       "{n}'s skin has gone dry and flaky; {n} moves sluggishly and snaps at small things.",
+       "{n} keeps looking at the water like a person looks at a door."
+      ]
+     },
+     {
+      "min_days": 7,
+      "id": "desiccated",
+      "label": "desiccated",
+      "load": 6,
+      "checks": "disadvantage",
+      "water_x": 4.0,
+      "tells": [
+       "{n}'s skin is dull and cracked, and every movement is an effort; {n} cannot drink enough.",
+       "{n} is hoarse, irritable and slow, and plainly needs the sea."
+      ]
+     }
+    ]
+   }
+  },
+  "tabaxi": {
+   "label": "Tabaxi",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "crepuscular",
+   "activity_peak": [
+    17,
+    3
+   ],
+   "activity_low": [
+    10,
+    15
+   ],
+   "likes": {
+    "twilight": 0.8,
+    "moonlight": 0.6,
+    "wild_places": 0.5,
+    "calm_still": 0.3
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0,
+    "note": "cat naps"
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Curious night-prowlers (homebrew).",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "kenku": {
+   "label": "Kenku",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    8,
+    20
+   ],
+   "activity_low": [
+    1,
+    5
+   ],
+   "likes": {
+    "crowd": 0.5,
+    "quiet": 0.2,
+    "charts": 0.2
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Urban scavengers.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "firbolg": {
+   "label": "Firbolg",
+   "creature_type": "fey/giant",
+   "aliases": [],
+   "chronotype": "crepuscular",
+   "activity_peak": [
+    5,
+    19
+   ],
+   "activity_low": [
+    11,
+    14
+   ],
+   "likes": {
+    "wild_places": 1,
+    "twilight": 0.5,
+    "quiet": 0.6
+   },
+   "dislikes": {
+    "crowd": 0.5,
+    "enclosed": 0.4
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Forest, shy of crowds.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "triton": {
+   "label": "Triton",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    5,
+    21
+   ],
+   "activity_low": [
+    2,
+    5
+   ],
+   "likes": {
+    "sea_air": 0.8,
+    "tide": 0.9,
+    "open_air": 0.5,
+    "motion": 0.4,
+    "immersion": 3.0
+   },
+   "dislikes": {
+    "calm_still": 0.4,
+    "enclosed": 0.5
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Deep and open sea.",
+   "source": "homebrew rhythm; sleep trait official-verified",
+   "renewal": {
+    "kind": "immersion",
+    "label": "sea renewal",
+    "reset_minutes": 10,
+    "partial_halves": true,
+    "air_factor_at_sea": 0.5,
+    "immersion_resets_fatigue": true,
+    "note": "DM ruling (the DM 2026-11-03): not tied to the sea, but the sea renews them 'like Superman in the sun'. Immersion >= 10 min resets dryness fully (and, by default, fatigue load to fresh); salt air at sea halves how fast dryness builds; drinking enough water softens it. Homebrew.",
+    "stages": [
+     {
+      "min_days": 0,
+      "id": "renewed",
+      "label": "renewed",
+      "load": 0,
+      "checks": "",
+      "water_x": 1.0,
+      "tells": []
+     },
+     {
+      "min_days": 1,
+      "id": "salt_hungry",
+      "label": "salt-hungry",
+      "load": 0,
+      "checks": "",
+      "water_x": 1.5,
+      "tells": [
+       "{n} licks dry lips and reaches for the water cask.",
+       "{n}'s skin looks a shade duller than yesterday."
+      ]
+     },
+     {
+      "min_days": 2,
+      "id": "parched",
+      "label": "parched",
+      "load": 2,
+      "checks": "-1",
+      "water_x": 2.0,
+      "tells": [
+       "{n} drinks water constantly, cup after cup, and still looks thirsty.",
+       "{n}'s lips are cracking and {n} is short with people."
+      ]
+     },
+     {
+      "min_days": 4,
+      "id": "withered",
+      "label": "withered",
+      "load": 4,
+      "checks": "-2",
+      "water_x": 3.0,
+      "tells": [
+       "{n}'s skin has gone dry and flaky; {n} moves sluggishly and snaps at small things.",
+       "{n} keeps looking at the water like a person looks at a door."
+      ]
+     },
+     {
+      "min_days": 7,
+      "id": "desiccated",
+      "label": "desiccated",
+      "load": 6,
+      "checks": "disadvantage",
+      "water_x": 4.0,
+      "tells": [
+       "{n}'s skin is dull and cracked, and every movement is an effort; {n} cannot drink enough.",
+       "{n} is hoarse, irritable and slow, and plainly needs the sea."
+      ]
+     }
+    ]
+   }
+  },
+  "aarakocra": {
+   "label": "Aarakocra",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "lark",
+   "activity_peak": [
+    5,
+    18
+   ],
+   "activity_low": [
+    21,
+    3
+   ],
+   "likes": {
+    "open_air": 1,
+    "mountain": 0.6,
+    "sun_bright": 0.5
+   },
+   "dislikes": {
+    "enclosed": 1,
+    "cave_stone": 0.6
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Sky-dwellers; cages and caves are punishment.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "fairy": {
+   "label": "Fairy (Wild Hunt/MotM)",
+   "creature_type": "fey",
+   "aliases": [],
+   "chronotype": "crepuscular",
+   "activity_peak": [
+    17,
+    3
+   ],
+   "activity_low": [
+    8,
+    14
+   ],
+   "likes": {
+    "twilight": 1,
+    "moonlight": 1,
+    "wild_places": 0.9,
+    "music": 0.8,
+    "crowd": 0.5,
+    "bright": 0.3,
+    "drink_and_talk": 0.5
+   },
+   "dislikes": {
+    "cave_stone": 0.4,
+    "enclosed": 0.6,
+    "cold": 0.3
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0,
+    "note": "fairy has no special sleep trait in print; fey lean is flavour"
+   },
+   "sun": null,
+   "away": {
+    "atom": "wild_places",
+    "kind": "absence",
+    "hours": 30,
+    "load_per_hour": 0.1
+   },
+   "official_sleep_verified": false,
+   "notes": "Twilight, moon and wild places; also crowds, music and warm light (the DM's extension, homebrew).",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "satyr": {
+   "label": "Satyr",
+   "creature_type": "fey",
+   "aliases": [],
+   "chronotype": "crepuscular",
+   "activity_peak": [
+    17,
+    4
+   ],
+   "activity_low": [
+    8,
+    13
+   ],
+   "likes": {
+    "music": 0.8,
+    "wild_places": 0.8,
+    "drink_and_talk": 0.8,
+    "crowd": 0.4
+   },
+   "dislikes": {
+    "enclosed": 0.5
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Revellers.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "harengon": {
+   "label": "Harengon",
+   "creature_type": "fey",
+   "aliases": [],
+   "chronotype": "crepuscular",
+   "activity_peak": [
+    16,
+    2
+   ],
+   "activity_low": [
+    9,
+    14
+   ],
+   "likes": {
+    "wild_places": 0.7,
+    "twilight": 0.6,
+    "open_air": 0.5
+   },
+   "dislikes": {
+    "enclosed": 0.5
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Alert at dusk.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "changeling": {
+   "label": "Changeling",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    10,
+    23
+   ],
+   "activity_low": [
+    3,
+    7
+   ],
+   "likes": {
+    "crowd": 0.5,
+    "quiet": 0.2
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Blends in.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "shifter": {
+   "label": "Shifter",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "crepuscular",
+   "activity_peak": [
+    16,
+    3
+   ],
+   "activity_low": [
+    9,
+    14
+   ],
+   "likes": {
+    "wild_places": 0.8,
+    "moonlight": 0.6
+   },
+   "dislikes": {
+    "enclosed": 0.6
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Lycanthropic heritage; lean to moonlit wild.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "warforged": {
+   "label": "Warforged",
+   "creature_type": "construct",
+   "aliases": [
+    "warforged"
+   ],
+   "chronotype": "neutral",
+   "activity_peak": [
+    0,
+    24
+   ],
+   "activity_low": [],
+   "likes": {
+    "bench": 0.5,
+    "quiet": 0.3
+   },
+   "dislikes": {
+    "storm": 0.3
+   },
+   "sleep": {
+    "mode": "inert",
+    "long_rest_hours": 6,
+    "boost_mult": 1.33,
+    "conscious": true,
+    "no_sleep": true,
+    "text": "Sentry's Rest: no need to sleep, magic can't put you to sleep, Long Rest in 6 hours of motionless inactivity while conscious; Tireless: no Exhaustion from dehydration, malnutrition or suffocation (Eberron: Forge of the Artificer p.38, 2024)."
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "Maintenance cycle: a warforged still incurs fatigue load from long activity but recovers via the 6-hour inert cycle; exhaustion from hunger/thirst/suffocation is immune; fatigue load itself is a house extension (homebrew).",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "kobold": {
+   "label": "Kobold",
+   "creature_type": "humanoid/dragon",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    8,
+    20
+   ],
+   "activity_low": [
+    1,
+    6
+   ],
+   "likes": {
+    "cave_stone": 0.8,
+    "enclosed": 0.5,
+    "dark": 0.4
+   },
+   "dislikes": {
+    "sun_bright": 0.8
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": {
+    "mechanic": "disadvantage on ability checks and attack rolls while in sunlight (SRD 5.2.1 monster trait Sunlight Sensitivity)",
+    "verified": true
+   },
+   "away": {
+    "atom": "sun_bright",
+    "kind": "excess",
+    "hours": 4,
+    "load_per_hour": 1.0
+   },
+   "official_sleep_verified": false,
+   "notes": "Sunlight Sensitivity: SRD 5.2.1 kobold knight stat block gives disadvantage on ability checks and attack rolls in sunlight (monster text; as a PC species the 2014 Volo kobold used the same).",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "goblin": {
+   "label": "Goblin",
+   "creature_type": "goblinoid",
+   "aliases": [],
+   "chronotype": "owl",
+   "activity_peak": [
+    18,
+    5
+   ],
+   "activity_low": [
+    9,
+    15
+   ],
+   "likes": {
+    "dark": 0.5,
+    "cave_stone": 0.5,
+    "crowd": 0.4
+   },
+   "dislikes": {
+    "sun_bright": 0.3
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Night raiders by habit.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "hobgoblin": {
+   "label": "Hobgoblin",
+   "creature_type": "goblinoid",
+   "aliases": [],
+   "chronotype": "lark",
+   "activity_peak": [
+    5,
+    19
+   ],
+   "activity_low": [
+    21,
+    3
+   ],
+   "likes": {
+    "charts": 0.4,
+    "crowd": 0.2
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Disciplined soldiers, early risers.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "bugbear": {
+   "label": "Bugbear",
+   "creature_type": "goblinoid",
+   "aliases": [],
+   "chronotype": "owl",
+   "activity_peak": [
+    19,
+    5
+   ],
+   "activity_low": [
+    9,
+    16
+   ],
+   "likes": {
+    "dark": 0.6,
+    "quiet": 0.4
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Ambushers, daytime sleepers.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "lizardfolk": {
+   "label": "Lizardfolk",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    9,
+    18
+   ],
+   "activity_low": [
+    22,
+    6
+   ],
+   "likes": {
+    "warm": 0.9,
+    "sun_bright": 0.8,
+    "calm_still": 0.3
+   },
+   "dislikes": {
+    "cold": 1
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Cold-blooded (homebrew): slow in the cold, bask in sun.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "minotaur": {
+   "label": "Minotaur",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    7,
+    19
+   ],
+   "activity_low": [
+    0,
+    5
+   ],
+   "likes": {
+    "cave_stone": 0.4,
+    "stone_floor": 0.4
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Baseline.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "loxodon": {
+   "label": "Loxodon",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    7,
+    19
+   ],
+   "activity_low": [
+    0,
+    5
+   ],
+   "likes": {
+    "quiet": 0.6,
+    "wild_places": 0.3
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Calm.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "centaur": {
+   "label": "Centaur",
+   "creature_type": "fey",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    6,
+    20
+   ],
+   "activity_low": [
+    0,
+    4
+   ],
+   "likes": {
+    "wild_places": 0.8,
+    "open_air": 0.9
+   },
+   "dislikes": {
+    "enclosed": 1
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Open ground.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "leonin": {
+   "label": "Leonin",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    6,
+    20
+   ],
+   "activity_low": [
+    12,
+    14
+   ],
+   "likes": {
+    "sun_bright": 0.7,
+    "open_air": 0.6,
+    "mountain": 0.4
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Sun-lovers, afternoon dozers.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "owlin": {
+   "label": "Owlin",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "nocturnal",
+   "activity_peak": [
+    19,
+    5
+   ],
+   "activity_low": [
+    9,
+    15
+   ],
+   "likes": {
+    "moonlight": 0.9,
+    "dark": 0.6,
+    "wild_places": 0.4
+   },
+   "dislikes": {
+    "sun_bright": 0.8
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Nocturnal (homebrew).",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "githyanki": {
+   "label": "Githyanki",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    8,
+    20
+   ],
+   "activity_low": [
+    1,
+    6
+   ],
+   "likes": {
+    "quiet": 0.3
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Baseline.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "autognome": {
+   "label": "Autognome",
+   "creature_type": "construct",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    0,
+    24
+   ],
+   "activity_low": [],
+   "likes": {
+    "bench": 0.7
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "inert",
+    "long_rest_hours": 6,
+    "boost_mult": 1.33,
+    "conscious": true,
+    "no_sleep": true,
+    "text": "Mechanical Nature: no need to sleep (Spelljammer; verify wording)."
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Treat like warforged; unverified in library.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "dhampir": {
+   "label": "Dhampir",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "owl",
+   "activity_peak": [
+    17,
+    4
+   ],
+   "activity_low": [
+    8,
+    15
+   ],
+   "likes": {
+    "dark": 0.5,
+    "moonlight": 0.5
+   },
+   "dislikes": {
+    "sun_bright": 0.4
+   },
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Half-vampire (Van Richten): sunlight discomfort mild; unverified.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "reborn": {
+   "label": "Reborn",
+   "creature_type": "humanoid",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    8,
+    20
+   ],
+   "activity_low": [
+    1,
+    6
+   ],
+   "likes": {
+    "quiet": 0.4
+   },
+   "dislikes": {},
+   "sleep": {
+    "mode": "sleep",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0,
+    "note": "Deathless Nature (2014 Van Richten): no need to sleep, trance-like Long Rest; verify"
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "Unverified.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "vampire": {
+   "label": "Vampire (undead, Sunlight Hypersensitivity)",
+   "creature_type": "undead",
+   "aliases": [],
+   "chronotype": "nocturnal",
+   "activity_peak": [
+    20,
+    5
+   ],
+   "activity_low": [
+    7,
+    17
+   ],
+   "likes": {
+    "dark": 1,
+    "moonlight": 0.8,
+    "cave_stone": 0.6,
+    "enclosed": 0.4
+   },
+   "dislikes": {
+    "sun_bright": 3
+   },
+   "sleep": {
+    "mode": "coffin",
+    "long_rest_hours": 8,
+    "boost_mult": 1.0,
+    "text": "Rests by day in a coffin or dark lair; no ordinary sleep need modelled (undead). House treatment: day-rest at full efficiency in darkness."
+   },
+   "sun": {
+    "mechanic": "Sunlight Hypersensitivity: radiant damage at the start of each turn in sunlight, disadvantage on attacks and ability checks (2014 MM; not in library, verify)",
+    "verified": false
+   },
+   "away": {
+    "atom": "sun_bright",
+    "kind": "excess",
+    "hours": 0,
+    "load_per_hour": 6.0
+   },
+   "official_sleep_verified": false,
+   "notes": "Night-based. Official text: Sunlight Hypersensitivity (2014 Monster Manual vampire: radiant damage 20 at the start of its turn in sunlight and disadvantage on attacks and ability checks while there). NOT found in the rules library (SRD 5.2.1 has Sunlight Sensitivity only). Verify before using the damage.",
+   "source": "homebrew rhythm; sun text unverified in library"
+  },
+  "undead": {
+   "label": "Undead (generic)",
+   "creature_type": "undead",
+   "aliases": [],
+   "chronotype": "nocturnal",
+   "activity_peak": [
+    18,
+    6
+   ],
+   "activity_low": [],
+   "likes": {
+    "dark": 0.6,
+    "cave_stone": 0.4
+   },
+   "dislikes": {
+    "sun_bright": 0.6
+   },
+   "sleep": {
+    "mode": "none",
+    "long_rest_hours": 0,
+    "no_sleep": true,
+    "text": "Most undead need no sleep (Undead Endurance in the Ravenloft Undead Patron, verified: no need to sleep, immune to Exhaustion from dehydration/malnutrition/suffocation). Many carry Sunlight Sensitivity (SRD 5.2.1 specter, wight): disadvantage on ability checks and attack rolls in sunlight."
+   },
+   "sun": {
+    "mechanic": "Sunlight Sensitivity (SRD 5.2.1 specter, wight): disadvantage on ability checks and attack rolls in sunlight",
+    "verified": true
+   },
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "No fatigue load unless the DM says so.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "construct": {
+   "label": "Construct (generic)",
+   "creature_type": "construct",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    0,
+    24
+   ],
+   "activity_low": [],
+   "likes": {},
+   "dislikes": {},
+   "sleep": {
+    "mode": "none",
+    "long_rest_hours": 0,
+    "no_sleep": true,
+    "text": "Constructs don't sleep; many are Immune to Exhaustion (SRD 5.2.1 stat blocks)."
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": true,
+   "notes": "No fatigue load.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  },
+  "elemental": {
+   "label": "Elemental/ooze (generic)",
+   "creature_type": "elemental",
+   "aliases": [],
+   "chronotype": "neutral",
+   "activity_peak": [
+    0,
+    24
+   ],
+   "activity_low": [],
+   "likes": {},
+   "dislikes": {},
+   "sleep": {
+    "mode": "none",
+    "long_rest_hours": 0,
+    "no_sleep": true,
+    "text": "No sleep modelled."
+   },
+   "sun": null,
+   "away": null,
+   "official_sleep_verified": false,
+   "notes": "No fatigue load.",
+   "source": "homebrew rhythm; sleep trait official-verified"
+  }
+ },
+ "aliases": {
+  "sea-elf": "sea_elf",
+  "half-elf": "half_elf",
+  "half-orc": "half_orc",
+  "deep gnome": "deep_gnome",
+  "high elf": "high_elf",
+  "wood elf": "wood_elf",
+  "fairy": "fairy",
+  "warforged": "warforged"
+ }
+}

@@ -1,0 +1,669 @@
+{
+ "_comment": "EDITABLE tavern/inn scene tables. Occupancy depends on time of day and weekday; an empty room is a legal result. Everything is rolled by the engine; the narrator describes what landed.",
+ "levels": [
+  "empty",
+  "nearly_empty",
+  "quiet",
+  "busy",
+  "packed"
+ ],
+ "occupancy_by_time": {
+  "small_hours": {
+   "empty": 55,
+   "nearly_empty": 30,
+   "quiet": 12,
+   "busy": 3
+  },
+  "dawn": {
+   "empty": 40,
+   "nearly_empty": 35,
+   "quiet": 20,
+   "busy": 5
+  },
+  "morning": {
+   "empty": 25,
+   "nearly_empty": 35,
+   "quiet": 30,
+   "busy": 10
+  },
+  "noon": {
+   "nearly_empty": 10,
+   "quiet": 35,
+   "busy": 45,
+   "packed": 10
+  },
+  "afternoon": {
+   "empty": 10,
+   "nearly_empty": 25,
+   "quiet": 40,
+   "busy": 22,
+   "packed": 3
+  },
+  "dusk": {
+   "quiet": 20,
+   "busy": 50,
+   "packed": 30
+  },
+  "night": {
+   "quiet": 10,
+   "busy": 40,
+   "packed": 50
+  }
+ },
+ "weekday_mult": {
+  "Mon": {
+   "empty": 1.3,
+   "nearly_empty": 1.2,
+   "quiet": 1.0,
+   "busy": 0.8,
+   "packed": 0.6
+  },
+  "Tue": {
+   "empty": 1.2,
+   "nearly_empty": 1.1,
+   "quiet": 1.0,
+   "busy": 0.9,
+   "packed": 0.8
+  },
+  "Wed": {
+   "empty": 1.0,
+   "nearly_empty": 1.0,
+   "quiet": 1.0,
+   "busy": 1.0,
+   "packed": 1.0
+  },
+  "Thu": {
+   "empty": 0.9,
+   "nearly_empty": 1.0,
+   "quiet": 1.0,
+   "busy": 1.1,
+   "packed": 1.1
+  },
+  "Fri": {
+   "empty": 0.6,
+   "nearly_empty": 0.8,
+   "quiet": 1.0,
+   "busy": 1.3,
+   "packed": 1.5
+  },
+  "Sat": {
+   "empty": 0.5,
+   "nearly_empty": 0.7,
+   "quiet": 1.0,
+   "busy": 1.4,
+   "packed": 1.8
+  },
+  "Sun": {
+   "empty": 0.9,
+   "nearly_empty": 1.0,
+   "quiet": 1.2,
+   "busy": 1.0,
+   "packed": 0.8
+  }
+ },
+ "patrons": {
+  "empty": "0",
+  "nearly_empty": "1d3",
+  "quiet": "2d6+2",
+  "busy": "4d6+6",
+  "packed": "6d10+10"
+ },
+ "notable_count": {
+  "empty": "0",
+  "nearly_empty": "1d2-1",
+  "quiet": "1d3",
+  "busy": "1d4+1",
+  "packed": "2d4"
+ },
+ "room_mood": {
+  "dice": "2d6",
+  "entries": [
+   [
+    2,
+    "tense, hands near weapons"
+   ],
+   [
+    3,
+    "grim"
+   ],
+   [
+    4,
+    "grim"
+   ],
+   [
+    5,
+    "subdued"
+   ],
+   [
+    6,
+    "subdued"
+   ],
+   [
+    7,
+    "ordinary"
+   ],
+   [
+    8,
+    "ordinary"
+   ],
+   [
+    9,
+    "lively"
+   ],
+   [
+    10,
+    "lively"
+   ],
+   [
+    11,
+    "rowdy"
+   ],
+   [
+    12,
+    "festive"
+   ]
+  ]
+ },
+ "attitude_2d6": [
+  [
+   2,
+   "hostile"
+  ],
+  [
+   3,
+   "hostile"
+  ],
+  [
+   4,
+   "unfriendly"
+  ],
+  [
+   5,
+   "unfriendly"
+  ],
+  [
+   6,
+   "neutral"
+  ],
+  [
+   7,
+   "neutral"
+  ],
+  [
+   8,
+   "neutral"
+  ],
+  [
+   9,
+   "friendly"
+  ],
+  [
+   10,
+   "friendly"
+  ],
+  [
+   11,
+   "helpful"
+  ],
+  [
+   12,
+   "helpful"
+  ]
+ ],
+ "keeper": {
+  "template": "commoner",
+  "role": "innkeeper",
+  "agenda": "keep the room quiet enough to profit and the watch off the premises"
+ },
+ "professions": [
+  {
+   "id": "farmer",
+   "weight": 10,
+   "template": "commoner",
+   "agenda": "sell a cart of turnips and complain about the toll",
+   "tags": [
+    "local"
+   ],
+   "public": "a farmer with a muddy hem"
+  },
+  {
+   "id": "merchant",
+   "weight": 8,
+   "template": "noble",
+   "agenda": "find a buyer before the roads close",
+   "tags": [
+    "trade"
+   ],
+   "public": "a well-dressed merchant"
+  },
+  {
+   "id": "off_duty_guard",
+   "weight": 8,
+   "template": "guard",
+   "agenda": "drink in peace and avoid being recognised as the watch",
+   "tags": [
+    "law"
+   ],
+   "public": "a broad man in a plain tunic"
+  },
+  {
+   "id": "traveller",
+   "weight": 12,
+   "template": "commoner",
+   "agenda": "get news from the road ahead",
+   "tags": [
+    "road"
+   ],
+   "public": "a road-weary traveller"
+  },
+  {
+   "id": "caravan_guard",
+   "weight": 8,
+   "template": "veteran",
+   "agenda": "spend wages before the next leg",
+   "tags": [
+    "road",
+    "fighter"
+   ],
+   "public": "a scarred caravan hand"
+  },
+  {
+   "id": "priest",
+   "weight": 4,
+   "template": "priest",
+   "agenda": "collect alms and listen for confessions",
+   "tags": [
+    "faith"
+   ],
+   "public": "a priest in simple robes"
+  },
+  {
+   "id": "minstrel",
+   "weight": 6,
+   "template": "commoner",
+   "agenda": "earn the night's supper in song and trade gossip",
+   "tags": [
+    "rumor"
+   ],
+   "public": "a minstrel with a worn lute"
+  },
+  {
+   "id": "cutpurse",
+   "weight": 6,
+   "template": "bandit",
+   "agenda": "lift a purse without being seen",
+   "tags": [
+    "crime"
+   ],
+   "public": "a quick-eyed drinker"
+  },
+  {
+   "id": "scholar",
+   "weight": 4,
+   "template": "mage_apprentice",
+   "agenda": "ask strangers about old ruins",
+   "tags": [
+    "lore"
+   ],
+   "public": "a young person with ink-stained fingers"
+  },
+  {
+   "id": "veteran",
+   "weight": 5,
+   "template": "veteran",
+   "agenda": "drink alone and be left alone",
+   "tags": [
+    "fighter"
+   ],
+   "public": "a grey veteran drinking alone"
+  },
+  {
+   "id": "spy",
+   "weight": 3,
+   "template": "spy",
+   "agenda": "watch who talks to whom",
+   "tags": [
+    "intrigue"
+   ],
+   "public": "a forgettable drinker by the wall"
+  },
+  {
+   "id": "hunter",
+   "weight": 7,
+   "template": "scout",
+   "agenda": "trade pelts and warn people off the high woods",
+   "tags": [
+    "wild"
+   ],
+   "public": "a hunter in oiled leather"
+  },
+  {
+   "id": "bandit_scout",
+   "weight": 3,
+   "template": "bandit",
+   "agenda": "count the party's weapons and report back",
+   "tags": [
+    "crime",
+    "intrigue"
+   ],
+   "public": "a hooded hunter nursing one drink"
+  },
+  {
+   "id": "pilgrim",
+   "weight": 4,
+   "template": "acolyte",
+   "agenda": "find safe company for the pass",
+   "tags": [
+    "faith",
+    "road"
+   ],
+   "public": "a pilgrim with a staff"
+  },
+  {
+   "id": "thug",
+   "weight": 4,
+   "template": "thug",
+   "agenda": "collect a debt from the keeper",
+   "tags": [
+    "crime"
+   ],
+   "public": "a heavy-set man at the back"
+  },
+  {
+   "id": "cultist",
+   "weight": 1,
+   "template": "cultist",
+   "agenda": "recruit quietly",
+   "tags": [
+    "intrigue"
+   ],
+   "public": "a quiet figure in a plain cloak"
+  }
+ ],
+ "rumor": {
+  "dice": "d12",
+  "entries": [
+   [
+    1,
+    {
+     "truth": "true",
+     "text": "Something large has been taking sheep from the high pastures at night."
+    }
+   ],
+   [
+    2,
+    {
+     "truth": "true",
+     "text": "The old watchtower was quietly reoccupied last tenday; lights at night."
+    }
+   ],
+   [
+    3,
+    {
+     "truth": "false",
+     "text": "The toll-taker is a vampire. (He is merely miserly.)"
+    }
+   ],
+   [
+    4,
+    {
+     "truth": "half",
+     "text": "A merchant company lost a strongbox on the road; the finder gets a reward, or a knife."
+    }
+   ],
+   [
+    5,
+    {
+     "truth": "true",
+     "text": "The price of salt doubled since the pass was watched."
+    }
+   ],
+   [
+    6,
+    {
+     "truth": "false",
+     "text": "A dragon sleeps under the lake. (It is only a very large pike.)"
+    }
+   ],
+   [
+    7,
+    {
+     "truth": "half",
+     "text": "A hedge-wizard pays well for strange stones, but no one has seen her pay twice."
+    }
+   ],
+   [
+    8,
+    {
+     "truth": "true",
+     "text": "Patrols from the keep have started turning travellers back at dusk."
+    }
+   ],
+   [
+    9,
+    {
+     "truth": "half",
+     "text": "The shrine's bell rang by itself, and the priest won't say why."
+    }
+   ],
+   [
+    10,
+    {
+     "truth": "false",
+     "text": "The innkeeper's cellar is haunted. (Rats, and a barrel of bad cider.)"
+    }
+   ],
+   [
+    11,
+    {
+     "truth": "true",
+     "text": "Someone is paying kobolds in coin to guard something in the hills."
+    }
+   ],
+   [
+    12,
+    {
+     "truth": "true",
+     "text": "A stranger asked after a party matching yours, three days ago."
+    }
+   ]
+  ]
+ },
+ "hook": {
+  "dice": "d8",
+  "entries": [
+   [
+    1,
+    "a missing person: the keeper's nephew didn't come home from the quarry"
+   ],
+   [
+    2,
+    "a job: a caravan needs hired swords through the pass"
+   ],
+   [
+    3,
+    "a debt: someone here owes a bounty to whoever turns up the thief"
+   ],
+   [
+    4,
+    "an item: a patron offers to sell a map, no questions"
+   ],
+   [
+    5,
+    "a warning: a regular urges the party not to take the high road"
+   ],
+   [
+    6,
+    "a request: the priest needs an escort for a relic"
+   ],
+   [
+    7,
+    "a rival: another band of adventurers is asking the same questions"
+   ],
+   [
+    8,
+    "nothing pressing; just a good meal"
+   ]
+  ]
+ },
+ "prices": {
+  "dice": "d6",
+  "entries": [
+   [
+    1,
+    {
+     "level": "cheap",
+     "mult": 0.8
+    }
+   ],
+   [
+    2,
+    {
+     "level": "fair",
+     "mult": 1.0
+    }
+   ],
+   [
+    3,
+    {
+     "level": "fair",
+     "mult": 1.0
+    }
+   ],
+   [
+    4,
+    {
+     "level": "fair",
+     "mult": 1.0
+    }
+   ],
+   [
+    5,
+    {
+     "level": "high",
+     "mult": 1.25
+    }
+   ],
+   [
+    6,
+    {
+     "level": "gouging",
+     "mult": 1.5
+    }
+   ]
+  ]
+ },
+ "trouble": {
+  "chance_by_level": {
+   "empty": 0.0,
+   "nearly_empty": 0.05,
+   "quiet": 0.08,
+   "busy": 0.15,
+   "packed": 0.25
+  },
+  "mood_mod": {
+   "tense, hands near weapons": 0.1,
+   "grim": 0.05,
+   "subdued": -0.02,
+   "ordinary": 0.0,
+   "lively": 0.0,
+   "rowdy": 0.1,
+   "festive": 0.03
+  },
+  "types": [
+   [
+    "brawl breaks out nearby",
+    30
+   ],
+   [
+    "a thief works the crowd",
+    20
+   ],
+   [
+    "an informant approaches with a price",
+    15
+   ],
+   [
+    "a drunk challenges someone to a contest",
+    15
+   ],
+   [
+    "the watch comes looking for someone",
+    10
+   ],
+   [
+    "a stranger tries to hire the party",
+    10
+   ]
+  ]
+ },
+ "triggers": [
+  {
+   "id": "insult_in_room",
+   "when": {
+    "tags": [
+     "insult",
+     "threat"
+    ],
+    "mood_at_least": "AGGRESSIVE"
+   },
+   "odds": 0.6,
+   "effect": {
+    "fight": true,
+    "note": "an insult to a rowdy room starts a brawl"
+   }
+  },
+  {
+   "id": "violence_in_room",
+   "when": {
+    "tags": [
+     "violence"
+    ]
+   },
+   "odds": 0.9,
+   "effect": {
+    "alert": 1,
+    "note": "patrons scatter or join in; someone fetches the watch"
+   }
+  },
+  {
+   "id": "theft_seen",
+   "when": {
+    "tags": [
+     "theft"
+    ]
+   },
+   "odds": 0.5,
+   "effect": {
+    "note": "someone saw it and shouts"
+   }
+  },
+  {
+   "id": "show_of_magic",
+   "when": {
+    "tags": [
+     "magic"
+    ]
+   },
+   "odds": 0.4,
+   "effect": {
+    "mood_shift": -1,
+    "note": "the room goes quiet and wary"
+   }
+  },
+  {
+   "id": "generous_round",
+   "when": {
+    "tags": [
+     "bribery",
+     "flattery"
+    ]
+   },
+   "odds": 0.5,
+   "effect": {
+    "attitude_step": 1,
+    "note": "the room warms"
+   }
+  }
+ ]
+}

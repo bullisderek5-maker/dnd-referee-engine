@@ -1,0 +1,311 @@
+{
+ "_comment": "EDITABLE. FB-17: the NPC decision pipeline (npc_act.py). weight(option) = base x mood_matrix[band][category] x every applicable mod below; ONE logged weighted draw. Opportunity table T7 replaces the narrator's bare d6.",
+ "options": {
+  "obey": {
+   "cat": "PARLEY",
+   "base": 1.0,
+   "says": "does as told"
+  },
+  "stall": {
+   "cat": "DEFEND",
+   "base": 1.0,
+   "says": "stalls, drags their feet"
+  },
+  "bargain": {
+   "cat": "PARLEY",
+   "base": 0.7,
+   "says": "tries to bargain"
+  },
+  "bolt": {
+   "cat": "FLEE",
+   "base": 0.8,
+   "says": "bolts for the exit"
+  },
+  "cry_out": {
+   "cat": "SUPPORT",
+   "base": 0.5,
+   "says": "cries out for help"
+  },
+  "attack": {
+   "cat": "ATTACK",
+   "base": 0.4,
+   "says": "lashes out"
+  },
+  "freeze": {
+   "cat": "DEFEND",
+   "base": 0.5,
+   "says": "freezes, too scared to move"
+  }
+ },
+ "mods": {
+  "restrained": {
+   "bolt": 0,
+   "attack": 0,
+   "cry_out": 1.5,
+   "stall": 1.2,
+   "freeze": 1.3
+  },
+  "captive": {
+   "bolt": 0.6,
+   "attack": 0.6,
+   "obey": 1.2
+  },
+  "intimidated": {
+   "obey": 1.6,
+   "bargain": 1.2,
+   "attack": 0.3,
+   "cry_out": 0.6,
+   "bolt": 1.2,
+   "freeze": 1.3
+  },
+  "watched": {
+   "bolt": 0.5,
+   "attack": 0.5,
+   "cry_out": 0.8
+  },
+  "fears_hit": {
+   "obey": 1.5,
+   "bargain": 1.2,
+   "freeze": 1.2
+  },
+  "wants_hit": {
+   "bargain": 1.8,
+   "obey": 1.2
+  },
+  "no_attacks": {
+   "attack": 0.2
+  },
+  "trust_per_step": {
+   "obey": 0.2,
+   "bargain": 0.1,
+   "cry_out": -0.15,
+   "attack": -0.15
+  },
+  "abuse_resigned": {
+   "obey": 1.3,
+   "stall": 1.2,
+   "bolt": 0.6,
+   "attack": 0.5,
+   "bargain": 0.7
+  },
+  "abuse_numb": {
+   "obey": 0.9,
+   "freeze": 1.8,
+   "stall": 1.5,
+   "cry_out": 0.5,
+   "bolt": 0.5,
+   "attack": 0.7
+  },
+  "abuse_snap": {
+   "obey": 0.15,
+   "stall": 1.2,
+   "bargain": 0.3,
+   "freeze": 0.2,
+   "bolt": 1.4,
+   "cry_out": 1.8,
+   "attack": 3.0
+  }
+ },
+ "exit_ft": [
+  [
+   10,
+   1.5
+  ],
+  [
+   30,
+   1.0
+  ],
+  [
+   9999,
+   0.4
+  ]
+ ],
+ "default_exit_ft": 30,
+ "fear_by_band": {
+  "PANIC": 3,
+  "COWARD": 2,
+  "WARY": 1,
+  "STEADY": 0,
+  "AGGRESSIVE": -1,
+  "FANATIC": -2
+ },
+ "opportunity": {
+  "T7": {
+   "name": "captive opportunity roll",
+   "dice": "1d6",
+   "roll_high": true,
+   "moves": {
+    "slip_bonds": {
+     "label": "slip the bonds",
+     "mods": {
+      "bonds": {
+       "loose": 1,
+       "ordinary": 0,
+       "tight": -1,
+       "expert": -2
+      },
+      "watched": -3,
+      "PANIC": 1,
+      "COWARD": 1,
+      "per_progress": 1
+     },
+     "rows": [
+      [
+       -99,
+       "the bonds hold",
+       "hold"
+      ],
+      [
+       4,
+       "works the bonds looser (next try +1)",
+       "progress"
+      ],
+      [
+       6,
+       "slips free",
+       "free"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "combat": {
+  "_comment": "FB-24: combat decision set for a JOINED ALLY (npc-act <id> --combat). weight = base x mood_matrix[band][cat] x mods; ONE logged draw. 'snap' is the small chance a worn-down, recently threatened ally breaks (weight = snap_weight[abuse stage], x snap_threatened_mult when recently threatened). Orders from a player are graded: p_obey = clamp(obey_base + trust*per_trust + fear*per_fear + order adjustments).",
+  "options": {
+   "fight": {
+    "cat": "ATTACK",
+    "base": 1.0,
+    "says": "fights"
+   },
+   "defend": {
+    "cat": "DEFEND",
+    "base": 0.7,
+    "says": "takes a defensive stance"
+   },
+   "flee": {
+    "cat": "FLEE",
+    "base": 0.35,
+    "says": "runs"
+   },
+   "cower": {
+    "cat": "DEFEND",
+    "base": 0.25,
+    "says": "cowers, too frightened to act"
+   },
+   "help": {
+    "cat": "SUPPORT",
+    "base": 0.5,
+    "says": "moves to help an ally"
+   }
+  },
+  "mods": {
+   "threatened": {
+    "fight": 0.5,
+    "cower": 1.8,
+    "flee": 1.6,
+    "help": 0.8
+   },
+   "hurt": {
+    "fight": 0.7,
+    "defend": 1.2,
+    "flee": 1.8,
+    "cower": 1.4,
+    "help": 0.8
+   },
+   "abuse_resigned": {
+    "fight": 0.8,
+    "cower": 1.4,
+    "flee": 0.8
+   },
+   "abuse_numb": {
+    "fight": 0.6,
+    "cower": 2.2,
+    "help": 0.6
+   },
+   "abuse_snap": {
+    "fight": 1.0,
+    "flee": 1.8,
+    "cower": 1.2
+   },
+   "threatened_abused": {
+    "cower": 1.8,
+    "flee": 1.6,
+    "fight": 0.5
+   },
+   "no_attacks": {
+    "fight": 0.1
+   },
+   "ally_hurt": {
+    "help": 2.0
+   },
+   "trust_per_step": {
+    "fight": 0.15,
+    "help": 0.2,
+    "flee": -0.15,
+    "cower": -0.1
+   }
+  },
+  "snap_weight": {
+   "fear": 0.0,
+   "resigned": 0.03,
+   "numb": 0.08,
+   "snap": 0.25
+  },
+  "snap_threatened_mult": 3.0,
+  "order": {
+   "obey_base": 0.55,
+   "per_trust": 0.12,
+   "per_fear": 0.05,
+   "fight_fear_penalty": 0.12,
+   "snap_penalty": 0.3,
+   "floor": 0.05,
+   "cap": 0.97,
+   "words": {
+    "fight": [
+     "attack",
+     "hit",
+     "strike",
+     "fight",
+     "stab",
+     "throw",
+     "kill",
+     "charge"
+    ],
+    "defend": [
+     "defend",
+     "guard",
+     "protect",
+     "hold",
+     "shield",
+     "dodge",
+     "stay close"
+    ],
+    "flee": [
+     "run",
+     "flee",
+     "retreat",
+     "fall back",
+     "escape",
+     "get out"
+    ],
+    "cower": [
+     "hide",
+     "duck",
+     "get down",
+     "stay down",
+     "take cover"
+    ],
+    "help": [
+     "help",
+     "heal",
+     "aid",
+     "patch",
+     "bandage",
+     "assist",
+     "pull"
+    ]
+   }
+  }
+ }
+}

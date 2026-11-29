@@ -1,0 +1,35 @@
+{
+ "schema": "dnd-campaign-cfg/1",
+ "id": "demo",
+ "title": "A Quiet Harbor",
+ "status": "ready",
+ "template": "oneshot",
+ "_comment": "Scaffold cfg: NO optional modules (no companions, crew, setting-specific terms or calendars, Drive sync). Enable a module by adding it to modules_enabled.",
+ "modules_enabled": [],
+ "pack": "demo",
+ "profiles": {
+  "relationship": null,
+  "table": "scope table.json",
+  "narrator": [
+   "core"
+  ],
+  "world": "demo"
+ },
+ "perspective": "third",
+ "pov": null,
+ "contract_addenda": [],
+ "owners": {},
+ "party_roster": [],
+ "strip_names": {},
+ "pcs_json": {},
+ "linked_pcs": {},
+ "link_followers": [],
+ "dm_only_fields": [
+  "owners",
+  "party_roster",
+  "pcs_json",
+  "linked_pcs",
+  "link_followers",
+  "profiles"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "_comment": "THE COMPANY LADDER (the DM FB-78/100; Baldur's Gate 3 layers). Every person or creature who travels with or around the party sits on one tier; the tier decides what the engine tracks for them. Same ladder in EVERY campaign.",
+ "tiers": [
+  {"id": "stray",     "label": "tagalong / stray / pet", "combat_slot": false, "domicile": "any corner", "affinity": false, "personal_quest": false, "ration_fraction": 0.25, "promote_to": "camp_npc",  "requires": {"met": true}},
+  {"id": "camp_npc",  "label": "camp helper with a service role", "combat_slot": false, "domicile": "a defined berth", "affinity": false, "personal_quest": false, "ration_fraction": 1.0, "promote_to": "crew", "requires": {"met": true}},
+  {"id": "crew",      "label": "hired crew / hand", "combat_slot": false, "domicile": "crew berth", "affinity": false, "personal_quest": false, "ration_fraction": 1.0, "promote_to": "pinnacle", "requires": {"met": true, "story_flag": true}},
+  {"id": "pinnacle",  "label": "recurring story NPC", "combat_slot": false, "domicile": "per story", "affinity": false, "personal_quest": true, "ration_fraction": 1.0, "promote_to": "candidate", "requires": {"met": true, "bond_at_least": 2}},
+  {"id": "candidate", "label": "companion in waiting (starts as context, becomes a companion)", "combat_slot": false, "domicile": "a defined berth", "affinity": true, "personal_quest": true, "ration_fraction": 1.0, "promote_to": "companion", "requires": {"met": true, "bond_at_least": 3, "join_conference_held": true}},
+  {"id": "companion", "label": "main companion: playable, own domicile, relationships, can leave", "combat_slot": true, "domicile": "own cabin or niche", "affinity": true, "personal_quest": true, "ration_fraction": 1.0, "promote_to": null, "requires": {}}
+ ],
+ "leave": "Any member can leave (status left) or die; leaving is a story event, never automatic. A companion who leaves keeps their arc open.",
+ "boarding_party_cap": 4,
+ "notes": "Tier changes are DM decisions logged with a reason; `company promote` refuses until the requirement is met (the DM can force with --force)."
+}

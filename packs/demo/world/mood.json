@@ -1,0 +1,7 @@
+{
+ "schema": "dnd-world-pack/1#mood",
+ "status": "empty",
+ "_comment": "Ambient mood by region/time; drives narration tone.",
+ "default": "neutral",
+ "regions": {}
+}

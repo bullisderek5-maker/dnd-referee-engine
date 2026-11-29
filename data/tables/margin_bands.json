@@ -1,0 +1,15 @@
+{
+ "_comment": "EDITABLE. FB-18.1 (refined): quirks and padded fails depend on the MARGIN = total - DC. Natural 1 (always a fail) and natural 20 (always a pass) are the hard stops and are never altered; this table only adds flavor AFTER the result is known and never changes it. Bands are checked top to bottom, first match (min <= margin). p = chance the layer fires (one logged draw), scaled by the table setting quirk_rate (default 1.0) and nudged by mods; kind: quirk (pass) | padded (soft fail + hint) | sting (hard fail, extra consequence) | none.",
+ "bands": [
+  {"id": "big_pass",     "min": 8,   "pass": true,  "kind": "quirk",  "p": 0.04, "label": "margin"},
+  {"id": "comfortable",  "min": 4,   "pass": true,  "kind": "quirk",  "p": 0.15, "label": "margin"},
+  {"id": "borderline",   "min": 0,   "pass": true,  "kind": "quirk",  "p": 0.85, "label": "margin"},
+  {"id": "near_miss",    "min": -3,  "pass": false, "kind": "padded", "p": 1.0,  "label": "near-miss"},
+  {"id": "mid_fail",     "min": -7,  "pass": false, "kind": "none",   "p": 0.0,  "label": "margin"},
+  {"id": "wide_fail",    "min": -999,"pass": false, "kind": "sting",  "p": 0.7,  "label": "wide-fail"}
+ ],
+ "mods": {"strong": 0.05, "reckless": 0.07, "careful": -0.06},
+ "max_p": 0.95,
+ "padded": [["hint", "the attempt falls just short, but you notice something useful (a hint or partial information)", "none", 3], ["almost", "so close: it fails softly, with only a minor setback", "none", 2], ["time", "it fails softly and costs a few extra minutes", "time:5", 1]],
+ "sting": [["noise", "the failure is loud", "alert", 3], ["bruise", "the failure hurts a little", "hp", 2], ["time", "the failure costs a lot of time", "time:10", 2]]
+}

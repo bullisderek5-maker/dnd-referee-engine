@@ -1,0 +1,159 @@
+{
+ "_comment": "EDITABLE. FB-18.1: PASS quirk entries by skill group (rows: [tag, says, effect, weight]; first row of each table is the header). WHEN one fires and how often is data/tables/margin_bands.json (margin = total - DC). Never turns a success into a failure. effect: alert (+1 alert) | hp (1 bruise) | time:N (extra minutes) | none.",
+ "strong_mod": 4,
+ "groups": {
+  "intimidation": "social",
+  "persuasion": "social",
+  "deception": "social",
+  "performance": "social",
+  "insight": "social",
+  "animal_handling": "animal",
+  "athletics": "physical",
+  "acrobatics": "physical",
+  "sleight_of_hand": "fine",
+  "stealth": "stealth",
+  "medicine": "medicine",
+  "survival": "craft",
+  "nature": "craft",
+  "investigation": "craft",
+  "perception": "craft",
+  "arcana": "craft",
+  "history": "craft",
+  "religion": "craft"
+ },
+ "tables": {
+  "social": [
+   [
+    "tag",
+    "says",
+    "effect"
+   ],
+   [
+    "overplayed",
+    "the NPC reacts a notch more than intended",
+    "none",
+    3
+   ],
+   [
+    "noise",
+    "voices carry further than meant",
+    "alert",
+    2
+   ],
+   [
+    "time",
+    "it takes a few minutes longer than planned",
+    "time:5",
+    2
+   ],
+   [
+    "prop",
+    "something nearby gets knocked over or broken",
+    "none",
+    1
+   ]
+  ],
+  "animal": [
+   [
+    "bowled",
+    "the animal arrives with too much enthusiasm and bowls you over (bruise)",
+    "hp",
+    2
+   ],
+   [
+    "noise",
+    "it barks or bellows at the wrong moment",
+    "alert",
+    2
+   ],
+   [
+    "mess",
+    "it makes a mess on the way",
+    "none",
+    2
+   ]
+  ],
+  "physical": [
+   [
+    "bruise",
+    "a bump or scrape on the way through",
+    "hp",
+    3
+   ],
+   [
+    "noise",
+    "a loud thud or scrape",
+    "alert",
+    3
+   ],
+   [
+    "prop",
+    "something gives way or breaks",
+    "none",
+    2
+   ]
+  ],
+  "fine": [
+   [
+    "fumble",
+    "a small thing is dropped or bent, caught in time",
+    "none",
+    3
+   ],
+   [
+    "time",
+    "it takes longer than expected",
+    "time:5",
+    2
+   ]
+  ],
+  "stealth": [
+   [
+    "noise",
+    "a floorboard, a rattle, a stray scuff",
+    "alert",
+    4
+   ],
+   [
+    "time",
+    "slow going: extra minutes",
+    "time:5",
+    2
+   ]
+  ],
+  "medicine": [
+   [
+    "sting",
+    "the patient yelps or flinches; mild friction",
+    "none",
+    3
+   ],
+   [
+    "time",
+    "it takes longer to finish",
+    "time:5",
+    2
+   ]
+  ],
+  "craft": [
+   [
+    "noise",
+    "the work is loud",
+    "alert",
+    2
+   ],
+   [
+    "prop",
+    "a tool or part breaks",
+    "none",
+    3
+   ],
+   [
+    "time",
+    "it takes longer than expected",
+    "time:5",
+    3
+   ]
+  ]
+ }
+}

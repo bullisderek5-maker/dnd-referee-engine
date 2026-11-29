@@ -1,0 +1,165 @@
+{
+ "_comment": "FB-64 role defaults layered between the species row and a character's own profile. Matching is by keyword in the registry 'role'. watch_adapt 0..1 is how well a person has adapted to rotating watches.",
+ "layers": "species_rhythm.json (race first) -> role defaults here -> pack comfort_profiles.json (character) -> fatigue.json overrides (DM `set`)",
+ "roles": [
+  {
+   "match": [
+    "captain"
+   ],
+   "likes": {
+    "open_air": 0.3,
+    "charts": 0.3
+   },
+   "dislikes": {},
+   "watch_adapt": 0.5,
+   "voice": "captain",
+   "con_save": 1
+  },
+  {
+   "match": [
+    "first mate",
+    "bosun"
+   ],
+   "likes": {
+    "open_air": 0.3,
+    "motion": 0.3
+   },
+   "dislikes": {},
+   "watch_adapt": 0.8,
+   "voice": "stoic",
+   "con_save": 2
+  },
+  {
+   "match": [
+    "carpenter",
+    "surgeon"
+   ],
+   "likes": {
+    "bench": 0.8,
+    "warm": 0.4,
+    "forge_heat": 0.4
+   },
+   "dislikes": {
+    "calm_still": 0.2
+   },
+   "watch_adapt": 0.7,
+   "voice": "gruff",
+   "con_save": 2
+  },
+  {
+   "match": [
+    "gunner",
+    "lookout"
+   ],
+   "likes": {
+    "open_air": 0.5,
+    "bright": 0.3,
+    "crowd": 0.2
+   },
+   "dislikes": {
+    "enclosed": 0.3
+   },
+   "watch_adapt": 0.5,
+   "voice": "wry",
+   "con_save": 1
+  },
+  {
+   "match": [
+    "navigator"
+   ],
+   "likes": {
+    "charts": 0.9,
+    "quiet": 0.6,
+    "solitude": 0.3
+   },
+   "dislikes": {
+    "crowd": 0.5,
+    "storm": 0.2
+   },
+   "watch_adapt": 0.6,
+   "voice": "precise",
+   "con_save": 0
+  },
+  {
+   "match": [
+    "marine"
+   ],
+   "likes": {
+    "crowd": 0.3,
+    "drink_and_talk": 0.3
+   },
+   "dislikes": {
+    "calm_still": 0.3
+   },
+   "watch_adapt": 0.7,
+   "voice": "earnest",
+   "con_save": 2
+  },
+  {
+   "match": [
+    "duelist"
+   ],
+   "likes": {
+    "bright": 0.3,
+    "crowd": 0.2
+   },
+   "dislikes": {
+    "calm_still": 0.4
+   },
+   "watch_adapt": 0.4,
+   "voice": "cocky",
+   "con_save": 1
+  },
+  {
+   "match": [
+    "bard"
+   ],
+   "likes": {
+    "crowd": 0.9,
+    "music": 1,
+    "bright": 0.4,
+    "drink_and_talk": 0.6
+   },
+   "dislikes": {
+    "quiet": 0.5,
+    "solitude": 0.7,
+    "calm_still": 0.5
+   },
+   "watch_adapt": 0.0,
+   "voice": "theatrical",
+   "con_save": 2
+  },
+  {
+   "match": [
+    "deckhand",
+    "dock hand",
+    "rigger"
+   ],
+   "likes": {
+    "open_air": 0.3
+   },
+   "dislikes": {},
+   "watch_adapt": 0.4,
+   "voice": "plain",
+   "con_save": 1
+  }
+ ],
+ "fallback": {
+  "likes": {},
+  "dislikes": {},
+  "watch_adapt": 0.3,
+  "voice": "plain",
+  "con_save": 1
+ },
+ "tier_defaults": {
+  "pc": {
+   "sleep_env_at_sea": "ship_cabin_stern"
+  },
+  "playable_companion": {
+   "sleep_env_at_sea": "ship_deck_sheltered"
+  },
+  "crew": {
+   "sleep_env_at_sea": "ship_bunk"
+  }
+ }
+}

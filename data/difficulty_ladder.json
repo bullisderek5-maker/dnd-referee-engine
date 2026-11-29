@@ -1,0 +1,17 @@
+{
+ "_comment": "THE DIFFICULTY LADDER. Claude proposes a TIER; this table fixes the DC (SRD 5.2.1 'Typical Difficulty Classes'). Claude cannot pass a raw DC unless it is an OFFICIAL fixed DC listed under official_dcs. Mood/attitude modifiers adjust social checks.",
+ "tiers": {"very_easy": 5, "easy": 10, "medium": 15, "hard": 20, "very_hard": 25, "nearly_impossible": 30},
+ "aliases": {"trivial": "very_easy", "moderate": "medium", "near-impossible": "nearly_impossible", "near_impossible": "nearly_impossible", "very hard": "very_hard", "very easy": "very_easy", "nearly impossible": "nearly_impossible"},
+ "official_dcs": {"death_save": 10, "concentration_min": 10, "falling_into_water_check": 15, "extreme_cold_save": 10, "deep_water_save": 10, "slippery_ice_save": 10, "frigid_water_save": 10},
+ "mood_dc_mod": {
+  "intimidation": {"PANIC": -6, "COWARD": -4, "WARY": -1, "STEADY": 0, "AGGRESSIVE": 3, "FANATIC": 8},
+  "persuasion":   {"PANIC": -2, "COWARD": -1, "WARY": 0, "STEADY": 0, "AGGRESSIVE": 2, "FANATIC": 5},
+  "deception":    {"PANIC": -2, "COWARD": -1, "WARY": 1, "STEADY": 0, "AGGRESSIVE": 1, "FANATIC": 3},
+  "performance":  {"PANIC": 0, "COWARD": 0, "WARY": 0, "STEADY": 0, "AGGRESSIVE": 1, "FANATIC": 2}
+ },
+ "social_skills": ["persuasion", "intimidation", "deception", "performance", "insight"],
+ "attitude_roll": {"friendly": "adv", "helpful": "adv", "hostile": "dis", "unfriendly": null, "neutral": null},
+ "contests": {"insight": "deception", "deception": "insight", "athletics": "athletics|acrobatics", "sleight_of_hand": "passive:perception", "stealth": "passive:perception"},
+ "rule_refs": {"attitude": "SRD 5.2.1 Rules Glossary: Friendly / Hostile (Advantage / Disadvantage on a check to influence)", "contest": "SRD 5.2.1 Playing the Game: Contests (tie: the situation remains as it was)",
+               "passive": "SRD 5.2.1: Passive Perception = 10 + modifier"}
+}

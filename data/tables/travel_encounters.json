@@ -1,0 +1,646 @@
+{
+ "_comment": "B1 travel encounter table (generic wilderness, no campaign canon). Per-campaign override: <scope>/travel_table.json or cfg travel_encounters.table. 'player' is player-safe; 'dm' is DM-only (never shown to players).",
+ "schema": "dnd-travel-table/1",
+ "entries": [
+  {
+   "id": "sign_wolf",
+   "type": "sign",
+   "w": 5,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "Fresh paw prints cross the track, a few hours old, and a scatter of fur on a thorn bush.",
+   "dm": {
+    "note": "A wolf pack is shadowing the party at a distance.",
+    "skill": "Survival",
+    "dc": 12
+   },
+   "follow_up": "creature_wolves"
+  },
+  {
+   "id": "sign_campfire",
+   "type": "sign",
+   "w": 4,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The cold ashes of a camp fire sit beside the road, the ring of stones still tidy.",
+   "dm": {
+    "note": "Someone camped here within three days.",
+    "skill": "Investigation",
+    "dc": 11
+   }
+  },
+  {
+   "id": "sign_wheel_ruts",
+   "type": "sign",
+   "w": 4,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "Deep wheel ruts carry on ahead, fresh enough that the water in them is still muddy.",
+   "dm": {
+    "note": "A heavy cart passed recently; can set up a traveller meeting."
+   },
+   "follow_up": "npc_drover"
+  },
+  {
+   "id": "sign_carcass",
+   "type": "sign",
+   "w": 3,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "A crow-picked carcass lies in the ditch, long past telling what it was.",
+   "dm": {
+    "note": "Mystery seed; DM decides what killed it.",
+    "skill": "Nature",
+    "dc": 13
+   }
+  },
+  {
+   "id": "sign_scratches",
+   "type": "sign",
+   "w": 3,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "Deep claw marks score the bark of the trees at about head height.",
+   "dm": {
+    "note": "Territory marks of a large predator.",
+    "skill": "Survival",
+    "dc": 13
+   },
+   "follow_up": "creature_beast"
+  },
+  {
+   "id": "sign_smoke",
+   "type": "sign",
+   "w": 3,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "A thin line of smoke rises beyond the next ridge, then thins and is gone.",
+   "dm": {
+    "note": "A distant camp or a signal; DM decides.",
+    "skill": "Perception",
+    "dc": 10
+   }
+  },
+  {
+   "id": "sign_birds",
+   "type": "sign",
+   "w": 3,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The birds in the trees along the road fall silent all at once.",
+   "dm": {
+    "note": "Something is moving nearby; foreshadow only.",
+    "skill": "Perception",
+    "dc": 12
+   }
+  },
+  {
+   "id": "creature_wolves",
+   "type": "creature",
+   "w": 4,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "Low shapes slip between the trees on both sides, keeping pace with the company.",
+   "dm": {
+    "pool": "wolves or dire wolves",
+    "note": "A pack tests the party; may back down if shown strength."
+   },
+   "hostile": true
+  },
+  {
+   "id": "creature_beast",
+   "type": "creature",
+   "w": 4,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "Something heavy crashes through the brush toward the road.",
+   "dm": {
+    "pool": "bear, boar or large predator by region"
+   },
+   "hostile": true
+  },
+  {
+   "id": "creature_bandits",
+   "type": "creature",
+   "w": 5,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "Two figures step onto the road ahead, hands open, and a third watches from the rocks.",
+   "dm": {
+    "pool": "bandits or scouts",
+    "note": "Toll demand or ambush; DM decides intent."
+   },
+   "hostile": true
+  },
+  {
+   "id": "creature_scavengers",
+   "type": "creature",
+   "w": 3,
+   "when": [
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "Shapes bob at the edge of the firelight, drawn by the smell of food.",
+   "dm": {
+    "pool": "scavenger pack (jackals, giant rats, goblins by region)"
+   },
+   "hostile": true
+  },
+  {
+   "id": "creature_night_raid",
+   "type": "creature",
+   "w": 3,
+   "when": [
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The watch hears the whisper of boots in the dark, too careful to be an animal.",
+   "dm": {
+    "pool": "raiders or skulking humanoids",
+    "note": "A posted watch decides who sees first."
+   },
+   "hostile": true
+  },
+  {
+   "id": "creature_harmless",
+   "type": "creature",
+   "w": 3,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "A deer stands in the track, regards the company, then bolts into the trees.",
+   "dm": {
+    "note": "Harmless; game for the pot (Survival DC 12 to hunt)."
+   }
+  },
+  {
+   "id": "creature_stalker",
+   "type": "creature",
+   "w": 2,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The feeling of being watched sits between your shoulder blades all through the hour.",
+   "dm": {
+    "pool": "a stalker (cat, wolf, or a scout watching the party)"
+   },
+   "hostile": true
+  },
+  {
+   "id": "weather_squall",
+   "type": "weather",
+   "w": 4,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The sky darkens fast. A cold squall sweeps in and the road turns to slop.",
+   "dm": {
+    "effect": "Pace halved for the leg; Disadvantage on Perception in heavy rain."
+   }
+  },
+  {
+   "id": "weather_fog",
+   "type": "weather",
+   "w": 4,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "A thick fog settles over the road and the world shrinks to a stone's throw.",
+   "dm": {
+    "effect": "Navigation (Survival DC 12) or lose an hour.",
+    "skill": "Survival",
+    "dc": 12
+   }
+  },
+  {
+   "id": "weather_cold_snap",
+   "type": "weather",
+   "w": 3,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The wind turns bitter and the damp in your clothes starts to bite.",
+   "dm": {
+    "effect": "Exposure risk with no shelter; CON save DC 10 or a level of Exhaustion on a bare night.",
+    "skill": "CON save",
+    "dc": 10
+   }
+  },
+  {
+   "id": "weather_clear",
+   "type": "weather",
+   "w": 3,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The clouds break and a clean, bright light turns the whole valley gold.",
+   "dm": {
+    "effect": "Flavor and a small morale lift."
+   }
+  },
+  {
+   "id": "weather_wind",
+   "type": "weather",
+   "w": 3,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "A steady gale pushes at your backs, whipping cloaks and carrying the smell of rain.",
+   "dm": {
+    "effect": "Ranged attacks have Disadvantage in the open."
+   }
+  },
+  {
+   "id": "npc_drover",
+   "type": "npc",
+   "w": 5,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "A drover's cart creaks toward you. The driver watches the company closely as it passes.",
+   "dm": {
+    "note": "Can trade, sell rumors or carry news; DM builds the driver."
+   }
+  },
+  {
+   "id": "npc_refugees",
+   "type": "npc",
+   "w": 4,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "A small family trudges along the verge, bundles on their backs, eyes on the ground.",
+   "dm": {
+    "note": "Have a story and a need; DM authors it."
+   }
+  },
+  {
+   "id": "npc_patrol",
+   "type": "npc",
+   "w": 3,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "A pair of riders in matching livery rein in and look the company over.",
+   "dm": {
+    "note": "Patrol; questions, a toll or a warning.",
+    "skill": "Persuasion or Deception",
+    "dc": 12
+   }
+  },
+  {
+   "id": "npc_peddler",
+   "type": "npc",
+   "w": 3,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "A peddler waves from a roadside stump, pack open, calling out prices.",
+   "dm": {
+    "note": "Minor trade and rumors; DM decides stock."
+   }
+  },
+  {
+   "id": "npc_wounded",
+   "type": "npc",
+   "w": 2,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "A traveller sits against a milestone, one hand pressed to their side.",
+   "dm": {
+    "note": "Needs aid; could be a lure, a witness, or just hurt.",
+    "skill": "Medicine",
+    "dc": 12
+   }
+  },
+  {
+   "id": "npc_fire",
+   "type": "npc",
+   "w": 3,
+   "when": [
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "A lone traveller at a small fire raises a hand in greeting as you make camp.",
+   "dm": {
+    "note": "Shares the fire; news or a request."
+   }
+  },
+  {
+   "id": "lm_shrine",
+   "type": "landmark",
+   "w": 4,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "A small roadside shrine, its offerings long dry, leans beside the track.",
+   "dm": {
+    "note": "Optional rest point or hook; DM decides whose shrine."
+   }
+  },
+  {
+   "id": "lm_bridge",
+   "type": "landmark",
+   "w": 3,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "An old stone bridge arches over a swollen stream, its parapet half fallen.",
+   "dm": {
+    "note": "May turn into a crossing hazard."
+   },
+   "follow_up": "haz_ford"
+  },
+  {
+   "id": "lm_ruin",
+   "type": "landmark",
+   "w": 4,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The shell of a burned farmstead stands back from the road, a chimney still upright.",
+   "dm": {
+    "note": "Shelter, a clue or an ambush site; DM decides.",
+    "skill": "Investigation",
+    "dc": 12
+   }
+  },
+  {
+   "id": "lm_view",
+   "type": "landmark",
+   "w": 3,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The road crests a rise and the whole land lies open below you.",
+   "dm": {
+    "note": "A view of the next leg; reveal the next landmark."
+   }
+  },
+  {
+   "id": "lm_cairn",
+   "type": "landmark",
+   "w": 3,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "A travel cairn marks a fork, with a rough arrow scratched into its topmost stone.",
+   "dm": {
+    "note": "Navigation aid."
+   }
+  },
+  {
+   "id": "haz_ford",
+   "type": "hazard",
+   "w": 5,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The stream ahead has swollen across the road, brown and fast.",
+   "dm": {
+    "effect": "Crossing: Athletics or Survival DC 12; failure soaks gear or loses an hour.",
+    "skill": "Athletics",
+    "dc": 12
+   }
+  },
+  {
+   "id": "haz_rockfall",
+   "type": "hazard",
+   "w": 4,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "Gravel patters down the slope above, and then something larger lets go.",
+   "dm": {
+    "effect": "DEX save DC 13 or 2d6 bludgeoning (half on a success).",
+    "skill": "DEX save",
+    "dc": 13
+   }
+  },
+  {
+   "id": "haz_washout",
+   "type": "hazard",
+   "w": 4,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The road simply ends in a washed-out gap of mud and torn roots.",
+   "dm": {
+    "effect": "Detour costs an hour; Survival DC 11 finds a quick route.",
+    "skill": "Survival",
+    "dc": 11
+   }
+  },
+  {
+   "id": "haz_lost",
+   "type": "hazard",
+   "w": 4,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The track forks twice in an hour, and then you cannot tell which fork is the road.",
+   "dm": {
+    "effect": "Survival DC 12 or lose 2 hours.",
+    "skill": "Survival",
+    "dc": 12
+   }
+  },
+  {
+   "id": "haz_bog",
+   "type": "hazard",
+   "w": 3,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The ground turns to sucking black mud and the mules balk.",
+   "dm": {
+    "effect": "Animal Handling DC 12 or a mule is bogged; 1 hour to free.",
+    "skill": "Animal Handling",
+    "dc": 12
+   }
+  },
+  {
+   "id": "haz_ice",
+   "type": "hazard",
+   "w": 3,
+   "when": [
+    "leg"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The way narrows over frost-slick stone, an edge falling away to the left.",
+   "dm": {
+    "effect": "Acrobatics or Athletics DC 12 or a fall for 1d6.",
+    "skill": "Acrobatics",
+    "dc": 12
+   }
+  },
+  {
+   "id": "haz_bad_water",
+   "type": "hazard",
+   "w": 2,
+   "when": [
+    "leg",
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "The only stream in sight runs cloudy and smells wrong.",
+   "dm": {
+    "effect": "Drinking untreated: CON save DC 11 or poisoned for a day.",
+    "skill": "Survival",
+    "dc": 11
+   }
+  },
+  {
+   "id": "haz_spooked",
+   "type": "hazard",
+   "w": 3,
+   "when": [
+    "camp"
+   ],
+   "terrain": [
+    "any"
+   ],
+   "player": "In the dark the pack animals pull at their tethers, wide-eyed, and one breaks loose.",
+   "dm": {
+    "effect": "Animal Handling DC 12 to recover before dawn.",
+    "skill": "Animal Handling",
+    "dc": 12
+   }
+  }
+ ]
+}

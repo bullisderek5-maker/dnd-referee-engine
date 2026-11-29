@@ -1,0 +1,6 @@
+{
+ "_comment": "FB-156: pack/name aliases for monsters.get (data/monsters_2024.json is the single source of stats; aliases never duplicate a block). Half-Ogre (2014 name used by the Avernus book) = the 2024 book's Ogrillon Ogre.",
+ "aliases": {
+  "Half-Ogre": "Ogrillon Ogre"
+ }
+}

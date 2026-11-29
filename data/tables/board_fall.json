@@ -1,0 +1,4 @@
+{"_comment": "FB-29. 2024 Rules Glossary 'Falling': 1d6 Bludgeoning per 10 feet fallen, max 20d6; Prone on landing unless no damage. Falling into water: Reaction DC 15 Str(Athletics) or Dex(Acrobatics) to hit head/feet first, halving the damage. House ruling: water deeper than 10 ft and fall <= 20 ft: first 20 ft negated? NOT adopted; engine follows the printed text.",
+ "per_ft": 10, "dice": "1d6", "max_dice": 20, "water_save_dc": 15,
+ "swim": {"move_cost_extra": 1, "rough_water_dc": 15, "_source": "Rules Glossary 'Swimming': each foot costs 1 extra foot; rough water may need DC 15 Str(Athletics)"},
+ "breath": {"rounds_per_minute": 10, "base_minutes": 1, "min_seconds": 30, "_source": "Rules Glossary 'Suffocation': 1 + Con mod minutes (min 30 s), then 1 Exhaustion level at the end of each of its turns"}}

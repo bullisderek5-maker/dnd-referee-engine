@@ -1,0 +1,368 @@
+{
+ "_comment": "FB-135 SECURITY / CRIME-RESPONSE LADDER (BG3-style). Campaign zones live in <scope>/security.json and say which TIER each space is; this table says what each tier, offence and witness does. EDITABLE. Nothing here makes a battle by default: a fight needs a high-magnitude act, a hostile witness, a second catch, a restricted/hostile zone, or the player choosing it.",
+ "tiers": {
+  "0": {
+   "name": "open",
+   "note": "anyone may be here"
+  },
+  "1": {
+   "name": "courtesy",
+   "note": "tolerated; ask first if it matters (a stranger's deck by day, a hamlet green)"
+  },
+  "2": {
+   "name": "permission",
+   "note": "a stranger needs leave (a checkpoint, a ship's side, a gated hall)"
+  },
+  "3": {
+   "name": "private",
+   "note": "owner's space: trespass is a real offence (a house, a merchant ship, a back room)"
+  },
+  "4": {
+   "name": "restricted",
+   "note": "guarded or forbidden (a navy ship, a vault, forbidden stacks): authority answers fast"
+  },
+  "5": {
+   "name": "hostile",
+   "note": "no law, no welcome: intruders are enemies (a pirate ship, a cult cellar, the hells)"
+  }
+ },
+ "presence": {
+  "welcome": "invited or already have leave: tier does not apply (restricted sub-spaces inside still do)",
+  "tolerated": "walked in where tier <= 1: fine until noticed doing something",
+  "pending": "asked for leave and not yet answered: counts as NO permission",
+  "trespass": "no leave and sneaking, or went where leave was refused: the tier applies in full",
+  "wanted": "marked after an offence was reported",
+  "jailed": "arrested"
+ },
+ "offences": {
+  "move_object": {
+   "m": 1,
+   "rectify": "put it back"
+  },
+  "trespass": {
+   "m": 2,
+   "rectify": "leave"
+  },
+  "steal": {
+   "m": 2,
+   "value": true,
+   "rectify": "return it"
+  },
+  "pickpocket": {
+   "m": 3,
+   "value": true,
+   "rectify": "return it"
+  },
+  "lockpick": {
+   "m": 3,
+   "rectify": "relock and leave"
+  },
+  "vandalism": {
+   "m": 2,
+   "value": true,
+   "rectify": "pay for it"
+  },
+  "desecrate": {
+   "m": 3,
+   "rectify": null
+  },
+  "assault": {
+   "m": 4,
+   "rectify": null
+  },
+  "murder": {
+   "m": 5,
+   "rectify": null
+  }
+ },
+ "value_bump": {
+  "low_gp": 5,
+  "high_gp": 100,
+  "high_adds": 3,
+  "mid_adds": 1
+ },
+ "tier_mod_m": {
+  "0": -1,
+  "1": -1,
+  "2": 0,
+  "3": 0,
+  "4": 1,
+  "5": 2
+ },
+ "attack_base": {
+  "1": 0.0,
+  "2": 0.02,
+  "3": 0.08,
+  "4": 0.3,
+  "5": 0.75
+ },
+ "attitude_factor": {
+  "hostile": 2.5,
+  "unfriendly": 1.5,
+  "neutral": 1.0,
+  "friendly": 0.4,
+  "helpful": 0.2
+ },
+ "tier_factor": {
+  "0": 0.4,
+  "1": 0.5,
+  "2": 0.6,
+  "3": 1.0,
+  "4": 1.6,
+  "5": 99
+ },
+ "prior_catch_add": 0.25,
+ "armed_add_tier4": 0.15,
+ "witness_roles": {
+  "authority": 1.0,
+  "owner": 1.0,
+  "commoner": 0.5,
+  "hostile": 1.5
+ },
+ "modifiers": {
+  "night_tier": 1,
+  "armed_visible_tier": 1,
+  "alert_tier": 1,
+  "tier_cap": 5
+ },
+ "talk": {
+  "per_magnitude": 2,
+  "authority_intimidate_add": 4,
+  "owner_persuade_add": 0,
+  "base": 10
+ },
+ "fine_gp": {
+  "per_magnitude": 5,
+  "value_multiplier": 0.5,
+  "min": 2,
+  "_note": "DMG-scale fines: gold, not copper; a peasant hand costs 1 gp a day"
+ },
+ "repeat_catch": "A second catch by the same witness is arrest or attack with no check (BG3).",
+ "watch_after_success": "A successful talk leaves the witness watching closely: standing becomes 'tolerated-watched'; a new offence in view counts as a second catch.",
+ "report": {
+  "commoner_report_m": 2,
+  "guard_search_hours": 1,
+  "forget_after_hours": 6
+ },
+ "jail": {
+  "_comment": "BG3: on arrest the inventory is taken to an equipment chest, stolen goods to an evidence chest, worn gear is kept; escape is possible. Sentence length by magnitude (hours/days of game time); the DM advances the clock.",
+  "keep_worn_words": [
+   "armor",
+   "armour",
+   "mail",
+   "cloak",
+   "clothes",
+   "clothing",
+   "boots",
+   "robe",
+   "tunic",
+   "shirt",
+   "leathers",
+   "gloves",
+   "hat",
+   "cap",
+   "breeches",
+   "dress",
+   "coat"
+  ],
+  "sentence_days": {
+   "1": 0.1,
+   "2": 0.5,
+   "3": 2,
+   "4": 7,
+   "5": 30
+  },
+  "release": {
+   "served": "inventory returned except evidence",
+   "fine": "pay twice the fine: released now, evidence stays",
+   "escape": "leave the jail: you become wanted and your chest stays behind until recovered",
+   "rescued": "the party recovers the equipment chest by stealth or force"
+  },
+  "escape_dc": {
+   "base": 12,
+   "per_tier": 1,
+   "guard_per_head": 1
+  },
+  "recover_dc": {
+   "base": 12,
+   "per_tier": 1
+  }
+ },
+ "difficulty_mix": {
+  "_comment": "How hard is an encounter? Drawn per encounter, shifted by region danger and by what was provoked. Mostly low or moderate, high is rare, apex and boss encounters are rarer still and always telegraphed with an escape or parley option (2024 DMG encounter bands; BG3 pacing).",
+  "weights": {
+   "trivial": 15,
+   "low": 38,
+   "moderate": 30,
+   "high": 13,
+   "deadly": 4
+  },
+  "region_shift": {
+   "safe": -1,
+   "normal": 0,
+   "dangerous": 1,
+   "deadly": 2
+  },
+  "provoked_shift": 1,
+  "telegraph_at": [
+   "high",
+   "deadly"
+  ],
+  "escape_option_at": [
+   "high",
+   "deadly"
+  ]
+ },
+ "rosters": {
+  "_comment": "Crew and staff by vessel or building type: total heads, and how many are on watch awake by day and by night; the rest sleep or work below and wake as the alarm rises (about a third per alarm step). Reference: age-of-sail merchant ship crews; DMG commoner and guard staffing.",
+  "ship_small": {
+   "total": [
+    4,
+    8
+   ],
+   "awake_day": 0.7,
+   "awake_night": 0.3,
+   "armed": 0.3,
+   "mix": {
+    "commoner": 0.7,
+    "guard": 0.3
+   }
+  },
+  "ship_merchant": {
+   "total": [
+    12,
+    20
+   ],
+   "awake_day": 0.7,
+   "awake_night": 0.2,
+   "armed": 0.25,
+   "mix": {
+    "commoner": 0.75,
+    "guard": 0.2,
+    "noble": 0.05
+   }
+  },
+  "ship_war": {
+   "total": [
+    30,
+    60
+   ],
+   "awake_day": 0.8,
+   "awake_night": 0.35,
+   "armed": 0.8,
+   "mix": {
+    "guard": 0.7,
+    "veteran": 0.1,
+    "commoner": 0.2
+   }
+  },
+  "ship_raider": {
+   "total": [
+    20,
+    40
+   ],
+   "awake_day": 0.6,
+   "awake_night": 0.25,
+   "armed": 0.9,
+   "mix": {
+    "bandit": 0.85,
+    "veteran": 0.1,
+    "commoner": 0.05
+   }
+  },
+  "house": {
+   "total": [
+    2,
+    6
+   ],
+   "awake_day": 0.8,
+   "awake_night": 0.2,
+   "armed": 0.1,
+   "mix": {
+    "commoner": 0.9,
+    "guard": 0.1
+   }
+  },
+  "estate": {
+   "total": [
+    10,
+    25
+   ],
+   "awake_day": 0.7,
+   "awake_night": 0.3,
+   "armed": 0.5,
+   "mix": {
+    "commoner": 0.5,
+    "guard": 0.45,
+    "noble": 0.05
+   }
+  },
+  "checkpoint": {
+   "total": [
+    4,
+    12
+   ],
+   "awake_day": 0.9,
+   "awake_night": 0.6,
+   "armed": 1.0,
+   "mix": {
+    "guard": 0.9,
+    "veteran": 0.1
+   }
+  },
+  "tavern": {
+   "total": [
+    4,
+    12
+   ],
+   "awake_day": 0.9,
+   "awake_night": 0.7,
+   "armed": 0.15,
+   "mix": {
+    "commoner": 0.9,
+    "guard": 0.1
+   }
+  },
+  "temple": {
+   "total": [
+    4,
+    20
+   ],
+   "awake_day": 0.8,
+   "awake_night": 0.25,
+   "armed": 0.1,
+   "mix": {
+    "priest": 0.5,
+    "commoner": 0.5
+   }
+  },
+  "camp": {
+   "total": [
+    6,
+    24
+   ],
+   "awake_day": 0.7,
+   "awake_night": 0.25,
+   "armed": 0.8,
+   "mix": {
+    "bandit": 0.6,
+    "veteran": 0.1,
+    "commoner": 0.3
+   }
+  },
+  "library": {
+   "total": [
+    6,
+    30
+   ],
+   "awake_day": 0.8,
+   "awake_night": 0.2,
+   "armed": 0.2,
+   "mix": {
+    "priest": 0.4,
+    "commoner": 0.5,
+    "guard": 0.1
+   }
+  }
+ }
+}

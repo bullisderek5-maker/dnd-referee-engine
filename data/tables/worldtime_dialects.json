@@ -1,0 +1,2069 @@
+{
+ "_comment": "Time dialects for worldtime.py (FB-63). Phrases are original DM-voice prose. {nw}=number word, {n}=digit, [[term]]=registry term (glossed on first use when a `seen` set is passed). Phases follow the sun (see worldtime.py PHASES).",
+ "phases": [
+  "small_hours",
+  "dark_before_dawn",
+  "first_light",
+  "sunup",
+  "morning",
+  "late_morning",
+  "noon",
+  "afternoon",
+  "late_afternoon",
+  "sundown",
+  "dusk",
+  "evening",
+  "late_night"
+ ],
+ "dialects": {
+  "sailor": {
+   "label": "Ship officers and sailors (US Navy standard terms)",
+   "uses_bells": true,
+   "phase": {
+    "small_hours": [
+     "the dead of the middle watch",
+     "deep in the middle watch",
+     "the graveyard hours"
+    ],
+    "dark_before_dawn": [
+     "the black hour before dawn",
+     "the end of the middle watch, still full dark"
+    ],
+    "first_light": [
+     "first light",
+     "the first grey in the east",
+     "the morning watch, first light"
+    ],
+    "sunup": [
+     "sunup, morning watch",
+     "the sun just clear of the horizon",
+     "early morning watch, sun rising"
+    ],
+    "morning": [
+     "forenoon watch",
+     "the forenoon watch, sun well up",
+     "mid-forenoon"
+    ],
+    "late_morning": [
+     "late forenoon, near noon sight",
+     "the forenoon watch running out"
+    ],
+    "noon": [
+     "noon, sun at the meridian",
+     "local noon, sun on the meridian",
+     "high sun, noon sights taken"
+    ],
+    "afternoon": [
+     "afternoon watch",
+     "the afternoon watch, sun westering",
+     "mid-afternoon watch"
+    ],
+    "late_afternoon": [
+     "the first dog watch, sun getting low",
+     "late afternoon, dog watch coming on",
+     "the first dog watch"
+    ],
+    "sundown": [
+     "sundown, sun on the horizon",
+     "the last dog watch, sun going down",
+     "colors at sundown"
+    ],
+    "dusk": [
+     "dusk, the last light going",
+     "the last dog watch, dusk",
+     "early dark, lights lit"
+    ],
+    "evening": [
+     "the first watch, night closing in",
+     "evening, first watch",
+     "first watch, stars out"
+    ],
+    "late_night": [
+     "late in the first watch",
+     "the first watch, ship quiet",
+     "near the end of the first watch"
+    ]
+   },
+   "elapsed": [
+    {
+     "max": 90,
+     "tpl": [
+      "a moment",
+      "a minute or so"
+     ]
+    },
+    {
+     "max": 600,
+     "tpl": [
+      "a few minutes",
+      "a short spell"
+     ]
+    },
+    {
+     "max": 1320,
+     "tpl": [
+      "a [[half-glass]]",
+      "about a [[half-glass]]"
+     ]
+    },
+    {
+     "max": 2700,
+     "tpl": [
+      "a [[glass]]",
+      "about a [[glass]]",
+      "one bell's worth"
+     ]
+    },
+    {
+     "max": 13000,
+     "tpl": [
+      "about {nw} bells' worth",
+      "{nw} bells"
+     ],
+     "unit": 1800
+    },
+    {
+     "max": 18000,
+     "tpl": [
+      "a full watch",
+      "a watch, give or take"
+     ]
+    },
+    {
+     "max": 36000,
+     "tpl": [
+      "two watches",
+      "a watch and then some"
+     ]
+    },
+    {
+     "max": 54000,
+     "tpl": [
+      "most of a day",
+      "the better part of a day"
+     ]
+    },
+    {
+     "max": 129600,
+     "tpl": [
+      "a day",
+      "a full turn of the clock"
+     ]
+    }
+   ],
+   "long": {
+    "days": [
+     "{nw} days",
+     "{nw} days out",
+     "{nw} days' sail"
+    ],
+    "tenday": [
+     "a tenday",
+     "a tenday at sea"
+    ],
+    "tendays": [
+     "{nw} tendays"
+    ],
+    "month": [
+     "a month",
+     "a month at sea"
+    ],
+    "months": [
+     "{nw} months"
+    ],
+    "year": [
+     "a year",
+     "a year and a bit"
+    ],
+    "years": [
+     "{nw} years"
+    ]
+   },
+   "date": [
+    "the {ord} of {month}",
+    "{month} {day}",
+    "the {ord} day of {month}, Year {year}"
+   ],
+   "date_fest": [
+    "{fest}",
+    "{fest}, Year {year}"
+   ],
+   "season": {
+    "winter": {
+     "early": [
+      "the start of the winter gales",
+      "early winter, seas getting up"
+     ],
+     "mid": [
+      "deep winter, the worst of the gales",
+      "winter, with the sea in a foul temper"
+     ],
+     "late": [
+      "the tail of winter, ice and gales easing"
+     ]
+    },
+    "spring": {
+     "early": [
+      "early spring, first sailings of the year",
+      "the opening of the sailing season"
+     ],
+     "mid": [
+      "spring, fair weather coming and going"
+     ],
+     "late": [
+      "late spring, the seas settling"
+     ]
+    },
+    "summer": {
+     "early": [
+      "early summer, fair winds and long days"
+     ],
+     "mid": [
+      "high summer, light winds and long watches"
+     ],
+     "late": [
+      "late summer, watching the glass for storms"
+     ]
+    },
+    "autumn": {
+     "early": [
+      "early autumn, the harvest-cargo season"
+     ],
+     "mid": [
+      "autumn, the glass dropping, gales on their way"
+     ],
+     "late": [
+      "late autumn, the last safe sailings"
+     ]
+    }
+   },
+   "tide": {
+    "high_slack": [
+     "high water, [[slack water]]",
+     "the top of the tide, [[slack water]]",
+     "the tide at the full"
+    ],
+    "ebb": [
+     "the tide on the ebb",
+     "the [[ebb]] making",
+     "falling water"
+    ],
+    "ebb_strong": [
+     "the [[ebb]] running hard",
+     "a strong ebb, [[the set of the tide]] against us if we head in",
+     "the ebb at full run"
+    ],
+    "low_slack": [
+     "low water, [[slack water]]",
+     "bottom of the tide, [[slack water]]",
+     "the tide at the low"
+    ],
+    "flood": [
+     "the tide on the flood",
+     "the [[flood]] making",
+     "rising water"
+    ],
+    "flood_strong": [
+     "the [[flood]] running hard",
+     "a strong flood, pushing up the channel",
+     "the flood at full run"
+    ]
+   }
+  },
+  "harbor": {
+   "label": "Harbor and dock folk (harbor bell, tide tables, market days)",
+   "uses_bells": false,
+   "tide_default": true,
+   "phase": {
+    "small_hours": [
+     "the harbor watch has the quay",
+     "the dead of night, only the watchman about",
+     "the lamp-lighters long gone"
+    ],
+    "dark_before_dawn": [
+     "before the morning [[harbor bell]], dock cold and dark",
+     "the fish carts rumbling, dark yet",
+     "first carts on the quay"
+    ],
+    "first_light": [
+     "the dawn [[harbor bell]] about to ring",
+     "grey over the breakwater",
+     "the dawn bell, gates opening"
+    ],
+    "sunup": [
+     "just after the dawn bell, the wharves waking",
+     "stevedores starting, sun just up",
+     "gangs on the quay, early"
+    ],
+    "morning": [
+     "mid-morning at the wharf, the crane gangs at it",
+     "the morning's loading in full swing",
+     "the quay busy and loud"
+    ],
+    "late_morning": [
+     "the forenoon, the noon bell not yet rung",
+     "getting on for the noon bell"
+    ],
+    "noon": [
+     "the noon [[harbor bell]]",
+     "noon on the quay, work stopped for the meal",
+     "the noon bell just rung"
+    ],
+    "afternoon": [
+     "the afternoon, quay quiet after the meal",
+     "after the noon bell, tide-work in hand",
+     "afternoon on the wharf"
+    ],
+    "late_afternoon": [
+     "late afternoon, the evening tides to be caught",
+     "the last loading gangs at it",
+     "the quay slowing, shadows long"
+    ],
+    "sundown": [
+     "the sundown [[harbor bell]] about to ring, gates to close",
+     "sunset, the harbor gates closing",
+     "gates closing with the sun"
+    ],
+    "dusk": [
+     "after the sundown bell, lamps lit on the quay",
+     "dusk, the taverns filling",
+     "the dock lamps being lit"
+    ],
+    "evening": [
+     "evening, the quay mostly empty but the taverns",
+     "night on the quay, the watch walking",
+     "the first watch of the harbor guard"
+    ],
+    "late_night": [
+     "late at night, the harbor all but dead",
+     "the harbor guard's late rounds",
+     "only the tide talking at the pilings"
+    ]
+   },
+   "elapsed": [
+    {
+     "max": 120,
+     "tpl": [
+      "a moment",
+      "a few breaths"
+     ]
+    },
+    {
+     "max": 900,
+     "tpl": [
+      "a short while",
+      "long enough to fill a pipe"
+     ]
+    },
+    {
+     "max": 2700,
+     "tpl": [
+      "half a bell's wait",
+      "the better part of a half-hour",
+      "a half-hour"
+     ]
+    },
+    {
+     "max": 5400,
+     "tpl": [
+      "an hour",
+      "an hour or so"
+     ]
+    },
+    {
+     "max": 21600,
+     "tpl": [
+      "a few hours",
+      "part of a tide",
+      "half a [[tide]]"
+     ]
+    },
+    {
+     "max": 52000,
+     "tpl": [
+      "a tide",
+      "a full [[tide]]",
+      "one tide, give or take"
+     ]
+    },
+    {
+     "max": 129600,
+     "tpl": [
+      "a day",
+      "a day and a night",
+      "a couple of tides"
+     ]
+    }
+   ],
+   "long": {
+    "days": [
+     "{nw} days",
+     "{nw} days of tides"
+    ],
+    "tenday": [
+     "a tenday",
+     "a tenday of tides"
+    ],
+    "tendays": [
+     "{nw} tendays",
+     "{nw} tendays of market days"
+    ],
+    "month": [
+     "a month",
+     "a month of tide tables"
+    ],
+    "months": [
+     "{nw} months"
+    ],
+    "year": [
+     "a year",
+     "a year of tides"
+    ],
+    "years": [
+     "{nw} years"
+    ]
+   },
+   "date": [
+    "{dayname} of the {tenday} tenday of {month}",
+    "the {ord} of {month}",
+    "{month} the {ord}"
+   ],
+   "date_fest": [
+    "{fest}",
+    "{fest} day"
+   ],
+   "season": {
+    "winter": {
+     "early": [
+      "early winter, the ferries thinning out"
+     ],
+     "mid": [
+      "deep winter, half the fleet in dock"
+     ],
+     "late": [
+      "winter's tail, waiting on the spring sailings"
+     ]
+    },
+    "spring": {
+     "early": [
+      "early spring, the fleet fitting out"
+     ],
+     "mid": [
+      "spring, the harbor filling again"
+     ],
+     "late": [
+      "late spring, the quays at their busiest"
+     ]
+    },
+    "summer": {
+     "early": [
+      "early summer, the busy season"
+     ],
+     "mid": [
+      "high summer, every berth taken"
+     ],
+     "late": [
+      "late summer, the grain ships due"
+     ]
+    },
+    "autumn": {
+     "early": [
+      "early autumn, the harvest ships loading"
+     ],
+     "mid": [
+      "autumn, last cargoes before the gales"
+     ],
+     "late": [
+      "late autumn, the fleet coming in for winter"
+     ]
+    }
+   },
+   "tide": {
+    "high_slack": [
+     "high water, no stream in the harbor",
+     "the tide at the full, boats lying slack",
+     "[[slack water]] at the top"
+    ],
+    "ebb": [
+     "the tide ebbing",
+     "tide on the ebb, the mud showing at the pilings"
+    ],
+    "ebb_strong": [
+     "the ebb running hard through the harbor mouth",
+     "strong ebb, mind the bar"
+    ],
+    "low_slack": [
+     "low water, boats aground on the mud",
+     "dead low, [[slack water]], the flats showing"
+    ],
+    "flood": [
+     "the tide flooding",
+     "tide making, water creeping up the steps"
+    ],
+    "flood_strong": [
+     "the flood running hard, the bar roaring",
+     "strong flood in the narrows"
+    ]
+   }
+  },
+  "folk": {
+   "label": "Common laborers, farmers and fishers (sun, meals, bells)",
+   "uses_bells": false,
+   "phase": {
+    "small_hours": [
+     "the dead of night",
+     "the middle of the night, long past bedtime",
+     "the black hours, cocks not yet crowing"
+    ],
+    "dark_before_dawn": [
+     "the dark before the cock crows",
+     "well before first light, the lamp still lit"
+    ],
+    "first_light": [
+     "first light, cock-crow",
+     "the grey of dawn",
+     "the cocks crowing"
+    ],
+    "sunup": [
+     "sunup, first meal time",
+     "just past sunrise, the day's work starting",
+     "early morning, dew still on it"
+    ],
+    "morning": [
+     "mid-morning, the sun well up",
+     "morning, past first meal",
+     "the morning's work half done"
+    ],
+    "late_morning": [
+     "getting on for noon",
+     "near high sun, stomachs starting to rumble",
+     "late morning, the sun climbing"
+    ],
+    "noon": [
+     "high sun, noon-meal time",
+     "noon, sun overhead, time to eat",
+     "midday, shade-time"
+    ],
+    "afternoon": [
+     "the afternoon, after the noon-meal",
+     "afternoon, the sun well over",
+     "a long afternoon, the sun westering"
+    ],
+    "late_afternoon": [
+     "late afternoon, the sun getting low",
+     "the working day winding down",
+     "getting on toward evening"
+    ],
+    "sundown": [
+     "sundown, the day's work ending",
+     "sunset, tools down",
+     "the sun on the hills, supper soon"
+    ],
+    "dusk": [
+     "dusk, lamps being lit",
+     "the gloaming, supper on the table",
+     "twilight, the day done"
+    ],
+    "evening": [
+     "evening, after supper",
+     "night come down, folk abed or by the fire",
+     "after dark, the fire banked low"
+    ],
+    "late_night": [
+     "late at night, everyone abed",
+     "long past dark, fire embers only",
+     "the dead of night coming on"
+    ]
+   },
+   "elapsed": [
+    {
+     "max": 120,
+     "tpl": [
+      "a moment",
+      "a blink",
+      "a breath or two"
+     ]
+    },
+    {
+     "max": 900,
+     "tpl": [
+      "a short while",
+      "as long as a pipe",
+      "a bit"
+     ]
+    },
+    {
+     "max": 2700,
+     "tpl": [
+      "half an hour",
+      "a fair spell",
+      "a half-hour"
+     ]
+    },
+    {
+     "max": 5400,
+     "tpl": [
+      "an hour",
+      "about an hour",
+      "a short hour"
+     ]
+    },
+    {
+     "max": 14400,
+     "tpl": [
+      "a few hours",
+      "a good few hours",
+      "half a morning"
+     ]
+    },
+    {
+     "max": 32400,
+     "tpl": [
+      "a half a day",
+      "most of a morning",
+      "from sunup to noon, near enough"
+     ]
+    },
+    {
+     "max": 64800,
+     "tpl": [
+      "a good part of a day",
+      "a long day's work"
+     ]
+    },
+    {
+     "max": 129600,
+     "tpl": [
+      "a day",
+      "a day, sunup to sundown"
+     ]
+    }
+   ],
+   "long": {
+    "days": [
+     "{nw} days",
+     "{nw} days gone",
+     "{nw} sleeps"
+    ],
+    "tenday": [
+     "a tenday",
+     "a tenday gone",
+     "since last [[tenday]]"
+    ],
+    "tendays": [
+     "{nw} tendays",
+     "{nw} tendays back"
+    ],
+    "month": [
+     "a month",
+     "a month and more"
+    ],
+    "months": [
+     "{nw} months",
+     "{nw} moons, near enough"
+    ],
+    "year": [
+     "a year",
+     "a year this season",
+     "a whole turn of the seasons"
+    ],
+    "years": [
+     "{nw} years",
+     "{nw} winters"
+    ]
+   },
+   "date": [
+    "a {dayname} in {folk}",
+    "the {ord}-day of {folk}",
+    "{folk}, {tenday} tenday, {dayname}"
+   ],
+   "date_fest": [
+    "{fest}",
+    "the {fest} feast"
+   ],
+   "season": {
+    "winter": {
+     "early": [
+      "the first hard frosts",
+      "winter closing in"
+     ],
+     "mid": [
+      "deep winter, the cold in the bones",
+      "dead of winter"
+     ],
+     "late": [
+      "winter's end, hay running short"
+     ]
+    },
+    "spring": {
+     "early": [
+      "the thaw, mud everywhere",
+      "early spring, the first green"
+     ],
+     "mid": [
+      "planting time",
+      "spring, fields to sow"
+     ],
+     "late": [
+      "late spring, the lambing done"
+     ]
+    },
+    "summer": {
+     "early": [
+      "early summer, the long days",
+      "the first hay"
+     ],
+     "mid": [
+      "high summer, the heat of it",
+      "haying and sunburn"
+     ],
+     "late": [
+      "late summer, harvest near"
+     ]
+    },
+    "autumn": {
+     "early": [
+      "harvest time",
+      "early autumn, the grain ripe"
+     ],
+     "mid": [
+      "autumn, leaves turning, stores being laid up",
+      "apple-picking, slaughter-time coming"
+     ],
+     "late": [
+      "late autumn, the last leaves down, winter coming"
+     ]
+    }
+   },
+   "tide": {
+    "high_slack": [
+     "water's right up",
+     "tide's full in"
+    ],
+    "ebb": [
+     "tide going out",
+     "water draining off the flats"
+    ],
+    "ebb_strong": [
+     "tide running out like a river",
+     "water pouring out"
+    ],
+    "low_slack": [
+     "tide's right out, flats bare",
+     "water's out, time to dig clams"
+    ],
+    "flood": [
+     "tide coming in",
+     "water creeping back"
+    ],
+    "flood_strong": [
+     "tide racing in, mind your feet",
+     "flood coming in fast"
+    ]
+   }
+  },
+  "town": {
+   "label": "Townsfolk and merchants (hour bells, market days, ledger dates)",
+   "uses_bells": false,
+   "phase": {
+    "small_hours": [
+     "the small hours, the town watch calling",
+     "past the midnight bell, the town asleep",
+     "the dead of night, the watch crying the hours"
+    ],
+    "dark_before_dawn": [
+     "before the cocks, the bakers' ovens lit",
+     "the baker's hour, dark yet"
+    ],
+    "first_light": [
+     "the dawn bell, shutters opening",
+     "first bell of the day, shops opening",
+     "the dawn bell tolling"
+    ],
+    "sunup": [
+     "the shops open, market stalls going up",
+     "early morning, the streets filling",
+     "just after the dawn bell, carts on the cobbles"
+    ],
+    "morning": [
+     "mid-morning, business at its busiest",
+     "the morning market in full cry",
+     "morning, the counting-houses open"
+    ],
+    "late_morning": [
+     "the late morning, getting on for the noon bell",
+     "the forenoon, the noon bell soon"
+    ],
+    "noon": [
+     "the noon bell, shops shut for the meal",
+     "noon, the noon bell ringing",
+     "midday, the town at its dinner"
+    ],
+    "afternoon": [
+     "the afternoon, the shops open again",
+     "after the noon meal, business resumed",
+     "afternoon, ledgers out"
+    ],
+    "late_afternoon": [
+     "late afternoon, shops starting to close",
+     "the afternoon bell, the markets breaking up",
+     "the end of business, near enough"
+    ],
+    "sundown": [
+     "the sundown bell, shutters closing",
+     "sunset, the town gates closing",
+     "the day's last bell"
+    ],
+    "dusk": [
+     "dusk, the lamplighters out",
+     "after the sundown bell, taverns filling",
+     "early evening, lamps lit"
+    ],
+    "evening": [
+     "evening, the town settling down",
+     "the night bell, doors being barred",
+     "after supper, the watch coming on"
+    ],
+    "late_night": [
+     "late at night, the watch at its rounds",
+     "near midnight, the last taverns closing",
+     "the late bell, the town all but asleep"
+    ]
+   },
+   "elapsed": [
+    {
+     "max": 120,
+     "tpl": [
+      "a moment",
+      "a minute"
+     ]
+    },
+    {
+     "max": 900,
+     "tpl": [
+      "a few minutes",
+      "a short while"
+     ]
+    },
+    {
+     "max": 2700,
+     "tpl": [
+      "half an hour",
+      "about half an hour"
+     ]
+    },
+    {
+     "max": 5400,
+     "tpl": [
+      "an hour",
+      "about an hour"
+     ]
+    },
+    {
+     "max": 14400,
+     "tpl": [
+      "{nw} hours",
+      "a couple of hours"
+     ],
+     "unit": 3600
+    },
+    {
+     "max": 32400,
+     "tpl": [
+      "half a day",
+      "a morning or an afternoon"
+     ]
+    },
+    {
+     "max": 64800,
+     "tpl": [
+      "most of a day",
+      "a long working day"
+     ]
+    },
+    {
+     "max": 129600,
+     "tpl": [
+      "a day",
+      "a day, sunrise to sunrise"
+     ]
+    }
+   ],
+   "long": {
+    "days": [
+     "{nw} days",
+     "{nw} days past"
+    ],
+    "tenday": [
+     "a tenday",
+     "a tenday, a market-to-market"
+    ],
+    "tendays": [
+     "{nw} tendays"
+    ],
+    "month": [
+     "a month",
+     "one month by the ledger"
+    ],
+    "months": [
+     "{nw} months"
+    ],
+    "year": [
+     "a year",
+     "a full year by the ledger"
+    ],
+    "years": [
+     "{nw} years"
+    ]
+   },
+   "date": [
+    "the {ord} of {month}",
+    "{ord}-day of {month}, {tenday} tenday",
+    "{day} {month}, Y{year}",
+    "{dayname}, {month} {day}"
+   ],
+   "date_fest": [
+    "{fest}",
+    "{fest}, Year {year}"
+   ],
+   "season": {
+    "winter": {
+     "early": [
+      "early winter, trade slowing"
+     ],
+     "mid": [
+      "deep winter, the slow season for trade"
+     ],
+     "late": [
+      "late winter, merchants waiting on the roads to clear"
+     ]
+    },
+    "spring": {
+     "early": [
+      "early spring, the first caravans"
+     ],
+     "mid": [
+      "spring, the trade roads opening"
+     ],
+     "late": [
+      "late spring, the markets at their fullest"
+     ]
+    },
+    "summer": {
+     "early": [
+      "early summer, the fairs beginning"
+     ],
+     "mid": [
+      "high summer, the fair season"
+     ],
+     "late": [
+      "late summer, harvest contracts being signed"
+     ]
+    },
+    "autumn": {
+     "early": [
+      "early autumn, harvest and the great fairs"
+     ],
+     "mid": [
+      "autumn, last caravans before the snows"
+     ],
+     "late": [
+      "late autumn, tallying the year's ledgers"
+     ]
+    }
+   },
+   "tide": {}
+  },
+  "scholar": {
+   "label": "Nobles, scholars and clergy (formal and canonical hours, calendar dates)",
+   "uses_bells": false,
+   "phase": {
+    "small_hours": [
+     "matins, the night office",
+     "the hour of [[matins]]",
+     "the deep of the night, the hour of vigil"
+    ],
+    "dark_before_dawn": [
+     "the vigil before [[lauds]]",
+     "the last hour of night, lauds near"
+    ],
+    "first_light": [
+     "[[lauds]], the dawn office",
+     "the hour of lauds, the first light",
+     "lauds, the dawn praises"
+    ],
+    "sunup": [
+     "[[prime]], the first hour of the day",
+     "the hour of prime, the day begun",
+     "prime, just after sunrise"
+    ],
+    "morning": [
+     "the morning, the hour of [[terce]] near",
+     "[[terce]], the third hour",
+     "the morning hours, terce"
+    ],
+    "late_morning": [
+     "the late morning, [[sext]] approaching",
+     "between terce and sext"
+    ],
+    "noon": [
+     "[[sext]], the sixth hour, the sun at meridian",
+     "the hour of sext, high noon",
+     "noon, the office of sext"
+    ],
+    "afternoon": [
+     "[[none]], the ninth hour",
+     "the hour of none, the afternoon",
+     "the afternoon, between sext and none"
+    ],
+    "late_afternoon": [
+     "the late afternoon, [[vespers]] approaching",
+     "after none, before vespers"
+    ],
+    "sundown": [
+     "[[vespers]], the evening office at sundown",
+     "the hour of vespers, the day's end",
+     "vespers at sunset"
+    ],
+    "dusk": [
+     "dusk, the hour after vespers",
+     "the twilight hour before [[compline]]"
+    ],
+    "evening": [
+     "[[compline]], the last office of the day",
+     "the hour of compline, the day closed",
+     "compline, before the great silence"
+    ],
+    "late_night": [
+     "the great silence, after compline",
+     "the late night, past compline",
+     "the night hours, the house asleep"
+    ]
+   },
+   "elapsed": [
+    {
+     "max": 120,
+     "tpl": [
+      "a moment",
+      "a brief while"
+     ]
+    },
+    {
+     "max": 1200,
+     "tpl": [
+      "a few minutes",
+      "a short space"
+     ]
+    },
+    {
+     "max": 2700,
+     "tpl": [
+      "the better part of an hour",
+      "about half an hour"
+     ]
+    },
+    {
+     "max": 5400,
+     "tpl": [
+      "an hour",
+      "the space of an hour"
+     ]
+    },
+    {
+     "max": 14400,
+     "tpl": [
+      "{nw} hours",
+      "some hours"
+     ],
+     "unit": 3600
+    },
+    {
+     "max": 32400,
+     "tpl": [
+      "the greater part of a morning or afternoon",
+      "half a day"
+     ]
+    },
+    {
+     "max": 64800,
+     "tpl": [
+      "the greater part of a day",
+      "a long day"
+     ]
+    },
+    {
+     "max": 129600,
+     "tpl": [
+      "a day",
+      "a full day"
+     ]
+    }
+   ],
+   "long": {
+    "days": [
+     "{nw} days",
+     "the space of {nw} days"
+    ],
+    "tenday": [
+     "a tenday",
+     "the space of a tenday"
+    ],
+    "tendays": [
+     "{nw} tendays"
+    ],
+    "month": [
+     "a month",
+     "the space of a month"
+    ],
+    "months": [
+     "{nw} months"
+    ],
+    "year": [
+     "a year",
+     "the span of a year"
+    ],
+    "years": [
+     "{nw} years"
+    ]
+   },
+   "date": [
+    "the {ord} day of {month}, in the year {year}",
+    "{month} the {ord}, Year {year}",
+    "the {ord} day of {month} (the month of {folk}), Year {year}"
+   ],
+   "date_fest": [
+    "the feast of {fest}, Year {year}",
+    "{fest}, in the year {year}"
+   ],
+   "season": {
+    "winter": {
+     "early": [
+      "the onset of winter"
+     ],
+     "mid": [
+      "the depth of winter"
+     ],
+     "late": [
+      "the waning of winter"
+     ]
+    },
+    "spring": {
+     "early": [
+      "the opening of spring"
+     ],
+     "mid": [
+      "the heart of spring"
+     ],
+     "late": [
+      "the close of spring"
+     ]
+    },
+    "summer": {
+     "early": [
+      "the opening of summer"
+     ],
+     "mid": [
+      "the height of summer"
+     ],
+     "late": [
+      "the close of summer"
+     ]
+    },
+    "autumn": {
+     "early": [
+      "the opening of autumn"
+     ],
+     "mid": [
+      "the heart of autumn"
+     ],
+     "late": [
+      "the close of autumn"
+     ]
+    }
+   },
+   "tide": {
+    "high_slack": [
+     "the sea at the full of the tide",
+     "the tide at its height"
+    ],
+    "ebb": [
+     "the tide in ebb",
+     "the sea withdrawing"
+    ],
+    "ebb_strong": [
+     "the ebb at its strongest"
+    ],
+    "low_slack": [
+     "the tide at its lowest ebb",
+     "the sea at the nadir of the tide"
+    ],
+    "flood": [
+     "the tide in flood",
+     "the sea returning"
+    ],
+    "flood_strong": [
+     "the flood at its strongest"
+    ]
+   }
+  },
+  "navy": {
+   "label": "The the port Navy (formal fleet usage)",
+   "uses_bells": true,
+   "phase": {
+    "small_hours": [
+     "the Middle Watch, all quiet",
+     "the Middle Watch, the fleet at its anchors",
+     "the Middle Watch, lanterns burning"
+    ],
+    "dark_before_dawn": [
+     "the end of the Middle Watch, the Morning Watch to be called"
+    ],
+    "first_light": [
+     "the Morning Watch, colors not yet made",
+     "the Morning Watch, first light"
+    ],
+    "sunup": [
+     "the Morning Watch, hands turned to",
+     "the Morning Watch, sun up, colors made"
+    ],
+    "morning": [
+     "the Forenoon Watch, the ship's work under way",
+     "the Forenoon Watch, drills in progress"
+    ],
+    "late_morning": [
+     "the Forenoon Watch drawing to its close",
+     "the Forenoon Watch, noon sights being prepared"
+    ],
+    "noon": [
+     "noon, the sun's altitude taken at the meridian",
+     "noon, the Forenoon Watch relieved",
+     "noon sights, the day's reckoning set"
+    ],
+    "afternoon": [
+     "the Afternoon Watch, the ship at her routine",
+     "the Afternoon Watch, working parties turned to"
+    ],
+    "late_afternoon": [
+     "the Afternoon Watch drawing to its close",
+     "the First Dog Watch, supper piped"
+    ],
+    "sundown": [
+     "the Last Dog Watch, evening quarters",
+     "sunset, colors struck and the ensign lowered",
+     "the Last Dog Watch, sunset colors"
+    ],
+    "dusk": [
+     "the Last Dog Watch, the lights lit",
+     "dusk, battle lanterns lit"
+    ],
+    "evening": [
+     "the First Watch, the night set",
+     "the First Watch, the ship darkened"
+    ],
+    "late_night": [
+     "the First Watch drawing to its close",
+     "late in the First Watch, the Middle Watch to be called"
+    ]
+   },
+   "elapsed": [
+    {
+     "max": 90,
+     "tpl": [
+      "a moment",
+      "a short interval"
+     ]
+    },
+    {
+     "max": 1200,
+     "tpl": [
+      "a few minutes",
+      "a short interval"
+     ]
+    },
+    {
+     "max": 2700,
+     "tpl": [
+      "a [[glass]]",
+      "a half-hour"
+     ]
+    },
+    {
+     "max": 13000,
+     "tpl": [
+      "{nw} bells",
+      "{nw} bells' time"
+     ],
+     "unit": 1800
+    },
+    {
+     "max": 18000,
+     "tpl": [
+      "a full watch",
+      "one watch"
+     ]
+    },
+    {
+     "max": 36000,
+     "tpl": [
+      "two watches",
+      "a watch and a half"
+     ]
+    },
+    {
+     "max": 54000,
+     "tpl": [
+      "the greater part of a day",
+      "the better part of a day"
+     ]
+    },
+    {
+     "max": 129600,
+     "tpl": [
+      "a day",
+      "one full day"
+     ]
+    }
+   ],
+   "long": {
+    "days": [
+     "{nw} days",
+     "{nw} days by the log"
+    ],
+    "tenday": [
+     "a tenday",
+     "a tenday by the log"
+    ],
+    "tendays": [
+     "{nw} tendays"
+    ],
+    "month": [
+     "a month",
+     "one month"
+    ],
+    "months": [
+     "{nw} months"
+    ],
+    "year": [
+     "a year",
+     "a year in commission"
+    ],
+    "years": [
+     "{nw} years"
+    ]
+   },
+   "date": [
+    "the {ord} day of {month}, Year {year}",
+    "{day} {month}, Year {year}, by the Fleet's reckoning",
+    "the {ord} of {month}, in the {tenday} tenday, Year {year}"
+   ],
+   "date_fest": [
+    "{fest}, Year {year}",
+    "the Fleet observes {fest}, Year {year}"
+   ],
+   "season": {
+    "winter": {
+     "early": [
+      "the onset of the winter station"
+     ],
+     "mid": [
+      "the winter station, the fleet laid up or on heavy-weather duty"
+     ],
+     "late": [
+      "the close of the winter station"
+     ]
+    },
+    "spring": {
+     "early": [
+      "the fitting-out season"
+     ],
+     "mid": [
+      "the spring cruise"
+     ],
+     "late": [
+      "the close of the spring cruise"
+     ]
+    },
+    "summer": {
+     "early": [
+      "the opening of the summer cruise"
+     ],
+     "mid": [
+      "the summer cruise at its height"
+     ],
+     "late": [
+      "the close of the summer cruise"
+     ]
+    },
+    "autumn": {
+     "early": [
+      "the autumn convoy season"
+     ],
+     "mid": [
+      "the autumn convoy duty"
+     ],
+     "late": [
+      "the final convoys before the winter station"
+     ]
+    }
+   },
+   "tide": {
+    "high_slack": [
+     "high water, [[slack water]]"
+    ],
+    "ebb": [
+     "the tide on the ebb"
+    ],
+    "ebb_strong": [
+     "the ebb at full run"
+    ],
+    "low_slack": [
+     "low water, [[slack water]]"
+    ],
+    "flood": [
+     "the tide on the flood"
+    ],
+    "flood_strong": [
+     "the flood at full run"
+    ]
+   }
+  },
+  "sea_elf": {
+   "label": "Sea elves (tide-cycle and star time; FLAVOR)",
+   "uses_bells": false,
+   "flavor": true,
+   "phase": {
+    "small_hours": [
+     "the deep of the star-tide",
+     "when the stars stand highest over the water",
+     "the long quiet of the star-tide"
+    ],
+    "dark_before_dawn": [
+     "when the morning star climbs",
+     "the tide's last breath before the dawn"
+    ],
+    "first_light": [
+     "the first pearl in the east",
+     "when the water turns grey-silver",
+     "dawn on the water"
+    ],
+    "sunup": [
+     "when the light reaches down",
+     "the sun's first reach into the shallows"
+    ],
+    "morning": [
+     "when the light stands deep in the water",
+     "the bright reach of morning"
+    ],
+    "late_morning": [
+     "the light's long fall straight down",
+     "when the sun leans toward the zenith"
+    ],
+    "noon": [
+     "when the sun stands straight above the sea",
+     "the bright hour with no shadow under the waves",
+     "sun-above"
+    ],
+    "afternoon": [
+     "when the light begins to lean",
+     "the long afternoon swell",
+     "the gold side of the day"
+    ],
+    "late_afternoon": [
+     "when the light goes amber in the water",
+     "the long gold hour"
+    ],
+    "sundown": [
+     "when the sun touches the water's edge",
+     "the sun's drowning",
+     "the red hour"
+    ],
+    "dusk": [
+     "when the first star wakes",
+     "the blue hour, the water cooling"
+    ],
+    "evening": [
+     "when the stars come up from the water",
+     "the night tide, full of stars"
+    ],
+    "late_night": [
+     "the dark swell of the night tide",
+     "when the moon-path lies on the water"
+    ]
+   },
+   "elapsed": [
+    {
+     "max": 120,
+     "tpl": [
+      "a held breath",
+      "a wave's breath"
+     ]
+    },
+    {
+     "max": 1200,
+     "tpl": [
+      "a few waves",
+      "a handful of swells"
+     ]
+    },
+    {
+     "max": 2700,
+     "tpl": [
+      "a swell-and-ebb",
+      "half a tide-turn"
+     ]
+    },
+    {
+     "max": 7200,
+     "tpl": [
+      "a swell of the tide",
+      "an hour's breath of the sea"
+     ]
+    },
+    {
+     "max": 22000,
+     "tpl": [
+      "a quarter-tide",
+      "a long breath of the sea"
+     ]
+    },
+    {
+     "max": 48000,
+     "tpl": [
+      "half a tide-cycle",
+      "one great breath of the sea"
+     ]
+    },
+    {
+     "max": 129600,
+     "tpl": [
+      "a tide-turn and a half",
+      "one sun-and-star"
+     ]
+    }
+   ],
+   "long": {
+    "days": [
+     "{nw} sun-and-stars",
+     "{nw} tides and tides"
+    ],
+    "tenday": [
+     "a tenday of tides",
+     "ten sun-and-stars"
+    ],
+    "tendays": [
+     "{nw} tendays of tide"
+    ],
+    "month": [
+     "a moon",
+     "one full moon-turn"
+    ],
+    "months": [
+     "{nw} moon-turns"
+    ],
+    "year": [
+     "a year of tides",
+     "a turn of all the seasons of the sea"
+    ],
+    "years": [
+     "{nw} years of tide"
+    ]
+   },
+   "date": [
+    "the {moon} moon of {folk}",
+    "the {moon} moon, {ord} tide-day of {folk}"
+   ],
+   "date_fest": [
+    "the festival of {fest}, {moon} moon"
+   ],
+   "season": {
+    "winter": {
+     "early": [
+      "the cold-water season begins"
+     ],
+     "mid": [
+      "the deep cold water"
+     ],
+     "late": [
+      "the cold water loosening"
+     ]
+    },
+    "spring": {
+     "early": [
+      "the plankton-bloom is coming"
+     ],
+     "mid": [
+      "the bloom"
+     ],
+     "late": [
+      "the bloom fading, warm water coming"
+     ]
+    },
+    "summer": {
+     "early": [
+      "the warm-water season"
+     ],
+     "mid": [
+      "the warm shallows at their height"
+     ],
+     "late": [
+      "the warm water thinning"
+     ]
+    },
+    "autumn": {
+     "early": [
+      "the run of the great shoals"
+     ],
+     "mid": [
+      "the storm-tide season"
+     ],
+     "late": [
+      "the cold coming back to the water"
+     ]
+    }
+   },
+   "tide": {
+    "high_slack": [
+     "the sea holds her breath, full",
+     "the great breath-in is done"
+    ],
+    "ebb": [
+     "the sea breathing out",
+     "the water drawing away"
+    ],
+    "ebb_strong": [
+     "the sea exhaling hard",
+     "the strongest outward pull"
+    ],
+    "low_slack": [
+     "the sea holds her breath, empty",
+     "the long pause at the bottom of the breath"
+    ],
+    "flood": [
+     "the sea breathing in",
+     "the water returning"
+    ],
+    "flood_strong": [
+     "the sea inhaling hard",
+     "the strongest inward pull"
+    ]
+   }
+  },
+  "fey": {
+   "label": "Fey (moon, dew, bloom and shadow time; FLAVOR)",
+   "uses_bells": false,
+   "flavor": true,
+   "phase": {
+    "small_hours": [
+     "the heart of the dark, when dreams walk",
+     "midnight, when the veil is thin",
+     "the deep hush, when shadows rest"
+    ],
+    "dark_before_dawn": [
+     "when the dew begins to gather",
+     "the hour before the birds"
+    ],
+    "first_light": [
+     "when the first bird wakes",
+     "dawn-song, dew bright",
+     "when the veil thins toward day"
+    ],
+    "sunup": [
+     "when the dew is still on the web",
+     "the first sunlight on the petals"
+    ],
+    "morning": [
+     "when the flowers open fully",
+     "the bright of morning"
+    ],
+    "late_morning": [
+     "when the petals lean toward the sun",
+     "the morning's long stretch"
+    ],
+    "noon": [
+     "when shadows are smallest",
+     "the hour with no shadow to hide in",
+     "sun-at-heart"
+    ],
+    "afternoon": [
+     "when the petals begin to fold",
+     "the lazy drift of afternoon"
+    ],
+    "late_afternoon": [
+     "when the shadows grow long and kind",
+     "the golden hour, when bargains are easiest"
+    ],
+    "sundown": [
+     "when the sun slips behind the hill",
+     "the hour of long shadows"
+    ],
+    "dusk": [
+     "when the glow-moths wake",
+     "the veil thinning toward night",
+     "the blue hour"
+    ],
+    "evening": [
+     "when the night-flowers open",
+     "when the night comes on soft feet"
+    ],
+    "late_night": [
+     "when the moon holds court",
+     "the quiet, when only the owls speak"
+    ]
+   },
+   "elapsed": [
+    {
+     "max": 120,
+     "tpl": [
+      "a heartbeat",
+      "a petal's fall"
+     ]
+    },
+    {
+     "max": 1200,
+     "tpl": [
+      "a few breaths",
+      "as long as a song's verse"
+     ]
+    },
+    {
+     "max": 2700,
+     "tpl": [
+      "a dew-drop's dry",
+      "one slow song"
+     ]
+    },
+    {
+     "max": 7200,
+     "tpl": [
+      "a long song",
+      "one flower-opening"
+     ]
+    },
+    {
+     "max": 22000,
+     "tpl": [
+      "a good half-sun",
+      "as long as a shadow takes to move a hand"
+     ]
+    },
+    {
+     "max": 64800,
+     "tpl": [
+      "most of a sun",
+      "a bloom-and-fold"
+     ]
+    },
+    {
+     "max": 129600,
+     "tpl": [
+      "a sun and a moon",
+      "one turning"
+     ]
+    }
+   ],
+   "long": {
+    "days": [
+     "{nw} turnings",
+     "{nw} suns and moons"
+    ],
+    "tenday": [
+     "ten turnings",
+     "a tenday of bloom"
+    ],
+    "tendays": [
+     "{nw} tendays of bloom"
+    ],
+    "month": [
+     "a moon",
+     "one moon's round"
+    ],
+    "months": [
+     "{nw} moons"
+    ],
+    "year": [
+     "a year's bloom and fall",
+     "a round of the Wheel"
+    ],
+    "years": [
+     "{nw} turnings of the Wheel"
+    ]
+   },
+   "date": [
+    "the {moon} moon, in {folk}",
+    "a {moon}-moon night of {folk}"
+   ],
+   "date_fest": [
+    "the night of {fest}, {moon} moon"
+   ],
+   "season": {
+    "winter": {
+     "early": [
+      "the sleep begins"
+     ],
+     "mid": [
+      "the deep sleep"
+     ],
+     "late": [
+      "the sleep loosening"
+     ]
+    },
+    "spring": {
+     "early": [
+      "the first waking"
+     ],
+     "mid": [
+      "the flowering"
+     ],
+     "late": [
+      "the green deepening"
+     ]
+    },
+    "summer": {
+     "early": [
+      "the bright season"
+     ],
+     "mid": [
+      "the height of the bright"
+     ],
+     "late": [
+      "the bright growing heavy"
+     ]
+    },
+    "autumn": {
+     "early": [
+      "the turning begins"
+     ],
+     "mid": [
+      "the red-and-gold turning"
+     ],
+     "late": [
+      "the leaf-fall and the thinning veil"
+     ]
+    }
+   },
+   "tide": {
+    "high_slack": [
+     "the water stilled and full, a mirror"
+    ],
+    "ebb": [
+     "the water slipping away"
+    ],
+    "ebb_strong": [
+     "the water hurrying out"
+    ],
+    "low_slack": [
+     "the water hidden, the mud singing"
+    ],
+    "flood": [
+     "the water creeping back"
+    ],
+    "flood_strong": [
+     "the water hurrying home"
+    ]
+   }
+  },
+  "dwarf": {
+   "label": "Dwarves (stone-and-forge time; FLAVOR)",
+   "uses_bells": false,
+   "flavor": true,
+   "phase": {
+    "small_hours": [
+     "the banked-fire hours",
+     "deep sleep, forge banked",
+     "the long hush of the hall"
+    ],
+    "dark_before_dawn": [
+     "the hour before the first fire",
+     "when the hall-keeper stirs the coals"
+    ],
+    "first_light": [
+     "the first fire, the forge lit",
+     "first fire, the bellows waking",
+     "the kindling of the forge"
+    ],
+    "sunup": [
+     "the first strike of the hammer",
+     "early forge-work, the iron still cold",
+     "the morning anvil-song"
+    ],
+    "morning": [
+     "the forge at full roar",
+     "mid-morning at the anvil",
+     "the long forge-work"
+    ],
+    "late_morning": [
+     "the hammers slow, the meal-hall calling",
+     "near the noon-meal, stomachs growling"
+    ],
+    "noon": [
+     "the noon-meal, ale and bread in the hall",
+     "the meal-hour, the forge held at a low glow",
+     "mid-day meal at the long table"
+    ],
+    "afternoon": [
+     "the afternoon forge, heavy work",
+     "afternoon at the anvil, the stone ringing",
+     "the long afternoon strike"
+    ],
+    "late_afternoon": [
+     "the late forge, the work being finished",
+     "the last pour, the quench",
+     "the hammers slowing"
+    ],
+    "sundown": [
+     "the forge banked, the hall lamps lit",
+     "the banking of the fire",
+     "the closing of the shop-doors"
+    ],
+    "dusk": [
+     "evening in the hall, songs and ale",
+     "the stone-hall quiet, supper over",
+     "the lamp-hour"
+    ],
+    "evening": [
+     "the long evening, stories by the hearth",
+     "the late lamp, a last mug in the hall",
+     "the hearth-time"
+    ],
+    "late_night": [
+     "the sleeping hours, the hall dark",
+     "the deep night, only the watch-lamp lit",
+     "the stone silent"
+    ]
+   },
+   "elapsed": [
+    {
+     "max": 120,
+     "tpl": [
+      "a hammer-stroke",
+      "a blow or two"
+     ]
+    },
+    {
+     "max": 1200,
+     "tpl": [
+      "a few strokes",
+      "a short heat"
+     ]
+    },
+    {
+     "max": 2700,
+     "tpl": [
+      "a heat",
+      "a pour and quench"
+     ]
+    },
+    {
+     "max": 7200,
+     "tpl": [
+      "a long heat",
+      "a full forging"
+     ]
+    },
+    {
+     "max": 22000,
+     "tpl": [
+      "a half-shift at the forge",
+      "a shift's half"
+     ]
+    },
+    {
+     "max": 64800,
+     "tpl": [
+      "a full shift",
+      "a full forge-shift"
+     ]
+    },
+    {
+     "max": 129600,
+     "tpl": [
+      "a day and a night",
+      "a full day at the stone"
+     ]
+    }
+   ],
+   "long": {
+    "days": [
+     "{nw} shifts",
+     "{nw} days at the stone"
+    ],
+    "tenday": [
+     "a tenday of shifts",
+     "a tenday"
+    ],
+    "tendays": [
+     "{nw} tendays"
+    ],
+    "month": [
+     "a month",
+     "a month of forge-work"
+    ],
+    "months": [
+     "{nw} months"
+    ],
+    "year": [
+     "a year",
+     "a year at the stone"
+    ],
+    "years": [
+     "{nw} years",
+     "{nw} generations of apprentices, near enough"
+    ]
+   },
+   "date": [
+    "the {ord} day of {month} by the stone-count",
+    "the {ord} shift of {month}"
+   ],
+   "date_fest": [
+    "{fest}, a hall-feast"
+   ],
+   "season": {
+    "winter": {
+     "early": [
+      "the winter shift begins, forges at their best"
+     ],
+     "mid": [
+      "deep winter, the halls snug"
+     ],
+     "late": [
+      "winter's end, surface roads thawing"
+     ]
+    },
+    "spring": {
+     "early": [
+      "the thaw, the surface trade reopening"
+     ],
+     "mid": [
+      "spring, the caravans due"
+     ],
+     "late": [
+      "late spring, orders piling up"
+     ]
+    },
+    "summer": {
+     "early": [
+      "early summer, the surface fairs"
+     ],
+     "mid": [
+      "high summer, the stone cool and kind"
+     ],
+     "late": [
+      "late summer, harvest-tools in demand"
+     ]
+    },
+    "autumn": {
+     "early": [
+      "autumn, the plow-iron rush"
+     ],
+     "mid": [
+      "autumn, winter-stocks being laid up"
+     ],
+     "late": [
+      "late autumn, the halls closing for winter"
+     ]
+    }
+   },
+   "tide": {}
+  }
+ }
+}

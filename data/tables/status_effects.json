@@ -1,0 +1,451 @@
+{
+ "_comment": "FB-34 status effects. Colors are RGB. Letters are the board/roster badges. kind: condition|buff|debuff|ongoing|concentration|mood. Durations parse via statusfx.parse_duration ('1 minute' = 10 rounds, 'until long rest', ...). stacking: refresh (same name: reset duration) | highest (same name from different sources do not combine: the longer/stronger one stays) | stack (counter, capped by max) | independent (each source separate) | ignore.",
+ "units": {
+  "round": 1,
+  "minute": 10,
+  "hour": 600,
+  "day": 14400
+ },
+ "disposition": {
+  "friendly": {
+   "ring": [
+    60,
+    190,
+    80
+   ],
+   "word": "green",
+   "mark": "+",
+   "label": "friendly (PC / party)"
+  },
+  "teammate": {
+   "ring": [
+    38,
+    166,
+    154
+   ],
+   "word": "teal",
+   "mark": "~",
+   "label": "NPC teammate (ally)"
+  },
+  "neutral": {
+   "ring": [
+    70,
+    130,
+    230
+   ],
+   "word": "blue",
+   "mark": "o",
+   "label": "neutral / captive / uncommitted"
+  },
+  "hostile": {
+   "ring": [
+    220,
+    50,
+    50
+   ],
+   "word": "red",
+   "mark": "x",
+   "label": "hostile"
+  },
+  "hidden_dash": {
+   "ring": [
+    255,
+    40,
+    200
+   ],
+   "word": "dashed magenta",
+   "mark": "-"
+  }
+ },
+ "badge_colors": {
+  "condition": [
+   250,
+   220,
+   60
+  ],
+  "debuff": [
+   235,
+   90,
+   60
+  ],
+  "buff": [
+   80,
+   200,
+   120
+  ],
+  "ongoing": [
+   240,
+   140,
+   30
+  ],
+  "concentration": [
+   90,
+   150,
+   255
+  ],
+  "mood": [
+   200,
+   100,
+   220
+  ]
+ },
+ "mood_bands": {
+  "PANIC": "Pn",
+  "COWARD": "Cw",
+  "WARY": "Wy",
+  "STEADY": "St",
+  "AGGRESSIVE": "Ag",
+  "FANATIC": "Fa"
+ },
+ "mood_note": "Engine mood bands (mood.py c['mood']['current']) show as a purple badge on hostile creatures in the DM view only. Abuse stage (abuse.py) is read from c['abuse']['stage'] when present, DM view only.",
+ "conditions": {
+  "blinded": {
+   "letter": "B",
+   "name": "Blinded",
+   "summary": "Can't see; auto-fails sight checks; attacks vs it have Advantage, its attacks Disadvantage.",
+   "kind": "condition"
+  },
+  "charmed": {
+   "letter": "Ch",
+   "name": "Charmed",
+   "summary": "Can't attack the charmer or target it with harmful effects; charmer has Advantage on social checks.",
+   "kind": "condition"
+  },
+  "deafened": {
+   "letter": "D",
+   "name": "Deafened",
+   "summary": "Can't hear; auto-fails hearing checks.",
+   "kind": "condition"
+  },
+  "exhaustion": {
+   "letter": "X",
+   "name": "Exhaustion",
+   "summary": "2024: each level -2 to D20 Tests and -5 ft Speed; level 6 is death.",
+   "stacking": "stack",
+   "max": 6,
+   "kind": "condition"
+  },
+  "frightened": {
+   "letter": "F",
+   "name": "Frightened",
+   "summary": "Disadvantage on checks/attacks while the source is in sight; can't willingly move closer.",
+   "kind": "condition"
+  },
+  "grappled": {
+   "letter": "G",
+   "name": "Grappled",
+   "summary": "Speed 0; Disadvantage vs non-grappler; escape = Str (Athletics) or Dex (Acrobatics) check.",
+   "escape": {
+    "ability": "str",
+    "action": true
+   },
+   "kind": "condition"
+  },
+  "incapacitated": {
+   "letter": "In",
+   "name": "Incapacitated",
+   "summary": "No actions, Bonus Actions or Reactions; concentration breaks.",
+   "kind": "condition"
+  },
+  "invisible": {
+   "letter": "Iv",
+   "name": "Invisible",
+   "summary": "Unseen; Advantage on attacks, attacks vs it have Disadvantage.",
+   "hides": true,
+   "kind": "condition"
+  },
+  "paralyzed": {
+   "letter": "Pa",
+   "name": "Paralyzed",
+   "summary": "Incapacitated, Speed 0, auto-fail Str/Dex saves, attacks vs it have Advantage, 5 ft hits are crits.",
+   "kind": "condition"
+  },
+  "petrified": {
+   "letter": "Pt",
+   "name": "Petrified",
+   "summary": "Turned to stone: Incapacitated, Speed 0, resistance to all damage, immune to poison/disease.",
+   "kind": "condition"
+  },
+  "poisoned": {
+   "letter": "P",
+   "name": "Poisoned",
+   "summary": "Disadvantage on attack rolls and ability checks.",
+   "kind": "condition"
+  },
+  "prone": {
+   "letter": "Pr",
+   "name": "Prone",
+   "summary": "Crawl or stand (half Speed); Disadvantage on attacks; melee vs it has Advantage, ranged Disadvantage.",
+   "kind": "condition"
+  },
+  "restrained": {
+   "letter": "Rs",
+   "name": "Restrained",
+   "summary": "Speed 0; attacks vs it Advantage, its attacks Disadvantage; Disadvantage on Dex saves.",
+   "escape": {
+    "ability": "str",
+    "action": true
+   },
+   "kind": "condition"
+  },
+  "stunned": {
+   "letter": "St",
+   "name": "Stunned",
+   "summary": "Incapacitated, can't move, auto-fail Str/Dex saves, attacks vs it have Advantage.",
+   "kind": "condition"
+  },
+  "unconscious": {
+   "letter": "Un",
+   "name": "Unconscious",
+   "summary": "Incapacitated, Prone, Speed 0, unaware; auto-fail Str/Dex saves; 5 ft hits are crits.",
+   "kind": "condition"
+  }
+ },
+ "effects": {
+  "rage": {
+   "letter": "R",
+   "name": "Raging",
+   "kind": "buff",
+   "summary": "Barbarian Rage: B/P/S resistance, +damage, Advantage on Str checks/saves. Ends if no attack made or damage taken since last turn (2014) / extended by attacking (2024).",
+   "duration": "1 minute",
+   "stacking": "refresh",
+   "engine_native": "rage"
+  },
+  "bless": {
+   "letter": "Bs",
+   "name": "Blessed",
+   "kind": "buff",
+   "summary": "+1d4 to attack rolls and saving throws.",
+   "duration": "1 minute",
+   "concentration": true,
+   "stacking": "highest",
+   "engine_native": "effects.bless"
+  },
+  "bane": {
+   "letter": "Bn",
+   "name": "Baned",
+   "kind": "debuff",
+   "summary": "-1d4 to attack rolls and saving throws.",
+   "duration": "1 minute",
+   "concentration": true,
+   "stacking": "highest"
+  },
+  "hunters_mark": {
+   "letter": "HM",
+   "name": "Hunter's Mark",
+   "kind": "debuff",
+   "summary": "Marked: +1d6 force on weapon hits from the ranger; ranger tracks it with Advantage.",
+   "duration": "1 hour",
+   "concentration": true,
+   "stacking": "independent",
+   "engine_native": "hunters_mark"
+  },
+  "hex": {
+   "letter": "Hx",
+   "name": "Hexed",
+   "kind": "debuff",
+   "summary": "Warlock's +1d6 necrotic per hit; Disadvantage on checks with the chosen ability.",
+   "duration": "1 hour",
+   "concentration": true,
+   "stacking": "independent"
+  },
+  "haste": {
+   "letter": "Hs",
+   "name": "Hasted",
+   "kind": "buff",
+   "summary": "Speed doubled, +2 AC, Advantage on Dex saves, one extra limited action. When it ends: Incapacitated and Speed 0 until the end of its next turn.",
+   "duration": "1 minute",
+   "concentration": true,
+   "stacking": "highest"
+  },
+  "slow": {
+   "letter": "Sl",
+   "name": "Slowed",
+   "kind": "debuff",
+   "summary": "Speed halved, -2 AC and Dex saves, no Reactions, one action or bonus action; WIS save at the end of each turn ends it.",
+   "duration": "1 minute",
+   "concentration": true,
+   "stacking": "highest",
+   "save_ends": {
+    "ability": "wis",
+    "when": "end"
+   }
+  },
+  "faerie_fire": {
+   "letter": "FF",
+   "name": "Outlined",
+   "kind": "debuff",
+   "summary": "Outlined in light: attacks vs it have Advantage; it can't benefit from Invisible; sheds dim light 10 ft.",
+   "duration": "1 minute",
+   "concentration": true,
+   "stacking": "highest",
+   "engine_native": "faerie_fire",
+   "reveals": true
+  },
+  "burning": {
+   "letter": "Bu",
+   "name": "Burning",
+   "kind": "ongoing",
+   "summary": "2024 Burning: 1d4 fire at the start of each of its turns. Ends: Action to drop Prone and roll, doused, or submerged.",
+   "duration": null,
+   "stacking": "refresh",
+   "tick": {
+    "when": "start",
+    "damage": "1d4",
+    "type": "fire"
+   },
+   "engine_native": "burning",
+   "extinguish": [
+    "action",
+    "water"
+   ]
+  },
+  "bleeding": {
+   "letter": "Bd",
+   "name": "Bleeding",
+   "kind": "ongoing",
+   "summary": "TABLE RULING: 1 damage per stack at the start of each of its turns until bound (Medicine DC 10 as an Action) or healed.",
+   "duration": null,
+   "stacking": "stack",
+   "max": 3,
+   "tick": {
+    "when": "start",
+    "damage": "1",
+    "type": "bleed",
+    "per_stack": true
+   },
+   "ruling": true,
+   "escape": {
+    "ability": "wis",
+    "skill": "medicine",
+    "dc": 10,
+    "action": true
+   }
+  },
+  "cold": {
+   "letter": "Co",
+   "name": "Chilled",
+   "kind": "ongoing",
+   "summary": "TABLE RULING: extreme cold / frigid water: Con save at the end of each hour or round (DC 10) or gain 1 Exhaustion.",
+   "duration": null,
+   "stacking": "refresh",
+   "tick": {
+    "when": "end",
+    "save": {
+     "ability": "con",
+     "dc": 10
+    },
+    "fail_status": "exhaustion"
+   },
+   "ruling": true
+  },
+  "drowning": {
+   "letter": "Dr",
+   "name": "Drowning",
+   "kind": "ongoing",
+   "summary": "Out of breath: gains 1 Exhaustion at the end of each of its turns until it can breathe (SRD Suffocation).",
+   "duration": null,
+   "stacking": "refresh",
+   "tick": {
+    "when": "end",
+    "fail_status": "exhaustion",
+    "no_save": true
+   }
+  },
+  "silenced": {
+   "letter": "Si",
+   "name": "Silenced",
+   "kind": "debuff",
+   "summary": "Can't speak or cast spells with a Verbal component; immune to thunder.",
+   "duration": null,
+   "stacking": "refresh"
+  },
+  "shielded": {
+   "letter": "Sh",
+   "name": "Shield",
+   "kind": "buff",
+   "summary": "+5 AC until the start of its next turn; Magic Missile immunity.",
+   "duration": "1 round",
+   "stacking": "refresh",
+   "ends": "start_of_turn"
+  },
+  "mage_armor": {
+   "letter": "MA",
+   "name": "Mage Armor",
+   "kind": "buff",
+   "summary": "Base AC 13 + Dex.",
+   "duration": "8 hours",
+   "stacking": "refresh"
+  },
+  "water_breathing": {
+   "letter": "Wb",
+   "name": "Water Breathing",
+   "kind": "buff",
+   "summary": "Can breathe underwater.",
+   "duration": "24 hours",
+   "stacking": "refresh"
+  },
+  "ray_of_frost": {
+   "letter": "Fr",
+   "name": "Frosted",
+   "kind": "debuff",
+   "summary": "Speed reduced by 10 ft until the start of the caster's next turn.",
+   "duration": "1 round",
+   "stacking": "highest",
+   "mech": {
+    "speed_penalty": 10
+   },
+   "ends": "round"
+  },
+  "booming_blade": {
+   "letter": "BB",
+   "name": "Sheathed in thunder",
+   "kind": "debuff",
+   "summary": "If it willingly moves 5+ ft before the start of the caster's next turn it takes thunder damage and the effect ends.",
+   "duration": "1 round",
+   "stacking": "refresh",
+   "ends": "round",
+   "trigger": "on_move",
+   "on_move": {
+    "damage": "1d8",
+    "type": "thunder"
+   }
+  },
+  "tentacle_slowed": {
+   "letter": "Te",
+   "name": "Tentacle-slowed",
+   "kind": "debuff",
+   "summary": "Speed reduced by 10 ft until the start of the caster's next turn.",
+   "duration": "1 round",
+   "stacking": "highest",
+   "mech": {
+    "speed_penalty": 10
+   },
+   "ends": "round"
+  },
+  "sanctuary": {
+   "letter": "Sa",
+   "name": "Sanctuary",
+   "kind": "buff",
+   "summary": "Attackers must save before targeting it.",
+   "duration": "1 minute",
+   "stacking": "refresh"
+  },
+  "concentrating": {
+   "letter": "C",
+   "name": "Concentrating",
+   "kind": "concentration",
+   "summary": "Concentrating on a spell: damage forces a Con save (DC 10 or half the damage); Incapacitated or dead ends it.",
+   "duration": null,
+   "stacking": "refresh",
+   "engine_native": "concentrating"
+  },
+  "hidden": {
+   "letter": "Hi",
+   "name": "Hidden",
+   "kind": "condition",
+   "summary": "Not seen by the opposing side.",
+   "engine_native": "hidden"
+  }
+ }
+}

@@ -1,0 +1,578 @@
+{
+ "_comment": "BOUNTY SYSTEM generic tables (FB-139, Agent C). GENERIC on purpose: no canon from any live pack. A campaign opts in (pursuit_xp.enabled) and may add or replace any list under data/tables/bounty_tables.json campaigns.<scope id>, or in <scope dir>/bounty_tables.json (same shape). Names, places and creatures here are filler; the DM relabels. Difficulty tiers map to CR bands (fractions of the effective party level, capped at 1.5x as budget.cr_cap) and to the encounter budget (budget.party_budget, with the FB-137 difficulty_scaling level offset when the campaign has it).",
+ "tiers": [
+  "trivial",
+  "low",
+  "moderate",
+  "high",
+  "deadly"
+ ],
+ "tier_defs": {
+  "trivial": {
+   "dist": [
+    "here",
+    "near"
+   ],
+   "cr_frac": [
+    0.0,
+    0.25
+   ],
+   "budget_band": "low",
+   "budget_mult": 0.4,
+   "pursuit_tier": "micro",
+   "gp_mult": 0.02,
+   "risk": "low",
+   "clues": 1,
+   "dc": 8,
+   "days": [
+    2,
+    4
+   ]
+  },
+  "low": {
+   "dist": [
+    "here",
+    "near",
+    "far"
+   ],
+   "cr_frac": [
+    0.25,
+    0.5
+   ],
+   "budget_band": "low",
+   "budget_mult": 1.0,
+   "pursuit_tier": "minor",
+   "gp_mult": 0.06,
+   "risk": "low",
+   "clues": 2,
+   "dc": 10,
+   "days": [
+    3,
+    6
+   ]
+  },
+  "moderate": {
+   "dist": [
+    "near",
+    "far",
+    "remote"
+   ],
+   "cr_frac": [
+    0.5,
+    0.85
+   ],
+   "budget_band": "moderate",
+   "budget_mult": 1.0,
+   "pursuit_tier": "standard",
+   "gp_mult": 0.15,
+   "risk": "moderate",
+   "clues": 3,
+   "dc": 12,
+   "days": [
+    4,
+    8
+   ]
+  },
+  "high": {
+   "dist": [
+    "far",
+    "remote"
+   ],
+   "cr_frac": [
+    0.85,
+    1.25
+   ],
+   "budget_band": "high",
+   "budget_mult": 1.0,
+   "pursuit_tier": "major",
+   "gp_mult": 0.35,
+   "risk": "high",
+   "clues": 3,
+   "dc": 14,
+   "days": [
+    5,
+    10
+   ]
+  },
+  "deadly": {
+   "dist": [
+    "far",
+    "remote"
+   ],
+   "cr_frac": [
+    1.25,
+    1.5
+   ],
+   "budget_band": "high",
+   "budget_mult": 1.4,
+   "pursuit_tier": "milestone",
+   "gp_mult": 0.9,
+   "risk": "extreme",
+   "clues": 4,
+   "dc": 16,
+   "days": [
+    7,
+    14
+   ]
+  }
+ },
+ "town_sizes": {
+  "hamlet": {
+   "offers": [
+    1,
+    2
+   ],
+   "weights": {
+    "trivial": 45,
+    "low": 40,
+    "moderate": 15,
+    "high": 0,
+    "deadly": 0
+   }
+  },
+  "village": {
+   "offers": [
+    2,
+    3
+   ],
+   "weights": {
+    "trivial": 30,
+    "low": 40,
+    "moderate": 25,
+    "high": 5,
+    "deadly": 0
+   }
+  },
+  "town": {
+   "offers": [
+    2,
+    4
+   ],
+   "weights": {
+    "trivial": 15,
+    "low": 30,
+    "moderate": 30,
+    "high": 20,
+    "deadly": 5
+   }
+  },
+  "city": {
+   "offers": [
+    3,
+    4
+   ],
+   "weights": {
+    "trivial": 10,
+    "low": 25,
+    "moderate": 30,
+    "high": 25,
+    "deadly": 10
+   }
+  },
+  "port": {
+   "offers": [
+    2,
+    4
+   ],
+   "weights": {
+    "trivial": 12,
+    "low": 28,
+    "moderate": 30,
+    "high": 22,
+    "deadly": 8
+   }
+  }
+ },
+ "refresh_days": 3,
+ "expiry_days": [
+  4,
+  10
+ ],
+ "pitchers": [
+  {
+   "role": "innkeeper",
+   "voice": "leans over the bar"
+  },
+  {
+   "role": "caravan master",
+   "voice": "keeps one eye on the road"
+  },
+  {
+   "role": "magistrate's clerk",
+   "voice": "slides a sheet across the desk"
+  },
+  {
+   "role": "ferryman",
+   "voice": "talks while he poles"
+  },
+  {
+   "role": "widow at the market",
+   "voice": "speaks low"
+  },
+  {
+   "role": "village priest",
+   "voice": "folds his hands"
+  },
+  {
+   "role": "guard sergeant",
+   "voice": "does not look up from the ledger"
+  },
+  {
+   "role": "merchant",
+   "voice": "counts coins as she talks"
+  },
+  {
+   "role": "farmer",
+   "voice": "turns his hat in his hands"
+  },
+  {
+   "role": "harbor clerk",
+   "voice": "taps the posted notice"
+  },
+  {
+   "role": "tinker",
+   "voice": "mutters over a kettle"
+  },
+  {
+   "role": "retired soldier",
+   "voice": "rubs an old scar"
+  }
+ ],
+ "names": [
+  "Odo",
+  "Maren",
+  "Tavish",
+  "Ilse",
+  "Sample Barbarian",
+  "a scout",
+  "Corin",
+  "Wynn",
+  "Edda",
+  "Rolf",
+  "Sabine",
+  "Joss",
+  "Brenna",
+  "the hand",
+  "Anselm",
+  "Tilda"
+ ],
+ "targets": {
+  "trivial": [
+   {
+    "label": "a pickpocket who has been working the market",
+    "kind": "humanoid"
+   },
+   {
+    "label": "a poacher setting snares on the lord's land",
+    "kind": "humanoid"
+   },
+   {
+    "label": "a feral dog pack at the edge of town",
+    "kind": "beast"
+   },
+   {
+    "label": "a petty smuggler dodging the toll",
+    "kind": "humanoid"
+   }
+  ],
+  "low": [
+   {
+    "label": "a highwayman who robs the east road",
+    "kind": "humanoid"
+   },
+   {
+    "label": "a cattle thief and his two cousins",
+    "kind": "humanoid"
+   },
+   {
+    "label": "a hedge-witch who sours the wells",
+    "kind": "humanoid"
+   },
+   {
+    "label": "a giant boar that has taken the lower fields",
+    "kind": "beast"
+   }
+  ],
+  "moderate": [
+   {
+    "label": "the captain of a river-cutthroat band",
+    "kind": "humanoid"
+   },
+   {
+    "label": "an ogre that has taken a bridge",
+    "kind": "giant"
+   },
+   {
+    "label": "a necromancer's apprentice robbing graves",
+    "kind": "humanoid"
+   },
+   {
+    "label": "a smuggling ring run out of an old mill",
+    "kind": "humanoid"
+   }
+  ],
+  "high": [
+   {
+    "label": "a warband chief with a price on his head",
+    "kind": "humanoid"
+   },
+   {
+    "label": "a wyvern that has been taking livestock and drovers",
+    "kind": "dragon"
+   },
+   {
+    "label": "a disgraced knight and his sworn company",
+    "kind": "humanoid"
+   },
+   {
+    "label": "a coven of hags in the marsh",
+    "kind": "fey"
+   }
+  ],
+  "deadly": [
+   {
+    "label": "a young dragon that has claimed a valley",
+    "kind": "dragon"
+   },
+   {
+    "label": "a vampire lord with a retinue",
+    "kind": "undead"
+   },
+   {
+    "label": "a hill giant jarl and his raiders",
+    "kind": "giant"
+   },
+   {
+    "label": "a famed assassin who has never been caught",
+    "kind": "humanoid"
+   }
+  ]
+ },
+ "locations": [
+  {
+   "label": "just outside town",
+   "distance": "here"
+  },
+  {
+   "label": "an abandoned mill a short walk away",
+   "distance": "near"
+  },
+  {
+   "label": "the old quarry up the valley",
+   "distance": "near"
+  },
+  {
+   "label": "a ruined waystation a day out on the road",
+   "distance": "far"
+  },
+  {
+   "label": "the marsh beyond the second ford",
+   "distance": "far"
+  },
+  {
+   "label": "a hill-fort two or three days out",
+   "distance": "remote"
+  },
+  {
+   "label": "the far side of the pass",
+   "distance": "remote"
+  }
+ ],
+ "pitch": {
+  "trivial": [
+   "It's a small thing, and I'd rather pay someone than bother the watch.",
+   "Nobody is losing sleep over this one."
+  ],
+  "low": [
+   "It needs a bit of care, but nothing a steady hand can't manage.",
+   "I'd not send a child, but you look capable."
+  ],
+  "moderate": [
+   "Don't go in thinking it's easy. Folk who tried alone came back bruised, or didn't.",
+   "It's a proper job, and I'll pay for a proper job."
+  ],
+  "high": [
+   "I'll be plain with you: this is dangerous, and that's why the purse is heavy. Plenty have turned it down.",
+   "People who went after this one did not all come back. I would sooner you knew that now."
+  ],
+  "deadly": [
+   "Everyone who knows anything tells me to leave it be. I won't think less of you if you do.",
+   "I can't pretend this is anything but a death sentence for the unprepared. The purse is large because nobody sane takes it."
+  ]
+ },
+ "rumors": {
+  "trivial": [
+   "Folk say it's more nuisance than menace."
+  ],
+  "low": [
+   "They say the trail is easy to find but the hideout is not."
+  ],
+  "moderate": [
+   "The locals say there is more than one of them, and they know the ground.",
+   "Word is the watch has tried twice and gave up."
+  ],
+  "high": [
+   "Travelers talk about it in lowered voices.",
+   "They say it has the measure of anyone who comes up the road in daylight."
+  ],
+  "deadly": [
+   "They say the last bounty hunters were never found, only their gear.",
+   "Even the old soldiers cross the road to avoid the place."
+  ]
+ },
+ "caveats": {
+  "any": [
+   {
+    "text": "They have friends in town who will warn them.",
+    "dm": "an informant in town sends warning at the first public move"
+   },
+   {
+    "text": "They move at night.",
+    "dm": "the target is most active after dark"
+   }
+  ],
+  "moderate": [
+   {
+    "text": "There are hired hands around them.",
+    "dm": "add 2-4 minions drawn from the low band"
+   },
+   {
+    "text": "They know every path out of there.",
+    "dm": "an escape route exists; a poorly planned approach lets the target flee"
+   }
+  ],
+  "high": [
+   {
+    "text": "They are never alone.",
+    "dm": "a retinue of moderate-band minions"
+   },
+   {
+    "text": "The place is trapped and watched.",
+    "dm": "terrain hazards and a lookout; surprise needs a plan"
+   }
+  ],
+  "deadly": [
+   {
+    "text": "It cannot be taken in a straight fight by anyone I have met.",
+    "dm": "hardness comes from terrain, retinue and phases; offer parley, ambush or a clever method"
+   },
+   {
+    "text": "It always has a way out.",
+    "dm": "a prepared escape; cutting it off is part of the job"
+   }
+  ]
+ },
+ "clues": [
+  {
+   "kind": "witness",
+   "where": "someone who lives near the trouble",
+   "skill": "persuasion",
+   "text": "A neighbor remembers when the trouble comes and goes.",
+   "reveals": "habit"
+  },
+  {
+   "kind": "tracks",
+   "where": "the edge of the area",
+   "skill": "survival",
+   "text": "Tracks and signs leave a trail toward {location}.",
+   "reveals": "location"
+  },
+  {
+   "kind": "paper",
+   "where": "the pitcher's records or the posted notice",
+   "skill": "investigation",
+   "text": "The old complaints list the same few details, and the dates fall in a pattern.",
+   "reveals": "pattern"
+  },
+  {
+   "kind": "tell",
+   "where": "a talkative regular at the inn",
+   "skill": "insight",
+   "text": "Someone knows more than they say about {target_short}, and is scared to say it.",
+   "reveals": "ally"
+  },
+  {
+   "kind": "scene",
+   "where": "the last place it struck",
+   "skill": "perception",
+   "text": "The scene shows how it was done and what it left behind.",
+   "reveals": "method"
+  },
+  {
+   "kind": "lore",
+   "where": "someone who knows the old stories",
+   "skill": "history",
+   "text": "An old account tells how folk once dealt with the like of {target_short}.",
+   "reveals": "weakness"
+  }
+ ],
+ "turnin": [
+  "The pitcher counts out the coin and asks for a word of how it went.",
+  "The reward is paid at the posted rate, with thanks."
+ ],
+ "campaigns": {
+  "demo_harbor": {
+   "_comment": "Optional, TAGGED hook (design note): Wreckers' Shoal kept as a bounty/salvage location. It is authored elsewhere in the primary pack (see timeline.json); this seed deliberately says nothing about that role and must not contradict it: only wreck-strewn shoals, dock rumor, wreckers, missing ships, salvage. Offered ONLY after the name has been spoken in play (`bounty spoken \"Wreckers' Shoal\"`).",
+   "extra_locations": [
+    {
+     "label": "the shoals off Wreckers' Shoal",
+     "distance": "remote",
+     "tag": "optional_hook",
+     "requires_spoken": "Wreckers' Shoal",
+     "tiers": [
+      "low",
+      "moderate",
+      "high"
+     ],
+     "rumor": "Dockside talk says the shoals off Wreckers' Shoal are strewn with broken hulls, that ships bound that way go missing, and that someone is making a living from what washes up."
+    }
+   ],
+   "extra_targets": {
+    "low": [
+     {
+      "label": "a salvage crew stripping wrecks that are not theirs",
+      "kind": "humanoid",
+      "tag": "optional_hook",
+      "only_at": "Wreckers' Shoal"
+     }
+    ],
+    "moderate": [
+     {
+      "label": "wreckers who show false lights over the shoals",
+      "kind": "humanoid",
+      "tag": "optional_hook",
+      "only_at": "Wreckers' Shoal"
+     },
+     {
+      "label": "a missing salvage ship's quarrelling survivors",
+      "kind": "humanoid",
+      "tag": "optional_hook",
+      "only_at": "Wreckers' Shoal"
+     }
+    ],
+    "high": [
+     {
+      "label": "the wrecker captain who has taken a dozen ships off the shoals",
+      "kind": "humanoid",
+      "tag": "optional_hook",
+      "only_at": "Wreckers' Shoal"
+     }
+    ]
+   },
+   "extra_pursuits": [
+    {
+     "title": "Find out who is wrecking ships on the shoals off Wreckers' Shoal",
+     "tier": "standard",
+     "tag": "optional_hook",
+     "requires_spoken": "Wreckers' Shoal"
+    },
+    {
+     "title": "Salvage cargo from the broken hulls on the shoals",
+     "tier": "minor",
+     "tag": "optional_hook",
+     "requires_spoken": "Wreckers' Shoal"
+    }
+   ]
+  }
+ }
+}

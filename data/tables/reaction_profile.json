@@ -1,0 +1,117 @@
+{
+ "_comment": "FB-135 PER-PERSON REACTION PROFILE. Five 1-10 traits, derived deterministically (seeded on the person's id) from the template baseline, their abilities and a small jitter, so every guard and every deckhand is different. Used by the security ladder (who attacks, flees, takes a bribe) and by crowds. EDITABLE. Reference: DMG NPC attitudes/personality traits, BG3 per-NPC reactions (one NPC arrests where another attacks).",
+ "traits": {
+  "courage": "stands and acts instead of fleeing",
+  "temper": "quick to violence",
+  "duty": "enforces the rules and the owner's wishes",
+  "greed": "open to a bribe",
+  "nosy": "notices and reports things"
+ },
+ "template_base": {
+  "guard": {
+   "courage": 7,
+   "temper": 5,
+   "duty": 7,
+   "greed": 4,
+   "nosy": 6
+  },
+  "knight": {
+   "courage": 8,
+   "temper": 5,
+   "duty": 9,
+   "greed": 2,
+   "nosy": 6
+  },
+  "veteran": {
+   "courage": 8,
+   "temper": 6,
+   "duty": 6,
+   "greed": 4,
+   "nosy": 5
+  },
+  "soldier": {
+   "courage": 7,
+   "temper": 5,
+   "duty": 7,
+   "greed": 4,
+   "nosy": 5
+  },
+  "scout": {
+   "courage": 6,
+   "temper": 4,
+   "duty": 5,
+   "greed": 5,
+   "nosy": 8
+  },
+  "commoner": {
+   "courage": 3,
+   "temper": 3,
+   "duty": 3,
+   "greed": 5,
+   "nosy": 5
+  },
+  "noble": {
+   "courage": 4,
+   "temper": 5,
+   "duty": 5,
+   "greed": 6,
+   "nosy": 5
+  },
+  "bandit": {
+   "courage": 5,
+   "temper": 7,
+   "duty": 2,
+   "greed": 8,
+   "nosy": 4
+  },
+  "priest": {
+   "courage": 5,
+   "temper": 2,
+   "duty": 8,
+   "greed": 2,
+   "nosy": 6
+  },
+  "default": {
+   "courage": 5,
+   "temper": 4,
+   "duty": 4,
+   "greed": 5,
+   "nosy": 5
+  }
+ },
+ "ability_adjust": {
+  "courage": {
+   "con": 0.5,
+   "wis": 0.5
+  },
+  "temper": {
+   "int": -0.5,
+   "cha": -0.25
+  },
+  "nosy": {
+   "wis": 1.0
+  },
+  "greed": {
+   "cha": 0.25
+  },
+  "duty": {
+   "wis": 0.5
+  }
+ },
+ "jitter": 2,
+ "rules": {
+  "attack_courage_high": {
+   "min": 8,
+   "mult": 1.25
+  },
+  "attack_courage_low": {
+   "max": 3,
+   "mult": 0.5
+  },
+  "temper_per_point_over_5": 0.02,
+  "low_courage_commoner_flees": 3,
+  "bribe_greed_min_commoner": 4,
+  "bribe_greed_min_authority": 8,
+  "bribe_authority_max_m": 2
+ }
+}

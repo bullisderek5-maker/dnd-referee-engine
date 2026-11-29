@@ -1,0 +1,12 @@
+{
+ "_comment": "FB-68 (the DM, 2026-11-03). One unifying currency standard. Every transaction maps to gold (gp), silver (sp) or copper (cp); characters/races/regions may use slang or local coin NAMES in speech, but each name must convert to gp/sp/cp. Gems, jewelry, treasure, junk, loot and rations are goods with convertible market values. STATUS: rule + starter map only; a convert/ledger module is NOT built yet (deferred, no background agents while the DM is on school work).",
+ "base": {"cp": 1, "sp": 10, "ep": 50, "gp": 100, "pp": 1000},
+ "unit": "copper pieces (cp)",
+ "slang_map_starter": {
+  "crown": "gp (campaign assumption 2026-11-03: the master's 'twenty crowns' = 20 gp, charged to the chest)",
+  "bit": "cp", "penny": "cp", "shilling": "sp", "silver": "sp", "gold": "gp", "sovereign": "gp"
+ },
+ "goods_rule": "Each good has a market value in cp/sp/gp (SRD equipment, trade goods and gem tables); selling junk/loot pays a fraction at market, buying costs full; rations are 5 sp/day (SRD) unless the local market table says otherwise.",
+ "regional": "Ports may use a local coin name and a local rate; always show the gp/sp/cp equivalent in the ledger.",
+ "todo": ["build currency.py: convert(name, qty) -> cp; regional rate table; goods table; ledger display", "audit existing packs/logs for non-standard money words (crowns, marks, coin) and map them"]
+}

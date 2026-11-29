@@ -1,0 +1,277 @@
+{
+ "_comment": "FB-64 FATIGUE AND COMFORT: engine mechanics (not campaign facts). Load = hours-awake equivalent. Stage = highest threshold at or below the EFFECTIVE LOAD (load + circadian dip + discomfort + drag - comfort - stimulants). The dip is therefore already inside the stage: 'disadvantage late in a dip' falls out of the numbers. Every number here is tunable; tests check structure only.",
+ "model": {
+  "awake_rate": 1.0,
+  "sleep_rate": 2.0,
+  "rest_kind_mult": 0.4,
+  "trance": {
+   "species": [
+    "elf",
+    "sea elf",
+    "high elf",
+    "wood elf",
+    "drow",
+    "eladrin",
+    "half-elf"
+   ],
+   "boost_hours": 4,
+   "boost_mult": 2.0,
+   "note": "SRD 5.2.1 Elf Trance: a Long Rest in 4 hours of meditation, awake. 2014 identical. Modelled as the first 4 hours of a rest block recovering at double rate."
+  },
+  "watch_bill": {
+   "awake_rate": 0.75,
+   "fragment_quality": 0.85,
+   "dip_cut_per_adapt": 0.5,
+   "note": "Sailors on rotating watches steal sleep off-watch (awake load grows slower) and their circadian dip is blunted by adaptation, but sleep is fragmentary (quality) so debt accumulates."
+  },
+  "align_penalty": 0.8,
+  "align_adapt_gain": 0.2,
+  "min_quality": 0.6,
+  "max_quality": 1.3,
+  "comfort_quality_step": 0.1,
+  "comfort_load_step": 1.5,
+  "min_all_hands_hours": 4,
+  "block_merge_gap_s": 60,
+  "debt_after_block_hours": 3,
+  "comfort_scale": 0.6
+ },
+ "circadian": {
+  "dip_amp": 6.0,
+  "dip_sigma_h": 2.2,
+  "post_midday_amp": 2.0,
+  "post_midday_sigma_h": 1.5,
+  "chronotypes": {
+   "lark": {
+    "trough": 2.5,
+    "midday": 13.0,
+    "window": [
+     21,
+     5
+    ],
+    "label": "lark: early to bed, early to rise"
+   },
+   "neutral": {
+    "trough": 4.0,
+    "midday": 14.0,
+    "window": [
+     23,
+     7
+    ],
+    "label": "neutral"
+   },
+   "owl": {
+    "trough": 6.0,
+    "midday": 15.0,
+    "window": [
+     1,
+     9
+    ],
+    "label": "owl: late to bed, late to rise"
+   },
+   "nocturnal": {
+    "trough": 13.0,
+    "midday": 21.0,
+    "window": [
+     8,
+     16
+    ],
+    "label": "nocturnal: active by night, sleeps by day"
+   },
+   "crepuscular": {
+    "trough": 6.0,
+    "midday": 15.0,
+    "window": [
+     1,
+     9
+    ],
+    "label": "crepuscular (dusk and dawn active), treated as owl for the dip"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "fresh",
+   "min": -99,
+   "label": "fresh",
+   "ex": 0
+  },
+  {
+   "id": "tired",
+   "min": 12,
+   "label": "tired",
+   "ex": 0
+  },
+  {
+   "id": "weary",
+   "min": 20,
+   "label": "weary",
+   "ex": 0
+  },
+  {
+   "id": "ragged",
+   "min": 28,
+   "label": "ragged",
+   "ex": 0
+  },
+  {
+   "id": "collapse",
+   "min": 36,
+   "label": "near-collapse",
+   "ex": 1
+  }
+ ],
+ "exhaustion": {
+  "first_at": 36,
+  "per_extra_hours": 8,
+  "cap": 3,
+  "note": "Only the severe end. Advisory: the DM applies the condition (2024: each level -2 to D20 Tests and -5 ft Speed; 2014: level 1 disadvantage on ability checks, 2 speed halved, 3 disadvantage on attacks and saves). A Long Rest removes 1 level (RAW)."
+ },
+ "mechanics": {
+  "fresh": {
+   "watch_skills": 0,
+   "passive_perception": 0,
+   "initiative": 0,
+   "concentration_dc": 0,
+   "watch_skills_disadvantage": false,
+   "push_dc": null,
+   "lapse_dc": null,
+   "text": "No effect."
+  },
+  "tired": {
+   "watch_skills": 0,
+   "passive_perception": 0,
+   "initiative": 0,
+   "concentration_dc": 0,
+   "watch_skills_disadvantage": false,
+   "push_dc": null,
+   "lapse_dc": null,
+   "text": "Tells only, no numbers. Mood leans a notch toward short."
+  },
+  "weary": {
+   "watch_skills": -2,
+   "passive_perception": -2,
+   "initiative": -2,
+   "concentration_dc": 2,
+   "watch_skills_disadvantage": false,
+   "push_dc": 10,
+   "lapse_dc": null,
+   "text": "-2 to watch skills (Perception, Investigation, Insight, Survival, helm and lookout work), passive Perception -2, initiative -2, concentration saves DC +2. Con save DC 10 to push on past a bad stretch."
+  },
+  "ragged": {
+   "watch_skills": 0,
+   "passive_perception": -5,
+   "initiative": -4,
+   "concentration_dc": 5,
+   "watch_skills_disadvantage": true,
+   "push_dc": 13,
+   "lapse_dc": 12,
+   "text": "Disadvantage on watch skills (passive Perception -5), initiative -4, concentration saves DC +5. Con save DC 13 to push on; DC 12 each hour of still or boring duty (helm, lookout, a quiet cabin) or a micro-lapse."
+  },
+  "collapse": {
+   "watch_skills": 0,
+   "passive_perception": -5,
+   "initiative": -4,
+   "concentration_dc": 5,
+   "watch_skills_disadvantage": true,
+   "push_dc": 16,
+   "lapse_dc": 15,
+   "text": "As ragged, plus Exhaustion level 1 (more per 8 extra hours, cap 3). Con save DC 16 to push on; DC 15 each hour not in danger or they fall asleep where they sit (woken normally)."
+  }
+ },
+ "push": {
+  "success_relief": 6.0,
+  "success_hours": 1,
+  "failure_drag": 2.0,
+  "failure_hours": 1,
+  "adapt_save_bonus_per_point": 2,
+  "danger_relief": 4.0,
+  "note": "A push is a Constitution save with the engine dice. Success: for the next hour the effective load is 6 lower (adrenaline, training). Failure: effective load +2 for an hour and a visible lapse. Natural 1: a micro-sleep (seconds to a minute) at the worst moment."
+ },
+ "stimulants": {
+  "tea": {
+   "label": "strong tea",
+   "relief": 2.0,
+   "hours": 3,
+   "crash": 1.0,
+   "crash_hours": 2,
+   "sleep_q": 1.0
+  },
+  "coffee": {
+   "label": "black coffee",
+   "relief": 3.0,
+   "hours": 4,
+   "crash": 2.0,
+   "crash_hours": 2,
+   "sleep_q": 0.9
+  },
+  "grog": {
+   "label": "grog",
+   "relief": 1.0,
+   "hours": 1,
+   "crash": 3.0,
+   "crash_hours": 4,
+   "sleep_q": 0.85,
+   "note": "Cheers the crew and flattens the sleep that follows."
+  },
+  "magic": {
+   "label": "magical vigour (DM adjudicates)",
+   "relief": 6.0,
+   "hours": 2,
+   "crash": 0.0,
+   "crash_hours": 0,
+   "sleep_q": 1.0
+  },
+  "adrenaline": {
+   "label": "danger",
+   "relief": 4.0,
+   "hours": 0.5,
+   "crash": 2.0,
+   "crash_hours": 1,
+   "sleep_q": 1.0
+  }
+ },
+ "voice": {
+  "min_stage_for_line": "tired",
+  "cooldown_hours": 3,
+  "reminder_stage_step": 1,
+  "note": "A companion mentions their own tiredness once per stage change, then not again for cooldown_hours."
+ },
+ "strip": {
+  "min_stage": "weary",
+  "pcs_min_stage": "tired",
+  "label": "fatigue"
+ },
+ "mood": {
+  "comfort_nudge_at": 2,
+  "fatigue_nudge_stage": "ragged",
+  "note": "Companion mood nudges are -1/0/+1 only, never a decision for the DM or his character."
+ },
+ "gradient": {
+  "_comment": "General environment-gradient rule (the DM 2026-11-03): in the natural environment, advantage (or a bonus) on Strength/Athletics/Stealth and Dexterity agility and mobility checks; the opposite end slowly induces disadvantage the longer they are away.",
+  "check_group": "Strength and Athletics, Stealth, Dexterity agility/mobility (Acrobatics, Sleight of Hand, initiative excluded)",
+  "comfort_to_checks": {
+   "3": "advantage",
+   "2": "+1",
+   "1": "",
+   "0": "",
+   "-1": "",
+   "-2": "-1",
+   "-3": "disadvantage"
+  },
+  "away_to_checks": [
+   {
+    "min_load": 1.0,
+    "checks": "-1"
+   },
+   {
+    "min_load": 3.0,
+    "checks": "-2"
+   },
+   {
+    "min_load": 6.0,
+    "checks": "disadvantage"
+   }
+  ],
+  "water_gallons_base": 1
+ }
+}

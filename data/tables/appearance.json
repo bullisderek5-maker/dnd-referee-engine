@@ -1,0 +1,21 @@
+{
+ "_comment": "EDITABLE APPEARANCE TABLES (v2.1). Used by npc-create / npc-hydrate / npc-from-combatant for T0 and T1 NPCs: drawn ONCE from a seeded roller, stored on the record, never re-rolled. Entries are [value, weight].",
+ "age_bands": [["young adult (about 20)", 3], ["adult (late 20s to 30s)", 5], ["middle-aged (40s)", 4], ["older (50s)", 2], ["elderly (60s or more)", 1]],
+ "age_years": {"young adult (about 20)": [18, 24], "adult (late 20s to 30s)": [25, 39], "middle-aged (40s)": [40, 49], "older (50s)": [50, 59], "elderly (60s or more)": [60, 78]},
+ "build": [["wiry", 3], ["lean", 3], ["average", 4], ["stocky", 3], ["broad-shouldered", 2], ["heavyset", 2], ["gangly", 1], ["short and sturdy", 2]],
+ "hair": {"color": [["black", 3], ["dark brown", 4], ["brown", 4], ["chestnut", 2], ["sandy", 2], ["red", 1], ["flaxen", 2], ["iron grey", 2], ["white", 1]],
+          "style": [["cropped close", 3], ["tied back", 4], ["in a single braid", 2], ["unkempt", 2], ["shaved at the sides", 1], ["worn long and loose", 2], ["bald", 1]]},
+ "skin": [["pale", 2], ["fair, wind-burned", 3], ["olive", 3], ["tan", 3], ["brown", 3], ["deep brown", 2], ["ruddy", 2], ["weathered and freckled", 2]],
+ "marks": [["none worth noting", 4], ["a healed scar across the brow", 2], ["a notched ear", 1], ["a crooked, once-broken nose", 2], ["a burn scar on one forearm", 1], ["missing the tip of a finger", 1], ["a faded tattoo on the wrist", 1],
+           ["pockmarked cheeks", 1], ["a milky left eye", 1], ["calloused, split knuckles", 2], ["a thin scar along the jaw", 2]],
+ "clothing": {"poor": [["patched wool and a frayed cloak", 3], ["mismatched hand-me-downs", 2], ["a sack-cloth tunic and rope belt", 2]],
+              "working": [["a stained leather jerkin and travel-worn boots", 3], ["plain wool and a cloak pinned at the shoulder", 3], ["a canvas coat dark with old rain", 2]],
+              "soldier": [["boiled leather, a dented cap and a dull badge", 3], ["a studded jack and a mismatched bracer", 3], ["a quilted gambeson with a torn tabard", 2]],
+              "religious": [["a plain robe with a worn holy symbol on a cord", 4], ["a hooded habit smudged with candle soot", 2]],
+              "noble": [["fine wool with silver clasps, slightly out of fashion", 3], ["a dyed doublet and good boots, mud to the ankle", 3]]},
+ "voice": [["a low, even rumble", 2], ["a thin, quick tenor", 2], ["a rasp, as if from old smoke", 2], ["soft and careful", 3], ["loud and flat, used to open air", 2], ["a lilting accent that drops word-endings", 2], ["clipped, with long pauses", 2]],
+ "mannerisms": [["taps two fingers when thinking", 2], ["avoids looking at the person speaking", 3], ["rubs the back of the neck", 2], ["glances at the nearest door", 3], ["speaks with hands folded", 2], ["chews the inside of a cheek", 2], ["touches a pouch or pocket when lying or worried", 1], ["clears the throat before every answer", 2], ["stares too steadily", 1]],
+ "template_clothing": {"commoner": "poor", "guard": "soldier", "scout": "working", "bandit": "poor", "priest": "religious", "noble": "noble", "mage_apprentice": "working", "veteran": "soldier", "thug": "poor",
+                        "spy": "working", "cultist": "religious", "acolyte": "religious", "knight": "soldier", "pirate": "working", "bandit_captain": "soldier", "guard_captain": "soldier"},
+ "gender": [["masculine", 4], ["feminine", 4], ["neutral", 1]]
+}

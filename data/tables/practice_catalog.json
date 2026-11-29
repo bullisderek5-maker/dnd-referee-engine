@@ -1,0 +1,444 @@
+{
+ "_comment": "Practice marks (per character). A mark is earned by a successful, risky use of a skill (see pxp_config practice). Thresholds: 8, 20, 40 marks unlock three SMALL perks (mostly once-per-rest conveniences, at most +1); 75 marks is the TOP step: a proficiency if the character lacks it, otherwise 'expertise-lite' (+1 flat on top of proficiency, never doubling it). The engine records unlocks and flags them for the DM; it never edits a character sheet. Perks are narrator-applied through --mod/rulings.",
+ "thresholds": [
+  8,
+  20,
+  40
+ ],
+ "top_threshold": 75,
+ "expertise_lite_bonus": 1,
+ "skills": {
+  "acrobatics": {
+   "ability": "DEX",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Sure Footing",
+     "text": "Sure Footing: once per long rest, shrug off one stumble or trip from rough ground (no fall prone)."
+    },
+    {
+     "marks": 20,
+     "name": "Tumbler",
+     "text": "Tumbler: moving through a threatened space with a Tumble costs 5 ft less movement."
+    },
+    {
+     "marks": 40,
+     "name": "Catlike",
+     "text": "Catlike: +1 to Acrobatics checks and halve falling damage from the first 20 ft."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "animal_handling": {
+   "ability": "WIS",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Calm Hands",
+     "text": "Calm Hands: once per day soothe one nervous mount or beast so it does not bolt."
+    },
+    {
+     "marks": 20,
+     "name": "Reads the Herd",
+     "text": "Reads the Herd: you can tell a beast's mood (hungry, afraid, protective) at a glance."
+    },
+    {
+     "marks": 40,
+     "name": "Trusted Whistle",
+     "text": "Trusted Whistle: a beast that knows you will respond to one simple command from farther away."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "arcana": {
+   "ability": "INT",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Margin Notes",
+     "text": "Margin Notes: once per long rest, identify the school of a magical effect you can see."
+    },
+    {
+     "marks": 20,
+     "name": "Quick Cross-Reference",
+     "text": "Quick Cross-Reference: study a magical item for 1 minute instead of 10 to learn its general nature."
+    },
+    {
+     "marks": 40,
+     "name": "Ward Sense",
+     "text": "Ward Sense: you notice a magical ward or glyph within 10 ft without searching."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "athletics": {
+   "ability": "STR",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Second Wind of Effort",
+     "text": "Second Wind of Effort: once per long rest, ignore the first point of exhaustion for a day."
+    },
+    {
+     "marks": 20,
+     "name": "Heavy Hauler",
+     "text": "Heavy Hauler: carry or drag 25 percent more."
+    },
+    {
+     "marks": 40,
+     "name": "Climber's Grip",
+     "text": "Climber's Grip: climbing costs no extra movement on rough surfaces."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "deception": {
+   "ability": "CHA",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Smooth Cover",
+     "text": "Smooth Cover: once per day, a minor lie you tell gets the benefit of the doubt for a minute."
+    },
+    {
+     "marks": 20,
+     "name": "Face of Calm",
+     "text": "Face of Calm: your tells are harder to read (opposed Insight has -1)."
+    },
+    {
+     "marks": 40,
+     "name": "Two Stories",
+     "text": "Two Stories: you can keep a false story consistent across several people without a check."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "history": {
+   "ability": "INT",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Dusty Memory",
+     "text": "Dusty Memory: once per long rest, recall one useful fact about a place or family you pass."
+    },
+    {
+     "marks": 20,
+     "name": "Context",
+     "text": "Context: old inscriptions and heraldry give up their era and author at a glance."
+    },
+    {
+     "marks": 40,
+     "name": "Thread of the Past",
+     "text": "Thread of the Past: pointed questions to a local about their own past get a +1."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "insight": {
+   "ability": "WIS",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "First Impression",
+     "text": "First Impression: once per scene, learn whether a speaker is stressed or at ease."
+    },
+    {
+     "marks": 20,
+     "name": "Noticing the Gap",
+     "text": "Noticing the Gap: you sense when a story has a missing piece (not what it is)."
+    },
+    {
+     "marks": 40,
+     "name": "Quiet Read",
+     "text": "Quiet Read: +1 to Insight, and a failed Insight never shows the speaker you were probing."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "intimidation": {
+   "ability": "CHA",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Steady Stare",
+     "text": "Steady Stare: once per day, hold a wavering crowd's attention for one round."
+    },
+    {
+     "marks": 20,
+     "name": "Weight of Presence",
+     "text": "Weight of Presence: unfriendly commoners will hear you out before drawing steel."
+    },
+    {
+     "marks": 40,
+     "name": "Hard Bargain",
+     "text": "Hard Bargain: +1 to Intimidation when you hold the stronger position."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "investigation": {
+   "ability": "INT",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Methodical",
+     "text": "Methodical: once per long rest, re-search a space you have already searched in half the time."
+    },
+    {
+     "marks": 20,
+     "name": "Pattern Eye",
+     "text": "Pattern Eye: two related clues you hold are always flagged to you as related."
+    },
+    {
+     "marks": 40,
+     "name": "Cold Trail",
+     "text": "Cold Trail: +1 to Investigation on a trail older than a day."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "medicine": {
+   "ability": "WIS",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Field Dressing",
+     "text": "Field Dressing: once per long rest, stabilize a dying creature as a free action when adjacent."
+    },
+    {
+     "marks": 20,
+     "name": "Diagnosis",
+     "text": "Diagnosis: tell poison, disease or wound type on a short look."
+    },
+    {
+     "marks": 40,
+     "name": "Steady Needle",
+     "text": "Steady Needle: a Healer's Kit use restores +2 HP to the patient."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "nature": {
+   "ability": "INT",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Forager's Eye",
+     "text": "Forager's Eye: once per day find a day of safe forage in wild country."
+    },
+    {
+     "marks": 20,
+     "name": "Weather Sense",
+     "text": "Weather Sense: predict the next 12 hours of weather outdoors."
+    },
+    {
+     "marks": 40,
+     "name": "Reads the Wild",
+     "text": "Reads the Wild: +1 to Nature, and you spot signs of dangerous flora and fauna first."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "perception": {
+   "ability": "WIS",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Alert Ear",
+     "text": "Alert Ear: once per long rest, notice an ambush or hidden watcher you would otherwise miss."
+    },
+    {
+     "marks": 20,
+     "name": "Wide Attention",
+     "text": "Wide Attention: no disadvantage on Perception from being distracted or in a crowd."
+    },
+    {
+     "marks": 40,
+     "name": "Sharp Senses",
+     "text": "Sharp Senses: +1 to passive Perception."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "performance": {
+   "ability": "CHA",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Hold the Room",
+     "text": "Hold the Room: once per day, a performance buys goodwill from a crowd for an hour."
+    },
+    {
+     "marks": 20,
+     "name": "Reading the Audience",
+     "text": "Reading the Audience: you know which bit is landing as you perform."
+    },
+    {
+     "marks": 40,
+     "name": "Memorable",
+     "text": "Memorable: strangers who saw you perform remember you kindly (a minor favor)."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "persuasion": {
+   "ability": "CHA",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Warm Opening",
+     "text": "Warm Opening: once per day, a first meeting starts one step friendlier."
+    },
+    {
+     "marks": 20,
+     "name": "Fair Dealer",
+     "text": "Fair Dealer: you can name a reasonable price for a favor and it will be heard."
+    },
+    {
+     "marks": 40,
+     "name": "Honest Voice",
+     "text": "Honest Voice: +1 to Persuasion when you have told the truth to this person before."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "religion": {
+   "ability": "INT",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Rite Memory",
+     "text": "Rite Memory: once per long rest, recall the proper form of a rite or taboo."
+    },
+    {
+     "marks": 20,
+     "name": "Symbol Reader",
+     "text": "Symbol Reader: holy and unholy symbols and vestments are placed by faith and rank."
+    },
+    {
+     "marks": 40,
+     "name": "Quiet Grace",
+     "text": "Quiet Grace: hosts of a faith you know treat you as a guest, not a stranger."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "sleight_of_hand": {
+   "ability": "DEX",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Light Touch",
+     "text": "Light Touch: once per day, palm or plant a small object during ordinary movement."
+    },
+    {
+     "marks": 20,
+     "name": "Busy Fingers",
+     "text": "Busy Fingers: picking a simple lock or knot takes half the time."
+    },
+    {
+     "marks": 40,
+     "name": "Deft",
+     "text": "Deft: +1 to Sleight of Hand."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "stealth": {
+   "ability": "DEX",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Soft Step",
+     "text": "Soft Step: once per long rest, a failed Stealth to move is treated as a bare success against one watcher."
+    },
+    {
+     "marks": 20,
+     "name": "Shadow Seam",
+     "text": "Shadow Seam: you find cover in rooms others think are open."
+    },
+    {
+     "marks": 40,
+     "name": "Quiet Pack",
+     "text": "Quiet Pack: you and your gear make no noise on easy ground."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  },
+  "survival": {
+   "ability": "WIS",
+   "perks": [
+    {
+     "marks": 8,
+     "name": "Camp Craft",
+     "text": "Camp Craft: once per day, find or make a shelter in an hour that grants comfort one step better."
+    },
+    {
+     "marks": 20,
+     "name": "Trail Memory",
+     "text": "Trail Memory: you cannot be lost in country you have already crossed once."
+    },
+    {
+     "marks": 40,
+     "name": "Tracker's Eye",
+     "text": "Tracker's Eye: +1 to Survival to follow tracks, and you read their age."
+    }
+   ],
+   "top": {
+    "marks": 75,
+    "grant": "proficiency, or expertise-lite (+1 flat) if already proficient"
+   }
+  }
+ }
+}

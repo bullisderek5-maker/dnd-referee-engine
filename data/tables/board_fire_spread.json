@@ -1,0 +1,10 @@
+{"_comment": "FB-29 fire. Spread is a CHEAP table: each round, for every flammable cell next to a burning cell, one d6; spread on >= threshold[flammability]. Burning damage numbers: 2024 Rules Glossary 'Burning' = 1d4 Fire at the start of each of its turns, ends if doused/submerged/suffocated, or as an action the burning creature drops Prone and rolls (extinguish). Open-flame cell damage (1d6, DC 12 Dex) is a table ruling.",
+ "threshold": {"high": 3, "normal": 5, "low": 6, "none": 99},
+ "wind_bonus": 1,
+ "burn_rounds": {"high": 2, "normal": 4, "low": 6},
+ "spread_neighbors": "orthogonal+diagonal",
+ "cell_damage": {"dice": "1d6", "type": "fire", "save_dc": 12, "ability": "dex", "catches_fire_on_fail": true},
+ "burning_creature": {"dice": "1d4", "type": "fire", "extinguish": "action: drop Prone and roll; or doused / submerged"},
+ "object_burn_dmg": "1d4",
+ "oil_spill": {"area": "3x3", "ignite_dmg": "2d6", "dc": 12, "ability": "dex"},
+ "smoke_on_burn": true}

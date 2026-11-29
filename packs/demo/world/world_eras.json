@@ -1,0 +1,6 @@
+{
+ "schema": "dnd-world-pack/1#world_eras",
+ "status": "empty",
+ "_comment": "Named ages/eras. Each: {id, name, span, summary}.",
+ "eras": []
+}

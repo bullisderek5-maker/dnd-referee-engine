@@ -1,0 +1,10 @@
+{
+ "schema": "dnd-world-pack/1#encounter_tables",
+ "status": "empty",
+ "level_band": [
+  1,
+  5
+ ],
+ "regions": [],
+ "tables": []
+}

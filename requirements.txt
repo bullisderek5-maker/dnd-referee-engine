@@ -1,0 +1,24 @@
+# The Referee Engine — dependencies
+#
+# CORE ENGINE: no third-party packages required. Pure Python 3.11 standard library.
+# (dice, combat, campaigns, the CLI, voice/language, affinity/companions — all stdlib.)
+#
+# OPTIONAL FEATURES: install these only if you want the feature. Every one of them is
+# imported lazily inside the specific feature that uses it; the core engine runs without them.
+
+# Board/map image rendering + PDF player boards (cli.py battle-board --png / --pdf):
+#   pillow>=10.0
+#   reportlab>=4.0
+
+# Map ingestion from a photo of a battlemap (cli.py map ...):
+#   numpy>=1.26
+#   opencv-python>=4.9
+#   scipy>=1.11
+
+# Importing a PC from a fillable PDF character sheet (cli.py pc-import --import-pdf):
+#   pypdf>=4.0
+
+# Google Drive player-board sync (cli.py drive-sync; OFF by default). Requires you to
+# supply your OWN Google credentials + a `google_auth.py` helper exposing get_credentials():
+#   google-api-python-client>=2.0
+#   google-auth>=2.0

@@ -1,0 +1,5088 @@
+{
+ "schema": 1,
+ "built": "2026-11-01",
+ "count": 146,
+ "verified": 132,
+ "moves": {
+  "attack": {
+   "id": "attack",
+   "name": "Attack",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Actions",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "attack",
+    "hit",
+    "swing",
+    "strike",
+    "stab",
+    "shoot",
+    "slash"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Attack",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 33
+   },
+   "verified": true
+  },
+  "dash": {
+   "id": "dash",
+   "name": "Dash",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Actions",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "dash",
+    "run",
+    "sprint"
+   ],
+   "engine": "dash",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Dash",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 568
+   },
+   "verified": true
+  },
+  "disengage": {
+   "id": "disengage",
+   "name": "Disengage",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Actions",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "disengage",
+    "retreat safely",
+    "back away"
+   ],
+   "engine": "disengage",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Disengage",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 577
+   },
+   "verified": true
+  },
+  "dodge": {
+   "id": "dodge",
+   "name": "Dodge",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Actions",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "dodge",
+    "defend",
+    "take cover"
+   ],
+   "engine": "dodge",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Dodge",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 410
+   },
+   "verified": true
+  },
+  "help": {
+   "id": "help",
+   "name": "Help",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Actions",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "help",
+    "assist",
+    "aid"
+   ],
+   "engine": "help",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Help",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 287
+   },
+   "verified": true
+  },
+  "hide": {
+   "id": "hide",
+   "name": "Hide",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Actions",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "dex",
+    "skill": "stealth"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "hide",
+    "duck behind"
+   ],
+   "engine": "hide",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Hide",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 284
+   },
+   "verified": true
+  },
+  "influence": {
+   "id": "influence",
+   "name": "Influence",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Actions",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "talk",
+    "convince",
+    "persuade"
+   ],
+   "engine": "influence",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Influence",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 347
+   },
+   "verified": true
+  },
+  "magic": {
+   "id": "magic",
+   "name": "Magic",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Actions",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "cast",
+    "spell"
+   ],
+   "engine": "magic",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Magic",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 31
+   },
+   "verified": true
+  },
+  "ready": {
+   "id": "ready",
+   "name": "Ready",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Actions",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "ready",
+    "wait for",
+    "hold my action"
+   ],
+   "engine": "ready",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Ready",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 465
+   },
+   "verified": true
+  },
+  "search": {
+   "id": "search",
+   "name": "Search",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Actions",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "search",
+    "look for",
+    "scan"
+   ],
+   "engine": "search",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Search",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 271
+   },
+   "verified": true
+  },
+  "study": {
+   "id": "study",
+   "name": "Study",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Actions",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "study",
+    "examine"
+   ],
+   "engine": "study",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Study",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 603
+   },
+   "verified": true
+  },
+  "utilize": {
+   "id": "utilize",
+   "name": "Utilize",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Actions",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "use",
+    "pull the lever",
+    "open"
+   ],
+   "engine": "utilize",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Utilize",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 606
+   },
+   "verified": true
+  },
+  "opportunity_attack": {
+   "id": "opportunity_attack",
+   "name": "Opportunity Attack",
+   "kind": "reaction",
+   "action_type": "Reaction",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Combat: Opportunity Attacks",
+   "trigger": "a creature you can see leaves your reach",
+   "range": null,
+   "roll": {
+    "type": "attack"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "opportunity_attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Making an Opportunity Attack",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 944
+   },
+   "verified": true
+  },
+  "grapple": {
+   "id": "grapple",
+   "name": "Grapple (Unarmed Strike)",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Rules Glossary: Unarmed Strike",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "save",
+    "who": "target",
+    "ability": "str|dex",
+    "dc": "8+str+pb"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [
+    "grappled"
+   ],
+   "prerequisites": null,
+   "keywords": [
+    "grapple",
+    "grab",
+    "seize",
+    "tackle",
+    "hold"
+   ],
+   "engine": "grapple",
+   "notes": "Replaces one attack of the Attack action. Target no more than one size larger; a free hand needed.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Grapple. The target must succeed on a Strength",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 12436
+   },
+   "verified": true
+  },
+  "shove": {
+   "id": "shove",
+   "name": "Shove (Unarmed Strike)",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Rules Glossary: Unarmed Strike",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "save",
+    "who": "target",
+    "ability": "str|dex",
+    "dc": "8+str+pb"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [
+    "prone"
+   ],
+   "prerequisites": null,
+   "keywords": [
+    "shove",
+    "push",
+    "knock down",
+    "trip",
+    "bull rush"
+   ],
+   "engine": "shove",
+   "notes": "Push 5 ft or Prone. Target no more than one size larger.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Shove. The target must succeed on a Strength or",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 12452
+   },
+   "verified": true
+  },
+  "unarmed_strike": {
+   "id": "unarmed_strike",
+   "name": "Unarmed Strike (damage)",
+   "kind": "attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Rules Glossary: Unarmed Strike",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str"
+   },
+   "damage": {
+    "dice": "1+str",
+    "type": "bludgeoning"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "punch",
+    "kick",
+    "headbutt"
+   ],
+   "engine": "unarmed",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Your bonus to the roll equals your Strength",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 12428
+   },
+   "verified": true
+  },
+  "escape_grapple": {
+   "id": "escape_grapple",
+   "name": "Escape a grapple",
+   "kind": "action",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Rules Glossary: Grappled",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "str|dex",
+    "skill": "athletics|acrobatics",
+    "dc": "escape DC"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "break free",
+    "escape the grapple",
+    "struggle free"
+   ],
+   "engine": "escape_grapple",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Ending a Grapple",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 11881
+   },
+   "verified": true
+  },
+  "stand_up": {
+   "id": "stand_up",
+   "name": "Stand up from Prone",
+   "kind": "movement",
+   "action_type": "Movement",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Conditions: Prone",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "stand up",
+    "get up"
+   ],
+   "engine": "stand_up",
+   "notes": "Costs half your Speed.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Prone",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 863
+   },
+   "verified": true
+  },
+  "two_weapon": {
+   "id": "two_weapon",
+   "name": "Light-weapon extra attack",
+   "kind": "attack",
+   "action_type": "Bonus Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Weapons: Light / Nick",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "two_weapon",
+   "notes": "2024: Light property bonus attack after attacking with a different Light weapon; no ability modifier on damage unless negative.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Nick",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5514
+   },
+   "verified": true
+  },
+  "death_save": {
+   "id": "death_save",
+   "name": "Death saving throw",
+   "kind": "save",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Damage and Healing",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "death_save",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Death Saving Throws",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1080
+   },
+   "verified": true
+  },
+  "short_rest": {
+   "id": "short_rest",
+   "name": "Short Rest",
+   "kind": "rest",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Rules Glossary",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "short rest"
+   ],
+   "engine": "short_rest",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Short Rest",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1027
+   },
+   "verified": true
+  },
+  "long_rest": {
+   "id": "long_rest",
+   "name": "Long Rest",
+   "kind": "rest",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Rules Glossary",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "long rest",
+    "sleep",
+    "camp for the night"
+   ],
+   "engine": "long_rest",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Long Rest",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 730
+   },
+   "verified": true
+  },
+  "fly": {
+   "id": "fly",
+   "name": "Fly (use your Fly Speed)",
+   "kind": "movement",
+   "action_type": "Movement",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Rules Glossary: Fly Speed",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "fly up",
+    "take flight",
+    "fly over",
+    "fly above"
+   ],
+   "engine": "fly",
+   "notes": "Move with --fly and --altitude; see Flying/Falling.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "A Fly Speed can be used to travel through the air",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 11891
+   },
+   "verified": true
+  },
+  "falling": {
+   "id": "falling",
+   "name": "Falling",
+   "kind": "hazard",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Rules Glossary: Falling",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": {
+    "dice": "1d6 per 10 ft (max 20d6)",
+    "type": "bludgeoning"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "fall",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "A creature that falls takes 1d6 Bludgeoning dam",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 11873
+   },
+   "verified": true
+  },
+  "flying": {
+   "id": "flying",
+   "name": "Flying (fall rule)",
+   "kind": "movement",
+   "action_type": "Movement",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Rules Glossary: Flying",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "fly_rules",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "you fall if you have the Incapacitated or Prone",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 11885
+   },
+   "verified": true
+  },
+  "large_space": {
+   "id": "large_space",
+   "name": "Creature size and space",
+   "kind": "rule",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Creature Size and Space",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "footprint",
+   "notes": "Large = 2x2 squares.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "10 by 10 feet",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 848
+   },
+   "verified": true
+  },
+  "athletics": {
+   "id": "athletics",
+   "name": "Athletics",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "str",
+    "skill": "athletics"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "climb",
+    "jump",
+    "swim",
+    "wrestle",
+    "lift",
+    "force the door",
+    "break down"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Athletics",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 354
+   },
+   "verified": true
+  },
+  "acrobatics": {
+   "id": "acrobatics",
+   "name": "Acrobatics",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "dex",
+    "skill": "acrobatics"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "tumble",
+    "balance",
+    "flip",
+    "flip over",
+    "somersault"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Acrobatics",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 354
+   },
+   "verified": true
+  },
+  "sleight_of_hand": {
+   "id": "sleight_of_hand",
+   "name": "Sleight of Hand",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "dex",
+    "skill": "sleight_of_hand"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "pick pocket",
+    "pickpocket",
+    "palm",
+    "swipe",
+    "lift the purse",
+    "steal from"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Sleight of Hand",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 535
+   },
+   "verified": true
+  },
+  "stealth": {
+   "id": "stealth",
+   "name": "Stealth",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "dex",
+    "skill": "stealth"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "sneak",
+    "creep",
+    "tiptoe",
+    "stay hidden",
+    "slip past"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Stealth",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 536
+   },
+   "verified": true
+  },
+  "arcana": {
+   "id": "arcana",
+   "name": "Arcana",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "int",
+    "skill": "arcana"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "magic lore",
+    "recognize the spell",
+    "identify the magic"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Arcana",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 522
+   },
+   "verified": true
+  },
+  "history": {
+   "id": "history",
+   "name": "History",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "int",
+    "skill": "history"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "recall history",
+    "remember the history",
+    "do i know about"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "History",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 525
+   },
+   "verified": true
+  },
+  "investigation": {
+   "id": "investigation",
+   "name": "Investigation",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "int",
+    "skill": "investigation"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "investigate",
+    "search for clues",
+    "look for traps",
+    "examine the",
+    "deduce",
+    "look for",
+    "search"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Investigation",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 528
+   },
+   "verified": true
+  },
+  "nature": {
+   "id": "nature",
+   "name": "Nature",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "int",
+    "skill": "nature"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "identify the plant",
+    "identify the animal",
+    "nature lore",
+    "weather sign"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Nature",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 530
+   },
+   "verified": true
+  },
+  "religion": {
+   "id": "religion",
+   "name": "Religion",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "int",
+    "skill": "religion"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "religious",
+    "holy symbol",
+    "recognize the god"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Religion",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 534
+   },
+   "verified": true
+  },
+  "animal_handling": {
+   "id": "animal_handling",
+   "name": "Animal Handling",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "wis",
+    "skill": "animal_handling"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "calm the",
+    "soothe the animal",
+    "tame",
+    "ride",
+    "handle the horse"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Animal Handling",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 521
+   },
+   "verified": true
+  },
+  "insight": {
+   "id": "insight",
+   "name": "Insight",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "wis",
+    "skill": "insight"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "read him",
+    "read her",
+    "is he lying",
+    "is she lying",
+    "sense motive",
+    "can i tell if"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Insight",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 526
+   },
+   "verified": true
+  },
+  "medicine": {
+   "id": "medicine",
+   "name": "Medicine",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "wis",
+    "skill": "medicine"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "stabilize",
+    "treat the wound",
+    "diagnose",
+    "first aid"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Medicine",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 529
+   },
+   "verified": true
+  },
+  "perception": {
+   "id": "perception",
+   "name": "Perception",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "wis",
+    "skill": "perception"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "listen",
+    "spot",
+    "notice",
+    "keep watch",
+    "keep an eye out",
+    "peek"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Perception",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 531
+   },
+   "verified": true
+  },
+  "survival": {
+   "id": "survival",
+   "name": "Survival",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "wis",
+    "skill": "survival"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "track",
+    "forage",
+    "navigate",
+    "follow the tracks"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Survival",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 537
+   },
+   "verified": true
+  },
+  "deception": {
+   "id": "deception",
+   "name": "Deception",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "cha",
+    "skill": "deception"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "lie",
+    "bluff",
+    "deceive",
+    "trick",
+    "con him",
+    "fib",
+    "disguise myself",
+    "pretend"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Deception",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 489
+   },
+   "verified": true
+  },
+  "intimidation": {
+   "id": "intimidation",
+   "name": "Intimidation",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "cha",
+    "skill": "intimidation"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "threaten",
+    "intimidate",
+    "scare",
+    "growl",
+    "menace",
+    "scowl",
+    "loom over",
+    "make him afraid",
+    "bully"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Intimidation",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 527
+   },
+   "verified": true
+  },
+  "performance": {
+   "id": "performance",
+   "name": "Performance",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "cha",
+    "skill": "performance"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "perform",
+    "sing",
+    "play the",
+    "dance",
+    "entertain",
+    "juggle",
+    "act out"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Performance",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 532
+   },
+   "verified": true
+  },
+  "persuasion": {
+   "id": "persuasion",
+   "name": "Persuasion",
+   "kind": "skill_check",
+   "action_type": "Out of combat",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Playing the Game: Ability checks / Skills",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "check",
+    "ability": "cha",
+    "skill": "persuasion"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "persuade",
+    "convince",
+    "talk him into",
+    "talk her into",
+    "negotiate",
+    "plead",
+    "reason with",
+    "charm",
+    "appeal to",
+    "barter",
+    "haggle"
+   ],
+   "engine": "skill_check",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Persuasion",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 490
+   },
+   "verified": true
+  },
+  "mastery_cleave": {
+   "id": "mastery_cleave",
+   "name": "Mastery: Cleave",
+   "kind": "weapon_mastery",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons: Mastery Properties",
+   "trigger": "attack with a weapon whose mastery you have unlocked",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "mastery_cleave",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "If you hit a creature with a melee attack roll using",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5497
+   },
+   "verified": true
+  },
+  "mastery_graze": {
+   "id": "mastery_graze",
+   "name": "Mastery: Graze",
+   "kind": "weapon_mastery",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons: Mastery Properties",
+   "trigger": "attack with a weapon whose mastery you have unlocked",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "mastery_graze",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "If your attack roll with this weapon misses a crea",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5507
+   },
+   "verified": true
+  },
+  "mastery_nick": {
+   "id": "mastery_nick",
+   "name": "Mastery: Nick",
+   "kind": "weapon_mastery",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons: Mastery Properties",
+   "trigger": "attack with a weapon whose mastery you have unlocked",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "two_weapon",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "When you make the extra attack of the Light prop",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5515
+   },
+   "verified": true
+  },
+  "mastery_push": {
+   "id": "mastery_push",
+   "name": "Mastery: Push",
+   "kind": "weapon_mastery",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons: Mastery Properties",
+   "trigger": "attack with a weapon whose mastery you have unlocked",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "mastery_push",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "you can push",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 2968
+   },
+   "verified": true
+  },
+  "mastery_sap": {
+   "id": "mastery_sap",
+   "name": "Mastery: Sap",
+   "kind": "weapon_mastery",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons: Mastery Properties",
+   "trigger": "attack with a weapon whose mastery you have unlocked",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "mastery_sap",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "has Disadvantage on its next attack roll",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5527
+   },
+   "verified": true
+  },
+  "mastery_slow": {
+   "id": "mastery_slow",
+   "name": "Mastery: Slow",
+   "kind": "weapon_mastery",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons: Mastery Properties",
+   "trigger": "attack with a weapon whose mastery you have unlocked",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "mastery_slow",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "you can reduce its Speed by 10 feet",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5532
+   },
+   "verified": true
+  },
+  "mastery_topple": {
+   "id": "mastery_topple",
+   "name": "Mastery: Topple",
+   "kind": "weapon_mastery",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons: Mastery Properties",
+   "trigger": "attack with a weapon whose mastery you have unlocked",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "mastery_topple",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "force",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 409
+   },
+   "verified": true
+  },
+  "mastery_vex": {
+   "id": "mastery_vex",
+   "name": "Mastery: Vex",
+   "kind": "weapon_mastery",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons: Mastery Properties",
+   "trigger": "attack with a weapon whose mastery you have unlocked",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "mastery_vex",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "next attack roll against that creature",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5549
+   },
+   "verified": true
+  },
+  "rage": {
+   "id": "rage",
+   "name": "Rage",
+   "kind": "class_feature",
+   "action_type": "Bonus Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Barbarian L1: Rage",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": {
+    "count": "rages",
+    "per": "long rest (1 back per short rest)"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [
+    "raging"
+   ],
+   "prerequisites": null,
+   "keywords": [
+    "rage",
+    "go berserk",
+    "fly into a rage",
+    "get angry"
+   ],
+   "engine": "rage",
+   "notes": "Resistance B/P/S; +Rage Damage on Strength attacks; Advantage on Str checks and saves; no spells, no Concentration; lasts to the end of your next turn, extend by attacking, forcing a save, or a Bonus Action; max 10 minutes.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Rage Damage",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1813
+   },
+   "verified": true
+  },
+  "rage_extend": {
+   "id": "rage_extend",
+   "name": "Extend Rage (Bonus Action)",
+   "kind": "class_feature",
+   "action_type": "Bonus Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Barbarian L1: Rage",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "rage_extend",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Take a Bonus Action to extend your Rage",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1831
+   },
+   "verified": true
+  },
+  "reckless_attack": {
+   "id": "reckless_attack",
+   "name": "Reckless Attack",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Barbarian L2",
+   "trigger": "your first attack roll on your turn",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "reckless",
+    "recklessly",
+    "all out",
+    "wild swing",
+    "throw caution"
+   ],
+   "engine": "reckless",
+   "notes": "Advantage on Strength attack rolls until the start of your next turn; attack rolls against you have Advantage during that time.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "You can throw aside all concern for defense to at",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1868
+   },
+   "verified": true
+  },
+  "danger_sense": {
+   "id": "danger_sense",
+   "name": "Danger Sense",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Barbarian L2",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "danger_sense",
+   "notes": "Advantage on Dexterity saves unless Incapacitated.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Danger Sense",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1786
+   },
+   "verified": true
+  },
+  "extra_attack": {
+   "id": "extra_attack",
+   "name": "Extra Attack",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Barbarian L5 / Class feature",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "extra_attack",
+   "notes": "The Attack action gives two attacks.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "You can attack twice instead of once",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1843
+   },
+   "verified": true
+  },
+  "fast_movement": {
+   "id": "fast_movement",
+   "name": "Fast Movement",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Barbarian L5",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "fast_movement",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Your speed increases by 10 feet while",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1847
+   },
+   "verified": true
+  },
+  "unarmored_defense_barb": {
+   "id": "unarmored_defense_barb",
+   "name": "Unarmored Defense (Barbarian)",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Barbarian L1",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "unarmored_defense",
+   "notes": "AC = 10 + DEX + CON while wearing no armor (a Shield is fine).",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Unarmored Defense",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1566
+   },
+   "verified": true
+  },
+  "weapon_mastery_barb": {
+   "id": "weapon_mastery_barb",
+   "name": "Weapon Mastery (Barbarian)",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Barbarian L1",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "weapon_mastery",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Weapon Mastery",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1785
+   },
+   "verified": true
+  },
+  "primal_knowledge": {
+   "id": "primal_knowledge",
+   "name": "Primal Knowledge",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Barbarian L3",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "primal_knowledge",
+   "notes": "While raging: Acrobatics, Intimidation, Perception, Stealth, Survival may be made as Strength checks.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Primal Knowledge",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1787
+   },
+   "verified": true
+  },
+  "giants_power": {
+   "id": "giants_power",
+   "name": "Giant's Power",
+   "kind": "subclass_feature",
+   "action_type": "Free",
+   "source": "Bigby Presents: Glory of the Giants (2023) via dnd5e.wikidot (secondary, legacy)",
+   "source_tier": "secondary",
+   "ref": "Glory of the Giants: Path of the Giant L3",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "Path of the Giant",
+   "keywords": [],
+   "engine": "giants_power",
+   "notes": "SECONDARY SOURCE: not the book. Verify against the printed rules.",
+   "verify": {
+    "lib": "sec_giant",
+    "phrase": "learn a cantrip of your choice",
+    "file": "house_rules/classes/barbarian_giant_LEGACY_secondary.txt",
+    "line": 10
+   },
+   "verified": false
+  },
+  "giants_havoc": {
+   "id": "giants_havoc",
+   "name": "Giant's Havoc (Giant Stature)",
+   "kind": "subclass_feature",
+   "action_type": "Free",
+   "source": "Bigby Presents: Glory of the Giants (2023) via dnd5e.wikidot (secondary, legacy)",
+   "source_tier": "secondary",
+   "ref": "Glory of the Giants: Path of the Giant L3",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [
+    "large"
+   ],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "giant_stature",
+   "notes": "While raging: Large, reach +5. the DM's standing ruling: 10-ft reach applies to all melee attacks and Opportunity Attacks; open air counts as room; held weapon grows. SECONDARY SOURCE: not the book. Verify against the printed rules.",
+   "verify": {
+    "lib": "sec_giant",
+    "phrase": "Your reach increases by 5 feet",
+    "file": "house_rules/classes/barbarian_giant_LEGACY_secondary.txt",
+    "line": 15
+   },
+   "verified": false
+  },
+  "crushing_throw": {
+   "id": "crushing_throw",
+   "name": "Crushing Throw",
+   "kind": "subclass_feature",
+   "action_type": "Free",
+   "source": "Bigby Presents: Glory of the Giants (2023) via dnd5e.wikidot (secondary, legacy)",
+   "source_tier": "secondary",
+   "ref": "Glory of the Giants: Path of the Giant L3",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "crushing_throw",
+   "notes": "the DM's ruling: kept as written; it overlaps the 2024 Rage rule so Rage damage is never added twice. SECONDARY SOURCE: not the book. Verify against the printed rules.",
+   "verify": {
+    "lib": "sec_giant",
+    "phrase": "When you make a successful ranged attack with a thrown weapon",
+    "file": "house_rules/classes/barbarian_giant_LEGACY_secondary.txt",
+    "line": 14
+   },
+   "verified": false
+  },
+  "fairy_flight": {
+   "id": "fairy_flight",
+   "name": "Fairy Flight",
+   "kind": "species_trait",
+   "action_type": "Movement",
+   "source": "Monsters of the Multiverse (2022) Fairy via dnd5e.wikidot (secondary, legacy)",
+   "source_tier": "secondary",
+   "ref": "Monsters of the Multiverse: Fairy",
+   "trigger": null,
+   "range": "Fly Speed = Speed (the DM: 40 ft with Fast Movement); not in Medium or Heavy armor",
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "fly",
+   "notes": "SECONDARY SOURCE: not the book. Verify against the printed rules.",
+   "verify": {
+    "lib": "sec_fairy",
+    "phrase": "you have a flying speed equal to your walking speed",
+    "file": "house_rules/fairy_MotM_secondary.txt",
+    "line": 41
+   },
+   "verified": false
+  },
+  "fairy_magic": {
+   "id": "fairy_magic",
+   "name": "Fairy Magic",
+   "kind": "species_trait",
+   "action_type": "Free",
+   "source": "Monsters of the Multiverse (2022) Fairy via dnd5e.wikidot (secondary, legacy)",
+   "source_tier": "secondary",
+   "ref": "Monsters of the Multiverse: Fairy",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": {
+    "count": 1,
+    "per": "long rest, each of Faerie Fire and Enlarge/Reduce"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "fairy_magic",
+   "notes": "SECONDARY SOURCE: not the book. Verify against the printed rules.",
+   "verify": {
+    "lib": "sec_fairy",
+    "phrase": "you can cast the Faerie Fire spell with this trait",
+    "file": "house_rules/fairy_MotM_secondary.txt",
+    "line": 39
+   },
+   "verified": false
+  },
+  "gwm_heavy": {
+   "id": "gwm_heavy",
+   "name": "Heavy Weapon Mastery (Great Weapon Master)",
+   "kind": "feat",
+   "action_type": "Free",
+   "source": "PHB 2024 via dnd2024.wikidot (secondary, NOT the book)",
+   "source_tier": "secondary",
+   "ref": "PHB 2024 feat: Great Weapon Master",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "Level 4+, Strength 13+",
+   "keywords": [],
+   "engine": "gwm_heavy",
+   "notes": "On a hit with a Heavy weapon as part of the Attack action on your turn: extra damage equal to Proficiency Bonus. NOT in the free rules library: secondary text only. SECONDARY SOURCE: not the book. Verify against the printed rules.",
+   "verify": {
+    "lib": "sec_gwm",
+    "phrase": "Heavy Weapon Mastery",
+    "file": "house_rules/feat/great-weapon-master_2024_PHB_secondary.txt",
+    "line": 10
+   },
+   "verified": false
+  },
+  "gwm_hew": {
+   "id": "gwm_hew",
+   "name": "Hew (Great Weapon Master)",
+   "kind": "feat",
+   "action_type": "Bonus Action",
+   "source": "PHB 2024 via dnd2024.wikidot (secondary, NOT the book)",
+   "source_tier": "secondary",
+   "ref": "PHB 2024 feat: Great Weapon Master",
+   "trigger": "a Critical Hit or reducing a creature to 0 HP with a Melee weapon",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "hew",
+   "notes": "SECONDARY SOURCE: not the book. Verify against the printed rules.",
+   "verify": {
+    "lib": "sec_gwm",
+    "phrase": "Hew. Immediately after you score a Critical Hit",
+    "file": "house_rules/feat/great-weapon-master_2024_PHB_secondary.txt",
+    "line": 11
+   },
+   "verified": false
+  },
+  "musician_song": {
+   "id": "musician_song",
+   "name": "Encouraging Song (Musician)",
+   "kind": "feat",
+   "action_type": "Out of combat",
+   "source": "PHB 2024 via dnd2024.wikidot (secondary)",
+   "source_tier": "secondary",
+   "ref": "PHB 2024 origin feat: Musician",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "musician_song",
+   "notes": "SECONDARY SOURCE: not the book. Verify against the printed rules.",
+   "verify": {
+    "lib": "sec_musician",
+    "phrase": "Encouraging Song",
+    "file": "house_rules/feat/musician.txt",
+    "line": 48
+   },
+   "verified": false
+  },
+  "alert": {
+   "id": "alert",
+   "name": "Alert",
+   "kind": "feat",
+   "action_type": "Free",
+   "source": "2024 Free Rules (feats)",
+   "source_tier": "official",
+   "ref": "Origin feat: Alert",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "alert",
+   "notes": "Initiative proficiency (add PB to Initiative) and Initiative Swap.",
+   "verify": {
+    "lib": "free_feats",
+    "phrase": "Alert",
+    "file": "2024-09_FreeRules_05_feats.txt",
+    "line": 56
+   },
+   "verified": true
+  },
+  "faerie_fire": {
+   "id": "faerie_fire",
+   "name": "Faerie Fire",
+   "kind": "spell",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "SRD spells: Faerie Fire (level 1 evocation)",
+   "trigger": null,
+   "range": "60 ft, 20-ft Cube",
+   "roll": {
+    "type": "save",
+    "who": "target",
+    "ability": "dex",
+    "dc": "spell save DC"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": true,
+   "conditions": [
+    "outlined"
+   ],
+   "prerequisites": null,
+   "keywords": [
+    "faerie fire",
+    "paint them with light",
+    "light them up"
+   ],
+   "engine": "faerie_fire",
+   "notes": "Failed save: outlined, cannot benefit from Invisible; attack rolls against an affected creature have Advantage if the attacker can see it. Up to 1 minute.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "creature in the Cube is also outlined",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 8135
+   },
+   "verified": true
+  },
+  "enlarge_reduce": {
+   "id": "enlarge_reduce",
+   "name": "Enlarge/Reduce",
+   "kind": "spell",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "SRD spells: Enlarge/Reduce (level 2 transmutation)",
+   "trigger": null,
+   "range": "30 ft",
+   "roll": {
+    "type": "save",
+    "who": "target (if unwilling)",
+    "ability": "con",
+    "dc": "spell save DC"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": true,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "enlarge",
+    "reduce",
+    "make him bigger",
+    "shrink"
+   ],
+   "engine": "enlarge_reduce",
+   "notes": "Enlarge: size +1 category, Advantage on Str checks/saves, weapon and Unarmed damage +1d4. Reduce: size -1, Disadvantage on Str checks/saves, damage -1d4 (min 1).",
+   "verify": {
+    "lib": "srd",
+    "phrase": "The target's size increases by one cat",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 8061
+   },
+   "verified": true
+  },
+  "thaumaturgy": {
+   "id": "thaumaturgy",
+   "name": "Thaumaturgy",
+   "kind": "cantrip",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "SRD spells: Thaumaturgy",
+   "trigger": null,
+   "range": "30 ft",
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "booming voice",
+    "thaumaturgy"
+   ],
+   "engine": "thaumaturgy",
+   "notes": "Booming Voice: 1 minute, Advantage on Charisma (Intimidation) checks. the DM's ruling: also applies to a Strength-based Intimidation check.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Booming Voice. Your voice booms",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 10961
+   },
+   "verified": true
+  },
+  "druidcraft": {
+   "id": "druidcraft",
+   "name": "Druidcraft",
+   "kind": "cantrip",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "SRD spells: Druidcraft",
+   "trigger": null,
+   "range": "30 ft",
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "druidcraft",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Druidcraft",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 2583
+   },
+   "verified": true
+  },
+  "fire_bolt": {
+   "id": "fire_bolt",
+   "name": "Fire Bolt",
+   "kind": "cantrip",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "SRD spells: Fire Bolt",
+   "trigger": null,
+   "range": "120 ft",
+   "roll": {
+    "type": "attack",
+    "ability": "int",
+    "kind": "spell"
+   },
+   "damage": {
+    "dice": "1d10",
+    "type": "fire"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "fire bolt",
+    "firebolt"
+   ],
+   "engine": "cast",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Fire Bolt",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 2837
+   },
+   "verified": true
+  },
+  "guidance": {
+   "id": "guidance",
+   "name": "Guidance",
+   "kind": "cantrip",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "SRD spells: Guidance",
+   "trigger": null,
+   "range": "Touch",
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": true,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "guidance"
+   ],
+   "engine": "cast",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Guidance",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 2249
+   },
+   "verified": true
+  },
+  "mending": {
+   "id": "mending",
+   "name": "Mending",
+   "kind": "cantrip",
+   "action_type": "1 minute",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "SRD spells: Mending",
+   "trigger": null,
+   "range": "Touch",
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "mending",
+    "mend"
+   ],
+   "engine": "cast",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Mending",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 2109
+   },
+   "verified": true
+  },
+  "grease": {
+   "id": "grease",
+   "name": "Grease",
+   "kind": "spell",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "SRD spells: Grease (level 1 conjuration)",
+   "trigger": null,
+   "range": "60 ft, 10-ft square",
+   "roll": {
+    "type": "save",
+    "who": "target",
+    "ability": "dex",
+    "dc": "spell save DC"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [
+    "prone"
+   ],
+   "prerequisites": null,
+   "keywords": [
+    "grease"
+   ],
+   "engine": "cast",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Grease",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1742
+   },
+   "verified": true
+  },
+  "cure_wounds": {
+   "id": "cure_wounds",
+   "name": "Cure Wounds",
+   "kind": "spell",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "SRD spells: Cure Wounds",
+   "trigger": null,
+   "range": "Touch",
+   "roll": null,
+   "damage": {
+    "dice": "2d8+mod",
+    "type": "healing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "cure wounds",
+    "heal"
+   ],
+   "engine": "cast",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Cure Wounds",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1082
+   },
+   "verified": true
+  },
+  "tinkers_magic": {
+   "id": "tinkers_magic",
+   "name": "Tinker's Magic",
+   "kind": "class_feature",
+   "action_type": "Magic action",
+   "source": "Eberron: Forge of the Artificer (2025) Artificer",
+   "source_tier": "official-book-scan",
+   "ref": "Forge of the Artificer: Artificer L1",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": {
+    "count": "INT mod (3)",
+    "per": "long rest"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "tinkers_magic",
+   "notes": "",
+   "verify": {
+    "lib": "eb_class",
+    "phrase": "Tinker's Magic",
+    "file": "2025-12_Eberron_Forge_of_the_Artificer/02_artificer_class/2025-12_Eberron_Forge_of_the_Artificer_02_Artificer_Class.txt",
+    "line": 59
+   },
+   "verified": true
+  },
+  "construct_resilience": {
+   "id": "construct_resilience",
+   "name": "Construct Resilience",
+   "kind": "species_trait",
+   "action_type": "Free",
+   "source": "Eberron: Forge of the Artificer (2025) Warforged",
+   "source_tier": "official-book-scan",
+   "ref": "Forge of the Artificer: Warforged",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "warforged_resilience",
+   "notes": "",
+   "verify": {
+    "lib": "eb_warforged",
+    "phrase": "Construct Resilience",
+    "file": "2025-12_Eberron_Forge_of_the_Artificer/10_warforged_species/2025-12_Eberron_Forge_of_the_Artificer_10_Warforged.txt",
+    "line": 21
+   },
+   "verified": true
+  },
+  "integrated_protection": {
+   "id": "integrated_protection",
+   "name": "Integrated Protection",
+   "kind": "species_trait",
+   "action_type": "Free",
+   "source": "Eberron: Forge of the Artificer (2025) Warforged",
+   "source_tier": "official-book-scan",
+   "ref": "Forge of the Artificer: Warforged",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "warforged_ac",
+   "notes": "",
+   "verify": {
+    "lib": "eb_warforged",
+    "phrase": "Integrated Protection",
+    "file": "2025-12_Eberron_Forge_of_the_Artificer/10_warforged_species/2025-12_Eberron_Forge_of_the_Artificer_10_Warforged.txt",
+    "line": 23
+   },
+   "verified": true
+  },
+  "sentrys_rest": {
+   "id": "sentrys_rest",
+   "name": "Sentry's Rest",
+   "kind": "species_trait",
+   "action_type": "Free",
+   "source": "Eberron: Forge of the Artificer (2025) Warforged",
+   "source_tier": "official-book-scan",
+   "ref": "Forge of the Artificer: Warforged",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "sentrys_rest",
+   "notes": "",
+   "verify": {
+    "lib": "eb_warforged",
+    "phrase": "Sentry's Rest",
+    "file": "2025-12_Eberron_Forge_of_the_Artificer/10_warforged_species/2025-12_Eberron_Forge_of_the_Artificer_10_Warforged.txt",
+    "line": 5
+   },
+   "verified": true
+  },
+  "tireless": {
+   "id": "tireless",
+   "name": "Tireless",
+   "kind": "species_trait",
+   "action_type": "Free",
+   "source": "Eberron: Forge of the Artificer (2025) Warforged",
+   "source_tier": "official-book-scan",
+   "ref": "Forge of the Artificer: Warforged",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "tireless",
+   "notes": "",
+   "verify": {
+    "lib": "eb_warforged",
+    "phrase": "Tireless",
+    "file": "2025-12_Eberron_Forge_of_the_Artificer/10_warforged_species/2025-12_Eberron_Forge_of_the_Artificer_10_Warforged.txt",
+    "line": 5
+   },
+   "verified": true
+  },
+  "martial_arts": {
+   "id": "martial_arts",
+   "name": "Martial Arts (Bonus Unarmed Strike)",
+   "kind": "class_feature",
+   "action_type": "Bonus Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Monk L1",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "dex"
+   },
+   "damage": {
+    "dice": "1d8+DEX",
+    "type": "bludgeoning"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "martial arts punch",
+    "bonus punch"
+   ],
+   "engine": "martial_arts",
+   "notes": "Dexterous Attacks: DEX for Unarmed Strike attack and damage. Martial Arts die d8 at level 5.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Bonus Unarmed Strike",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3089
+   },
+   "verified": true
+  },
+  "monks_focus": {
+   "id": "monks_focus",
+   "name": "Monk's Focus (Focus Points)",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Monk L2",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": {
+    "count": "monk level",
+    "per": "short or long rest"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "focus",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Focus Points",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3086
+   },
+   "verified": true
+  },
+  "flurry_of_blows": {
+   "id": "flurry_of_blows",
+   "name": "Flurry of Blows",
+   "kind": "class_feature",
+   "action_type": "Bonus Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Monk L2",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": {
+    "count": 1,
+    "per": "Focus Point"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "flurry",
+    "flurry of blows"
+   ],
+   "engine": "flurry",
+   "notes": "Two Unarmed Strikes as a Bonus Action. Mercy: one of them may be Hand of Healing at no extra Focus.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Flurry of Blows. You can expend 1 Focus Point",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3100
+   },
+   "verified": true
+  },
+  "patient_defense": {
+   "id": "patient_defense",
+   "name": "Patient Defense",
+   "kind": "class_feature",
+   "action_type": "Bonus Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Monk L2",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": {
+    "count": "0 or 1",
+    "per": "Focus Point"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "patient defense"
+   ],
+   "engine": "patient_defense",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Patient Defense. You can take the Disengage",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3102
+   },
+   "verified": true
+  },
+  "step_of_the_wind": {
+   "id": "step_of_the_wind",
+   "name": "Step of the Wind",
+   "kind": "class_feature",
+   "action_type": "Bonus Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Monk L2",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": {
+    "count": "0 or 1",
+    "per": "Focus Point"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "step of the wind"
+   ],
+   "engine": "step_of_the_wind",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Step of the Wind. You can take the Dash",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3110
+   },
+   "verified": true
+  },
+  "unarmored_movement": {
+   "id": "unarmored_movement",
+   "name": "Unarmored Movement",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Monk L2",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "unarmored_movement",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Unarmored Movement",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3057
+   },
+   "verified": true
+  },
+  "uncanny_metabolism": {
+   "id": "uncanny_metabolism",
+   "name": "Uncanny Metabolism",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Monk L2",
+   "trigger": "when you roll Initiative",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": {
+    "count": 1,
+    "per": "long rest"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "uncanny_metabolism",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Uncanny Metabolism",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3058
+   },
+   "verified": true
+  },
+  "deflect_attacks": {
+   "id": "deflect_attacks",
+   "name": "Deflect Attacks",
+   "kind": "class_feature",
+   "action_type": "Reaction",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Monk L3",
+   "trigger": "hit by a B/P/S attack",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "deflect_attacks",
+   "notes": "Reduce the damage by 1d10 + DEX modifier + Monk level.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Level 3: Deflect Attacks",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3129
+   },
+   "verified": true
+  },
+  "slow_fall": {
+   "id": "slow_fall",
+   "name": "Slow Fall",
+   "kind": "class_feature",
+   "action_type": "Reaction",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Monk L4",
+   "trigger": "you fall",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "slow_fall",
+   "notes": "Reduce fall damage by 5 x Monk level.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Level 4: Slow Fall",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3111
+   },
+   "verified": true
+  },
+  "stunning_strike": {
+   "id": "stunning_strike",
+   "name": "Stunning Strike",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Monk L5",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "save",
+    "who": "target",
+    "ability": "con",
+    "dc": "8+wis+pb"
+   },
+   "damage": null,
+   "uses": {
+    "count": 1,
+    "per": "Focus Point"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [
+    "stunned"
+   ],
+   "prerequisites": null,
+   "keywords": [
+    "stunning strike",
+    "stun him"
+   ],
+   "engine": "stunning_strike",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Once per turn when you hit a creature with a Monk",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3120
+   },
+   "verified": true
+  },
+  "hand_of_harm": {
+   "id": "hand_of_harm",
+   "name": "Hand of Harm (Warrior of Mercy)",
+   "kind": "subclass_feature",
+   "action_type": "Free",
+   "source": "PHB 2024 Warrior of Mercy via public notes (secondary, NOT the book)",
+   "source_tier": "secondary",
+   "ref": "PHB 2024: Warrior of Mercy L3",
+   "trigger": "once per turn when an Unarmed Strike hits",
+   "range": null,
+   "roll": null,
+   "damage": {
+    "dice": "martial arts die + WIS",
+    "type": "necrotic"
+   },
+   "uses": {
+    "count": 1,
+    "per": "Focus Point"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "hand_of_harm",
+   "notes": "SECONDARY SOURCE: not the book. Verify against the printed rules.",
+   "verify": {
+    "lib": "sec_mercy",
+    "phrase": "Hand of Harm",
+    "file": "house_rules/classes/monk_warrior-of-mercy.txt",
+    "line": 4
+   },
+   "verified": false
+  },
+  "hand_of_healing": {
+   "id": "hand_of_healing",
+   "name": "Hand of Healing (Warrior of Mercy)",
+   "kind": "subclass_feature",
+   "action_type": "Action",
+   "source": "PHB 2024 Warrior of Mercy via public notes (secondary, NOT the book)",
+   "source_tier": "secondary",
+   "ref": "PHB 2024: Warrior of Mercy L3",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": {
+    "dice": "martial arts die + WIS",
+    "type": "healing"
+   },
+   "uses": {
+    "count": 1,
+    "per": "Focus Point"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "hand of healing",
+    "heal with my hand"
+   ],
+   "engine": "hand_of_healing",
+   "notes": "SECONDARY SOURCE: not the book. Verify against the printed rules.",
+   "verify": {
+    "lib": "sec_mercy",
+    "phrase": "Hand of Healing",
+    "file": "house_rules/classes/monk_warrior-of-mercy.txt",
+    "line": 6
+   },
+   "verified": false
+  },
+  "tavern_brawler": {
+   "id": "tavern_brawler",
+   "name": "Tavern Brawler (feat)",
+   "kind": "feat",
+   "action_type": "Free",
+   "source": "PHB 2024 feat Tavern Brawler via dnd2024.wikidot (secondary)",
+   "source_tier": "secondary",
+   "ref": "PHB 2024 origin feat",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "tavern_brawler",
+   "notes": "Reroll 1s on Unarmed Strike damage; push 5 ft once per turn on an Attack-action Unarmed hit; improvised weapon proficiency. SECONDARY SOURCE: not the book. Verify against the printed rules.",
+   "verify": {
+    "lib": "sec_tavern",
+    "phrase": "Tavern Brawler",
+    "file": "house_rules/feat/tavern-brawler.txt",
+    "line": 1
+   },
+   "verified": false
+  },
+  "speedy": {
+   "id": "speedy",
+   "name": "Speedy (feat)",
+   "kind": "feat",
+   "action_type": "Free",
+   "source": "PHB 2024 feat Speedy via public notes (secondary)",
+   "source_tier": "secondary",
+   "ref": "PHB 2024 general feat",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "speedy",
+   "notes": "+10 ft Speed (walk and fly); Opportunity Attacks against you have Disadvantage. SECONDARY SOURCE: not the book. Verify against the printed rules.",
+   "verify": {
+    "lib": "sec_speedy",
+    "phrase": "Speedy",
+    "file": "house_rules/classes/barbarian_feats_2024_secondary.txt",
+    "line": 57
+   },
+   "verified": false
+  },
+  "owlin_flight": {
+   "id": "owlin_flight",
+   "name": "Owlin Flight",
+   "kind": "species_trait",
+   "action_type": "Movement",
+   "source": "engine convention (not a printed rule)",
+   "source_tier": "engine",
+   "ref": "Strixhaven: A Curriculum of Chaos (2021) Owlin",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "fly",
+   "notes": "Fly speed = walking speed, no hover. No local text: DM-approved legacy species (the DM's table).",
+   "verify": {
+    "lib": "none",
+    "phrase": "n/a",
+    "file": null,
+    "line": null
+   },
+   "verified": false
+  },
+  "silent_feathers": {
+   "id": "silent_feathers",
+   "name": "Silent Feathers (Owlin)",
+   "kind": "species_trait",
+   "action_type": "Free",
+   "source": "engine convention (not a printed rule)",
+   "source_tier": "engine",
+   "ref": "Strixhaven Owlin",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "silent_feathers",
+   "notes": "Stealth proficiency. No local text.",
+   "verify": {
+    "lib": "none",
+    "phrase": "n/a",
+    "file": null,
+    "line": null
+   },
+   "verified": false
+  },
+  "unarmored_defense_monk": {
+   "id": "unarmored_defense_monk",
+   "name": "Unarmored Defense (Monk)",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Monk L1",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "unarmored_defense",
+   "notes": "AC = 10 + DEX + WIS while unarmored and without a Shield.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Level 1: Unarmored Defense",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1837
+   },
+   "verified": true
+  },
+  "extra_attack_monk": {
+   "id": "extra_attack_monk",
+   "name": "Extra Attack (Monk)",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Monk L5",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "extra_attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "You can attack twice instead of once",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1843
+   },
+   "verified": true
+  },
+  "unarmed_strike_pair": {
+   "id": "unarmed_strike_pair",
+   "name": "Unarmed Strike x2 (Attack action)",
+   "kind": "attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Rules Glossary: Unarmed Strike",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "dex"
+   },
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Instead of using a weapon to make a melee attack",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 12412
+   },
+   "verified": true
+  },
+  "second_wind": {
+   "id": "second_wind",
+   "name": "Second Wind",
+   "kind": "class_feature",
+   "action_type": "Bonus Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Fighter L1",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": {
+    "dice": "1d10+fighter level",
+    "type": "healing"
+   },
+   "uses": {
+    "count": "2 (3 at L4, 4 at L10)",
+    "per": "1 back per Short Rest, all per Long Rest"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "second wind"
+   ],
+   "engine": "second_wind",
+   "notes": "Tactical Shift (L5): after Second Wind move up to half Speed without Opportunity Attacks.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "As a Bonus Action,",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1914
+   },
+   "verified": true
+  },
+  "wild_shape": {
+   "id": "wild_shape",
+   "name": "Wild Shape",
+   "kind": "class_feature",
+   "action_type": "Bonus Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Druid L2",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": {
+    "count": "2 at L2",
+    "per": "1 back per Short Rest, all per Long Rest"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "wild shape",
+    "wildshape",
+    "shapeshift",
+    "shape-shift",
+    "turn into a",
+    "become a crab",
+    "become an octopus"
+   ],
+   "engine": "wild_shape",
+   "notes": "Bonus Action: Beast form you have learned (CR cap and forms from the sheet). Lasts half your Druid level in hours (min 1); Temporary HP = Druid level; game statistics are the Beast's; no spellcasting; reverts at 0 HP / Incapacitated / on a Bonus Action. `use-move <druid> wild_shape --option <Form>` or `--option end`.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Level 2: Wild Shape",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 2593
+   },
+   "verified": true
+  },
+  "action_surge": {
+   "id": "action_surge",
+   "name": "Action Surge",
+   "kind": "class_feature",
+   "action_type": "Free",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Fighter L2",
+   "trigger": null,
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": {
+    "count": 1,
+    "per": "Short or Long Rest"
+   },
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "action surge"
+   ],
+   "engine": "action_surge",
+   "notes": "One additional action on your turn, except the Magic action.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Level 2: Action Surge",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 2967
+   },
+   "verified": true
+  },
+  "shield": {
+   "id": "shield",
+   "name": "Shield",
+   "kind": "spell",
+   "action_type": "Reaction",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "SRD spells: Shield (level 1 abjuration)",
+   "trigger": "hit by an attack roll or targeted by Magic Missile",
+   "range": null,
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "shield",
+    "cast shield"
+   ],
+   "engine": "shield",
+   "notes": "+5 AC until the start of your next turn including against the triggering attack; no damage from Magic Missile.",
+   "verify": {
+    "lib": "srd",
+    "phrase": "An imperceptible barrier of magical force protects",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 10440
+   },
+   "verified": true
+  },
+  "hunters_mark": {
+   "id": "hunters_mark",
+   "name": "Hunter's Mark",
+   "kind": "spell",
+   "action_type": "Bonus Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "SRD spells: Hunter's Mark (level 1 divination)",
+   "trigger": null,
+   "range": "90 ft",
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": true,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "hunter's mark",
+    "hunters mark",
+    "mark my quarry"
+   ],
+   "engine": "hunters_mark",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "extra 1d6 Force damage to the target whenever",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 9051
+   },
+   "verified": true
+  },
+  "bless": {
+   "id": "bless",
+   "name": "Bless",
+   "kind": "spell",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "SRD spells: Bless (level 1 enchantment)",
+   "trigger": null,
+   "range": "30 ft",
+   "roll": null,
+   "damage": null,
+   "uses": null,
+   "recharge": null,
+   "concentration": true,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "bless"
+   ],
+   "engine": "bless",
+   "notes": "Up to three creatures add 1d4 to attack rolls and saving throws for 1 minute (one more creature per slot level above 1).",
+   "verify": {
+    "lib": "srd",
+    "phrase": "You bless up to three creatures within range",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 6993
+   },
+   "verified": true
+  },
+  "weapon_club": {
+   "id": "weapon_club",
+   "name": "Club",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d4",
+    "type": "bludgeoning"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "club"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Club",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5560
+   },
+   "mastery": "slow",
+   "properties": [
+    "Light"
+   ],
+   "verified": true
+  },
+  "weapon_dagger": {
+   "id": "weapon_dagger",
+   "name": "Dagger",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "20/60",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d4",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "dagger"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Dagger",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1958
+   },
+   "mastery": "nick",
+   "properties": [
+    "Finesse",
+    "Light",
+    "Thrown (Range 20/60)"
+   ],
+   "verified": true
+  },
+  "weapon_greatclub": {
+   "id": "weapon_greatclub",
+   "name": "Greatclub",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d8",
+    "type": "bludgeoning"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "greatclub"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Greatclub",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5562
+   },
+   "mastery": "push",
+   "properties": [
+    "Two-Handed"
+   ],
+   "verified": true
+  },
+  "weapon_handaxe": {
+   "id": "weapon_handaxe",
+   "name": "Handaxe",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "20/60",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d6",
+    "type": "slashing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "handaxe"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Handaxe",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1771
+   },
+   "mastery": "vex",
+   "properties": [
+    "Light",
+    "Thrown (Range 20/60)"
+   ],
+   "verified": true
+  },
+  "weapon_javelin": {
+   "id": "weapon_javelin",
+   "name": "Javelin",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "30/120",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d6",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "javelin"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Javelin",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3239
+   },
+   "mastery": "slow",
+   "properties": [
+    "Thrown (Range 30/120)"
+   ],
+   "verified": true
+  },
+  "weapon_light_hammer": {
+   "id": "weapon_light_hammer",
+   "name": "Light Hammer",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "20/60",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d4",
+    "type": "bludgeoning"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "light hammer"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Light Hammer",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5565
+   },
+   "mastery": "nick",
+   "properties": [
+    "Light",
+    "Thrown (Range 20/60)"
+   ],
+   "verified": true
+  },
+  "weapon_mace": {
+   "id": "weapon_mace",
+   "name": "Mace",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d6",
+    "type": "bludgeoning"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "mace"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Mace",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 2244
+   },
+   "mastery": "sap",
+   "properties": [],
+   "verified": true
+  },
+  "weapon_quarterstaff": {
+   "id": "weapon_quarterstaff",
+   "name": "Quarterstaff",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d6",
+    "type": "bludgeoning"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "quarterstaff"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Quarterstaff",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 691
+   },
+   "mastery": "topple",
+   "properties": [
+    "Versatile (1d8)"
+   ],
+   "verified": true
+  },
+  "weapon_sickle": {
+   "id": "weapon_sickle",
+   "name": "Sickle",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d4",
+    "type": "slashing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "sickle"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Sickle",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 2541
+   },
+   "mastery": "nick",
+   "properties": [
+    "Light"
+   ],
+   "verified": true
+  },
+  "weapon_spear": {
+   "id": "weapon_spear",
+   "name": "Spear",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "20/60",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d6",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "spear"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Spear",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3020
+   },
+   "mastery": "sap",
+   "properties": [
+    "Thrown (Range 20/60)",
+    "Versatile (1d8)"
+   ],
+   "verified": true
+  },
+  "weapon_dart": {
+   "id": "weapon_dart",
+   "name": "Dart",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "20/60",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "ranged"
+   },
+   "damage": {
+    "dice": "1d4",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "dart"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Dart",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5571
+   },
+   "mastery": "vex",
+   "properties": [
+    "Finesse",
+    "Thrown (Range 20/60)"
+   ],
+   "verified": true
+  },
+  "weapon_light_crossbow": {
+   "id": "weapon_light_crossbow",
+   "name": "Light Crossbow",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "80/320",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "ranged"
+   },
+   "damage": {
+    "dice": "1d8",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "light crossbow"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Light Crossbow",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5572
+   },
+   "mastery": "slow",
+   "properties": [
+    "Ammunition (Range 80/320; Bolt)",
+    "Loading",
+    "Two-Handed"
+   ],
+   "verified": true
+  },
+  "weapon_shortbow": {
+   "id": "weapon_shortbow",
+   "name": "Shortbow",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "80/320",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "ranged"
+   },
+   "damage": {
+    "dice": "1d6",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "shortbow"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Shortbow",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3718
+   },
+   "mastery": "vex",
+   "properties": [
+    "Ammunition (Range 80/320; Arrow)",
+    "Two-Handed"
+   ],
+   "verified": true
+  },
+  "weapon_sling": {
+   "id": "weapon_sling",
+   "name": "Sling",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "30/120",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "ranged"
+   },
+   "damage": {
+    "dice": "1d4",
+    "type": "bludgeoning"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": null,
+   "keywords": [
+    "sling"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Sling",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5575
+   },
+   "mastery": "slow",
+   "properties": [
+    "Ammunition (Range 30/120; Bullet)"
+   ],
+   "verified": true
+  },
+  "weapon_battleaxe": {
+   "id": "weapon_battleaxe",
+   "name": "Battleaxe",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d8",
+    "type": "slashing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "battleaxe"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Battleaxe",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5577
+   },
+   "mastery": "topple",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "verified": true
+  },
+  "weapon_flail": {
+   "id": "weapon_flail",
+   "name": "Flail",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d8",
+    "type": "bludgeoning"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "flail"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Flail",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 2904
+   },
+   "mastery": "sap",
+   "properties": [],
+   "verified": true
+  },
+  "weapon_glaive": {
+   "id": "weapon_glaive",
+   "name": "Glaive",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d10",
+    "type": "slashing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "glaive"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Glaive",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5579
+   },
+   "mastery": "graze",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "verified": true
+  },
+  "weapon_greataxe": {
+   "id": "weapon_greataxe",
+   "name": "Greataxe",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d12",
+    "type": "slashing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "greataxe"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Greataxe",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 1769
+   },
+   "mastery": "cleave",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "verified": true
+  },
+  "weapon_greatsword": {
+   "id": "weapon_greatsword",
+   "name": "Greatsword",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "2d6",
+    "type": "slashing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "greatsword"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Greatsword",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 2904
+   },
+   "mastery": "graze",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "verified": true
+  },
+  "weapon_halberd": {
+   "id": "weapon_halberd",
+   "name": "Halberd",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d10",
+    "type": "slashing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "halberd"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Halberd",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5582
+   },
+   "mastery": "cleave",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "verified": true
+  },
+  "weapon_lance": {
+   "id": "weapon_lance",
+   "name": "Lance",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d10",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "lance"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Lance",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 267
+   },
+   "mastery": "topple",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed (unless mounted)"
+   ],
+   "verified": true
+  },
+  "weapon_longsword": {
+   "id": "weapon_longsword",
+   "name": "Longsword",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d8",
+    "type": "slashing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "longsword"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Longsword",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3239
+   },
+   "mastery": "sap",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "verified": true
+  },
+  "weapon_maul": {
+   "id": "weapon_maul",
+   "name": "Maul",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "2d6",
+    "type": "bludgeoning"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "maul"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Maul",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5585
+   },
+   "mastery": "topple",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "verified": true
+  },
+  "weapon_morningstar": {
+   "id": "weapon_morningstar",
+   "name": "Morningstar",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d8",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "morningstar"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Morningstar",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5586
+   },
+   "mastery": "sap",
+   "properties": [],
+   "verified": true
+  },
+  "weapon_pike": {
+   "id": "weapon_pike",
+   "name": "Pike",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d10",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "pike"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Pike",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 2728
+   },
+   "mastery": "push",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "verified": true
+  },
+  "weapon_rapier": {
+   "id": "weapon_rapier",
+   "name": "Rapier",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d8",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "rapier"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Rapier",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5588
+   },
+   "mastery": "vex",
+   "properties": [
+    "Finesse"
+   ],
+   "verified": true
+  },
+  "weapon_scimitar": {
+   "id": "weapon_scimitar",
+   "name": "Scimitar",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d6",
+    "type": "slashing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "scimitar"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Scimitar",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 2908
+   },
+   "mastery": "nick",
+   "properties": [
+    "Finesse",
+    "Light"
+   ],
+   "verified": true
+  },
+  "weapon_shortsword": {
+   "id": "weapon_shortsword",
+   "name": "Shortsword",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d6",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "shortsword"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Shortsword",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 3484
+   },
+   "mastery": "vex",
+   "properties": [
+    "Finesse",
+    "Light"
+   ],
+   "verified": true
+  },
+  "weapon_trident": {
+   "id": "weapon_trident",
+   "name": "Trident",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "20/60",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d8",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "trident"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Trident",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5591
+   },
+   "mastery": "topple",
+   "properties": [
+    "Thrown (Range 20/60)",
+    "Versatile (1d10)"
+   ],
+   "verified": true
+  },
+  "weapon_warhammer": {
+   "id": "weapon_warhammer",
+   "name": "Warhammer",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d8",
+    "type": "bludgeoning"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "warhammer"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Warhammer",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5592
+   },
+   "mastery": "push",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "verified": true
+  },
+  "weapon_war_pick": {
+   "id": "weapon_war_pick",
+   "name": "War Pick",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d8",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "war pick"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "War Pick",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5593
+   },
+   "mastery": "sap",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "verified": true
+  },
+  "weapon_whip": {
+   "id": "weapon_whip",
+   "name": "Whip",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": null,
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "melee"
+   },
+   "damage": {
+    "dice": "1d4",
+    "type": "slashing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "whip"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Whip",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5594
+   },
+   "mastery": "slow",
+   "properties": [
+    "Finesse",
+    "Reach"
+   ],
+   "verified": true
+  },
+  "weapon_blowgun": {
+   "id": "weapon_blowgun",
+   "name": "Blowgun",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "25/100",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "ranged"
+   },
+   "damage": {
+    "dice": "1",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "blowgun"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Blowgun",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 990
+   },
+   "mastery": "vex",
+   "properties": [
+    "Ammunition (Range 25/100; Needle)",
+    "Loading"
+   ],
+   "verified": true
+  },
+  "weapon_hand_crossbow": {
+   "id": "weapon_hand_crossbow",
+   "name": "Hand Crossbow",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "30/120",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "ranged"
+   },
+   "damage": {
+    "dice": "1d6",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "hand crossbow"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Hand Crossbow",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5597
+   },
+   "mastery": "vex",
+   "properties": [
+    "Ammunition (Range 30/120; Bolt)",
+    "Light",
+    "Loading"
+   ],
+   "verified": true
+  },
+  "weapon_longbow": {
+   "id": "weapon_longbow",
+   "name": "Longbow",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "150/600",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "ranged"
+   },
+   "damage": {
+    "dice": "1d8",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "longbow"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Longbow",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 897
+   },
+   "mastery": "slow",
+   "properties": [
+    "Ammunition (Range 150/600; Arrow)",
+    "Heavy",
+    "Two-Handed"
+   ],
+   "verified": true
+  },
+  "weapon_musket": {
+   "id": "weapon_musket",
+   "name": "Musket",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "40/120",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "ranged"
+   },
+   "damage": {
+    "dice": "1d12",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "musket"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Musket",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5602
+   },
+   "mastery": "slow",
+   "properties": [
+    "Ammunition (Range 40/120; Bullet)",
+    "Loading",
+    "Two-Handed"
+   ],
+   "verified": true
+  },
+  "weapon_pistol": {
+   "id": "weapon_pistol",
+   "name": "Pistol",
+   "kind": "weapon_attack",
+   "action_type": "Action",
+   "source": "SRD 5.2.1",
+   "source_tier": "official",
+   "ref": "Equipment: Weapons table",
+   "trigger": null,
+   "range": "30/90",
+   "roll": {
+    "type": "attack",
+    "ability": "str|dex(finesse)",
+    "kind": "ranged"
+   },
+   "damage": {
+    "dice": "1d10",
+    "type": "piercing"
+   },
+   "uses": null,
+   "recharge": null,
+   "concentration": false,
+   "conditions": [],
+   "prerequisites": "proficiency",
+   "keywords": [
+    "pistol"
+   ],
+   "engine": "attack",
+   "notes": "",
+   "verify": {
+    "lib": "srd",
+    "phrase": "Pistol",
+    "file": "2025-05_SRD_5.2.1.txt",
+    "line": 5604
+   },
+   "mastery": "vex",
+   "properties": [
+    "Ammunition (Range 30/90; Bullet)",
+    "Loading"
+   ],
+   "verified": true
+  }
+ }
+}

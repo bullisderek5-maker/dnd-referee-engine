@@ -1,0 +1,60 @@
+{
+  "_comment": "FB-76: timed spell/ability effects measured on the WORLD clock (clock.py seconds). Read by statusfx.py (timed_*). Durations are the 2024 rules (SRD 5.2.1 / PHB 2024; checked with tools/rules_lookup.py). `mech` is applied to the creature while the effect runs and undone when it ends; an effect with no mech is tracked and shown, and the DM adjudicates it. Add rows freely; `cast` creates the effect when the spell name (or an alias) matches.",
+  "effects": {
+    "mage_armor": {
+      "name": "Mage Armor", "letter": "MA", "aliases": ["armor of shadows"], "duration": "8 hours", "concentration": false, "targets": "one", "default_target": "self",
+      "mech": {"ac_formula": {"base": 13, "ability": "dex", "needs_unarmored": true}},
+      "ends_when": "the target dons armor",
+      "note": "AC = 13 + DEX modifier while no armor is worn (a shield is fine). Ends if the target dons armor. Warlock Armor of Shadows casts it on yourself for free."
+    },
+    "speak_with_animals": {
+      "name": "Speak with Animals", "letter": "SA", "duration": "10 minutes", "concentration": false, "targets": "self", "mech": {},
+      "note": "You can comprehend and verbally communicate with Beasts. Ritual."
+    },
+    "blade_ward": {
+      "name": "Blade Ward", "letter": "BW", "duration": "1 minute", "concentration": true, "targets": "self", "mech": {},
+      "note": "Concentration, up to 1 minute (2024). Defensive ward vs weapon attacks; the exact benefit is not in the local rules library, so the DM adjudicates it (the sheet reads 'attack rolls against you subtract 1d4', unverified)."
+    },
+    "longstrider": {
+      "name": "Longstrider", "letter": "Ls", "duration": "1 hour", "concentration": false, "targets": "one", "default_target": "self",
+      "mech": {"speed_bonus": {"walk": 10}}, "note": "Speed +10 ft for 1 hour."
+    },
+    "bless": {
+      "name": "Bless", "letter": "Bs", "duration": "1 minute", "concentration": true, "targets": "up_to_3", "default_target": "self",
+      "mech": {"effect_flag": "bless"}, "note": "+1d4 to attack rolls and saving throws. Concentration, 1 minute."
+    },
+    "shield_of_faith": {
+      "name": "Shield of Faith", "letter": "SF", "duration": "10 minutes", "concentration": true, "targets": "one", "default_target": "self",
+      "mech": {"ac_bonus": 2}, "note": "+2 AC. Concentration, up to 10 minutes."
+    },
+    "guidance": {
+      "name": "Guidance", "letter": "Gd", "duration": "1 minute", "concentration": true, "targets": "one", "default_target": "self", "mech": {},
+      "note": "1d4 to one ability check before the spell ends. Concentration, 1 minute."
+    },
+    "detect_magic": {
+      "name": "Detect Magic", "letter": "DM", "duration": "10 minutes", "concentration": true, "targets": "self", "mech": {},
+      "note": "Sense magic within 30 ft. Concentration, 10 minutes. Ritual."
+    },
+    "comprehend_languages": {
+      "name": "Comprehend Languages", "letter": "CL", "duration": "1 hour", "concentration": false, "targets": "self", "mech": {},
+      "note": "Understand (not speak) spoken or signed languages. Ritual."
+    },
+    "disguise_self": {
+      "name": "Disguise Self", "letter": "Dg", "duration": "1 hour", "concentration": false, "targets": "self", "mech": {},
+      "note": "Looks only; a Study (Investigation) check sees through it."
+    },
+    "water_breathing": {
+      "name": "Water Breathing", "letter": "Wb", "duration": "24 hours", "concentration": false, "targets": "up_to_10", "default_target": "self", "mech": {},
+      "note": "Breathe underwater. Ritual."
+    },
+    "fog_cloud": {
+      "name": "Fog Cloud", "letter": "FC", "duration": "1 hour", "concentration": true, "targets": "self", "mech": {},
+      "note": "20-ft-radius sphere of fog, Heavily Obscured. Concentration, 1 hour."
+    },
+    "wild_shape": {
+      "name": "Wild Shape", "letter": "WS", "duration": "1 hour", "concentration": false, "targets": "self", "mech": {}, "managed_by": "wildshape",
+      "note": "Duration is half the Druid level in hours (min 1). Created by `use-move <druid> wild_shape --option <Form>`, not by `cast`."
+    }
+  },
+  "defaults": {"combat_round_s": 6}
+}

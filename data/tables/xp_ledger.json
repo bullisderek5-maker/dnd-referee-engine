@@ -1,0 +1,36 @@
+{
+ "_comment": "FB-47 ACTION LEDGER -> WEIGHTED XP, converted at rests (scope demo_harbor only). 'units' are fractions of one MINOR award (2 percent of the XP gap to the next level, data/xp_config.json), so XP scales with the level automatically. Caps are percentages of the SECTION TOTAL in the pack's xp.plan, so the pace follows the normal 5e progression the plan encodes. Edit freely; tests read this file.",
+ "source": "rest_learning",
+ "plan_pack": "demo_harbor",
+ "kinds": {
+  "social_win":      {"label": "won someone over, talked past a hard problem", "units": 1.0, "short": true,  "group": "social"},
+  "clever_play":     {"label": "a clever plan that used what was at hand", "units": 1.0, "short": false, "group": "clever"},
+  "exploration":     {"label": "found, charted or read something new", "units": 0.6, "short": true,  "group": "explore"},
+  "stealth":         {"label": "got in, past or out unseen", "units": 0.8, "short": true,  "group": "stealth"},
+  "physical_feat":   {"label": "a feat of strength, balance or seamanship", "units": 0.6, "short": true,  "group": "physical"},
+  "crafting_trade":  {"label": "made, mended or traded well", "units": 0.6, "short": false, "group": "craft"},
+  "failing_forward": {"label": "a failed attempt that taught something", "units": 0.5, "short": true,  "group": "learn"},
+  "roleplay_beat":   {"label": "played the character true at a cost or a choice", "units": 0.6, "short": false, "group": "rp"},
+  "objective_step":  {"label": "moved an objective forward (not a milestone award)", "units": 1.5, "short": false, "group": "objective"},
+  "mystery_solved":  {"label": "pieced a clue chain together", "units": 2.0, "short": false, "group": "mystery"},
+  "crew_paid":       {"label": "kept the crew paid", "units": 0.5, "short": false, "group": "crew"},
+  "crew_loyalty":    {"label": "earned a crew member's trust or kept a promise", "units": 0.8, "short": false, "group": "crew"},
+  "critical":        {"label": "a moment of luck or brilliance (natural 20)", "units": 0.5, "short": true,  "group": "critical"}
+ },
+ "skill_kind": {"persuasion": "social_win", "deception": "social_win", "intimidation": "social_win", "insight": "clever_play", "performance": "social_win",
+                "stealth": "stealth", "sleight_of_hand": "stealth", "perception": "exploration", "investigation": "exploration", "survival": "exploration",
+                "nature": "exploration", "history": "exploration", "arcana": "exploration", "religion": "exploration", "medicine": "exploration", "animal_handling": "exploration",
+                "athletics": "physical_feat", "acrobatics": "physical_feat"},
+ "dc_scale": [[0, 0.0], [10, 0.25], [13, 0.6], [15, 1.0], [20, 1.5], [25, 2.0]],
+ "auto": {"enabled": true, "success_min_dc": 11, "fail_forward_min_dc": 15, "fail_forward_per_day": 1, "critical_extra": true, "only_party": true,
+          "crew_commands": {"crew-pay.pay": "crew_paid", "crew-motives.event": {"truth_told": "crew_loyalty", "promise_kept": "crew_loyalty", "praised": "crew_loyalty", "treated_fairly": "crew_loyalty", "crew_saved": "crew_loyalty", "danger_shared": "crew_loyalty", "paid_bonus": "crew_paid", "share_given": "crew_paid"}}},
+ "diminish": {"per_group_per_window": [1.0, 0.5, 0.25, 0.0], "same_key_zero": true, "window": "since the last long rest",
+              "note": "The 1st action of a kind since the last long rest counts in full, the 2nd half, the 3rd a quarter, the 4th and later nothing. The same key (same skill + target/topic) twice in one window counts once."},
+ "caps": {
+  "short_pct_of_section": 0.03, "long_pct_of_section": 0.10, "day_pct_of_section": 0.12, "section_pct_of_section": 0.22,
+  "level_up_from_ledger": false,
+  "note": "All percentages are of the section_total in the pack xp.plan (A=324, B=308, C=814 ...). A short rest can take at most 3 percent, a long rest 10, a game day 12, a whole section 22. Also the ledger can never push total XP past the end of the section, and (level_up_from_ledger false) never past one XP short of the next level threshold: levels come from milestone/objective awards."
+ },
+ "pending": {"expire_after_long_rests": 2, "max_entries": 60},
+ "short_rest_kinds_only": true
+}
