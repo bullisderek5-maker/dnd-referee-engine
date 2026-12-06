@@ -1,0 +1,133 @@
+{
+ "_comment": "DMG-2024 build area 7: the ADJUDICATION BRAIN (engine original logic and wording; DMG 2024 ch. 2 'Running the Game' guidance encoded, not quoted). Roll only when the outcome is UNCERTAIN and FAILURE MATTERS; DCs come from the difficulty ladder (resolve.dc_for); outcomes come from a consequence menu keyed by margin; improvised damage and save DCs scale by severity and level (calibrated on the SRD 5.2.1 trap scaling: nuisance and deadly traps at levels 1-4 / 5-10 / 11-16 / 17-20); every improvised answer is written down so it stays canon.",
+ "_source": "engine original; damage/DC calibration from SRD 5.2.1 Traps 'At Higher Levels' (CC-BY-4.0, Wizards of the Coast)",
+ "should_roll": {
+  "certain_success": "no roll: it simply works (narrate it and move on)",
+  "impossible": "no roll: it cannot work as described; say so and offer what could",
+  "take_your_time": "no roll: with no pressure and no cost to failing, it succeeds after the time it takes (charge about ten times the normal time)",
+  "failure_trivial": "no roll: failing would change nothing; give the result",
+  "roll": "roll: the outcome is uncertain and failure changes the story",
+  "passive": "no roll: use the passive score (10 + modifier) when the character is not actively trying or the DM must not tip the players off"
+ },
+ "consequences": {
+  "_comment": "first matching band by margin = total - DC (natural 20 / 1 on attacks are handled by rules.py; ability checks follow the margin).",
+  "bands": [
+   {
+    "id": "triumph",
+    "min": 10,
+    "result": "success",
+    "menu": [
+     "success with a bonus: learn something extra",
+     "success and time saved",
+     "success that impresses a witness (attitude up)"
+    ]
+   },
+   {
+    "id": "clean",
+    "min": 3,
+    "result": "success",
+    "menu": [
+     "clean success"
+    ]
+   },
+   {
+    "id": "at_a_cost",
+    "min": 0,
+    "result": "success",
+    "menu": [
+     "success at a cost: it takes longer",
+     "success at a cost: something breaks or is spent",
+     "success at a cost: someone notices",
+     "success at a cost: a minor wound or exhaustion risk"
+    ]
+   },
+   {
+    "id": "close",
+    "min": -2,
+    "result": "failure",
+    "menu": [
+     "failure with progress: partial result, try again with a new approach",
+     "or success at a cost if the player accepts the cost",
+     "failure, but the next attempt has Advantage"
+    ],
+    "note": "DMG 2024 p.30: success at a cost is offered when a D20 Test fails by only 1 or 2 (dmgwire fix: was -3)"
+   },
+   {
+    "id": "fail",
+    "min": -7,
+    "result": "failure",
+    "menu": [
+     "failure: the plan does not work; the situation stands"
+    ]
+   },
+   {
+    "id": "complication",
+    "min": -999,
+    "result": "failure",
+    "menu": [
+     "failure with a complication: the world reacts",
+     "failure that costs a resource",
+     "failure that opens a new threat"
+    ]
+   }
+  ],
+  "complications_generic": [
+   "noise draws attention",
+   "a tool or piece of gear breaks",
+   "time is lost and a clock ticks",
+   "someone is hurt (improvised damage: setback)",
+   "a witness forms a bad impression",
+   "the target becomes harder (DC +2 next time)"
+  ]
+ },
+ "improvised_damage": {
+  "_comment": "dice by severity x level band. setback = SRD nuisance-trap scale; dangerous = SRD deadly-trap scale; deadly = one band beyond (engine).",
+  "levels": [
+   "1-4",
+   "5-10",
+   "11-16",
+   "17-20"
+  ],
+  "setback": [
+   "1d10",
+   "2d10",
+   "4d10",
+   "10d10"
+  ],
+  "dangerous": [
+   "2d10",
+   "4d10",
+   "10d10",
+   "18d10"
+  ],
+  "deadly": [
+   "4d10",
+   "10d10",
+   "18d10",
+   "24d10"
+  ]
+ },
+ "improvised_save_dc": {
+  "setback": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "dangerous": [
+   13,
+   15,
+   17,
+   19
+  ],
+  "deadly": [
+   15,
+   17,
+   19,
+   21
+  ]
+ },
+ "canon": {
+  "_comment": "improvised answers ledger: a later answer to the same question must match unless the DM supersedes it (forward pivot: the old answer stays in history, never rewritten)."
+ }
+}

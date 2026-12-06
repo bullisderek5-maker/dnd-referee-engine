@@ -193,6 +193,11 @@ def emit(ctx, command, res, extra=None, ok=None):
         _KN.on_emit(ctx, command, raw_facts, out)
     except Exception:
         pass
+    try:                                    # Phase 3 (2026-12-05): DM-only `phase3_dm_only` packet (owed fortune, envelopes due, contract watch, planar status); table setting phase3_seams=off silences it
+        import phase3_hooks
+        phase3_hooks.on_emit(ctx, command, raw_facts, out)
+    except Exception:
+        pass
     try:                                    # FB-60: away >= threshold in REAL time -> prominent rebuild line (clears with `resume-brief ack`)
         _rf = getattr(ctx, "resume_flag", None)
         if _rf and command not in ("resume-brief", "table-settings"):
@@ -2074,7 +2079,7 @@ def cmd_offscreen(ctx, a):
         if act == "status":
             pend = OS.pending(st)
             return res(True, f"offscreen: {len(pend)} pending, {sum(1 for e in st['events'] if e['status'] == 'revealed')} revealed, {sum(1 for e in pend if e['needs_review'])} need the co-DM (DM-only detail in facts)",
-                       [{"type": "offscreen_status", "dm_only": True, "matt_absent": OS.matt_absent(), "silent": {k: bool(v.get("silent")) for k, v in st["profiles"].items()},
+                       [{"type": "offscreen_status", "dm_only": True, "owner_absent": OS.owner_absent(), "silent": {k: bool(v.get("silent")) for k, v in st["profiles"].items()},
                          "next_due": {k: OS.when_label(v) for k, v in st["next_due"].items()}, "pending": pend}])
         if act == "tick":
             import cli_v2
@@ -2626,6 +2631,23 @@ def build_parser():
     cli_voice.register(sp, add, {"emit": emit})
     import environment                                # FB-156: environment tracker + tier-weighted encounter pool (DM-only)
     environment.register(sp, add, {"emit": emit})
+    import cli_dmg                                    # DMG-2024 build (2026-12-05): rules stack, treasure, equipment, encounter running, adjudication, adventure, campaign, exploration, social/languages, world/dangers/bastions
+    cli_dmg.register(sp, add, {"emit": emit})
+    try:                                              # Creature Arc Director (2026-12-05): `bestiary domain|arc|pressure|roll|signs|mask ...` (DM-only)
+        import bestiary_director as _bestiary
+        _bestiary.register(sp, add, {"emit": emit})
+    except Exception:
+        pass
+    try:                                              # Phase 3 (2026-12-05): envelopes, fortune, contract, rumor, planar, adapt, item, offscreen-table/news, ecology, phase3-status
+        import cli_phase3
+        cli_phase3.register(sp, add, {"emit": emit})
+    except Exception:
+        pass
+    try:                                              # Curious Director #8 (2026-12-05): `council <companion>` (war council), `curious ...`, `director-report` (DM-only)
+        import cli_curious
+        cli_curious.register(sp, add, {"emit": emit})
+    except Exception:
+        pass
     return p
 
 

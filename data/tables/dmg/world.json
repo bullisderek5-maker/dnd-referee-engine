@@ -1,0 +1,27 @@
+{
+ "_comment": "DMG-2024 build area 10 (world): settlements, gods and divine intervention, planes and planar travel. ENGINE ORIGINAL logic and wording (DMG 2024 ch. 5-6 world-building guidance encoded); the magic-shop availability by settlement size and crafting-material odds follow SRD 5.2.1 Magic Item Values / Crafting. Deities are NAMED per campaign but narrated only from lore files (FB-87 lore lock: lore.py) - this table holds mechanics, never deity text.",
+ "_source": "engine original + SRD 5.2.1 (CC-BY-4.0) magic item availability",
+ "settlements": {
+  "sizes": {"thorp": {"pop": [10, 80], "shops": [], "magic": []}, "hamlet": {"pop": [80, 400], "shops": ["general store", "tavern"], "magic": []},
+            "village": {"pop": [400, 1000], "shops": ["general store", "tavern", "smith", "shrine"], "magic": ["common"]},
+            "town": {"pop": [1000, 6000], "shops": ["market", "inns", "smiths", "temple", "stables", "apothecary"], "magic": ["common"]},
+            "city": {"pop": [6000, 25000], "shops": ["markets", "guild halls", "temples", "alchemist", "armourer", "scribe"], "magic": ["common", "uncommon", "rare"]},
+            "metropolis": {"pop": [25000, 500000], "shops": ["everything for coin"], "magic": ["common", "uncommon", "rare", "very_rare"]}},
+  "governments": ["council of elders", "hereditary lord", "elected mayor", "merchant guilds", "temple theocracy", "military governor", "crime syndicate behind a puppet", "magocracy", "harbour master and a council of captains", "no one (anarchy)"],
+  "traits": ["famous for one craft", "rife with spies", "built on ruins", "a holy site", "plagued by a monster", "ruled by fear", "a crossroads of trade", "strictly lawful", "corrupt watch", "recently burned", "a festival town", "a refuge for exiles", "fog-bound", "rich and decadent", "a frontier outpost"],
+  "materials_chance": {"city": 0.75, "metropolis": 0.75, "other": 0.25}
+ },
+ "divine": {
+  "_comment": "engine original DIVINE INTERVENTION for anyone who prays in need (the Cleric's class feature is separate and follows its own rule): chance in percent = devotion (0-10, from faith renown and deeds) + stakes bonus (dire +5, world +10); answered at most once per 7 days per supplicant; an answer is the deity's style, never a spell the DM did not choose.",
+  "stakes_bonus": {"personal": 0, "dire": 5, "world": 10}, "cooldown_days": 7,
+  "answers": ["a sign (an omen that points the way)", "a nudge (the next roll that matters has Advantage)", "a shelter (danger passes the supplicant by for a moment)", "a voice (a few words, in the deity's manner)", "a miracle (the DM chooses a spell-like effect fitting the faith)"]
+ },
+ "planes": {
+  "list": {"material": {"kind": "Material Plane"}, "feywild": {"kind": "echo plane", "traits": ["time runs strangely", "emotions are vivid"]}, "shadowfell": {"kind": "echo plane", "traits": ["despair (Wisdom saves against gloom)", "dim light everywhere"]},
+           "ethereal": {"kind": "transitive", "traits": ["see into the Material as grey mist"]}, "astral": {"kind": "transitive", "traits": ["no ageing, no hunger", "move by thought"]},
+           "water": {"kind": "inner (elemental)", "traits": ["deep water everywhere", "no air without magic"]}, "air": {"kind": "inner (elemental)", "traits": ["endless sky", "strong wind"]}, "fire": {"kind": "inner (elemental)", "traits": ["extreme heat", "burning"]}, "earth": {"kind": "inner (elemental)", "traits": ["solid stone", "darkness"]},
+           "nine_hells": {"kind": "outer (lawful evil)", "traits": ["contracts bind", "devils"]}, "avernus": {"kind": "outer (first layer of the Nine Hells)", "traits": ["extreme heat", "strong wind", "the Blood War rages"]}, "abyss": {"kind": "outer (chaotic evil)", "traits": ["demons", "corruption"]}, "mount_celestia": {"kind": "outer (lawful good)", "traits": ["celestials", "holy light"]}},
+  "travel": {"plane_shift": "level 7 spell; a tuning fork attuned to the plane (250 gp component)", "portal": "a fixed or shifting gate opened by a KEY", "gate": "level 9 spell", "astral_ship": "a spelljamming vessel through the Astral Sea", "etherealness": "Etherealness / Oil of Etherealness"},
+  "portal_keys": ["a specific item carried through", "a time (dawn, a new moon, a tide)", "a spoken phrase or sung note", "a condition (bleeding, holding hands, dying)", "a deed done at the threshold"]
+ }
+}

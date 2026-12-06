@@ -1,0 +1,98 @@
+{
+ "_comment": "DMG-2024 build area 2: the TREASURE ECONOMY tables. Loot is a decision the DM makes AHEAD of time: hoards are sized by tier and flavored by a theme, magic items are gated by party level and paced by an award cadence. The hoard/individual coin math, value bands, rarity weights, cadence targets, themes and art generator are ENGINE ORIGINAL (calibrated to the 2024 wealth curve, not copied from any book table; DMG 2024 ch. 7 'Treasure' is the guidance cited by page in book_ref). Rarity values, crafting time/cost, tools, resilience, sentient-item tables and the 1 lb = 50 coins weight are SRD 5.2.1 facts; trade-good prices are SRD 5.1.",
+ "_source": "engine original + SRD 5.2.1 (CC-BY-4.0, Wizards of the Coast; see dmgprofile.SRD_ATTRIBUTION) + SRD 5.1 trade goods (CC-BY-4.0)",
+ "book_ref": {"guidance": "DMG 2024 ch. 7 Treasure (your own copy)", "srd": "SRD 5.2.1 pp. 204-208 (Magic Items, Rarity, Crafting, Sentient)"},
+ "coins_per_lb": 50,
+ "individual": {
+  "_comment": "per defeated creature that would carry coin (engine original). dice x mult in coin.",
+  "by_tier": {"1": {"dice": "3d6", "mult": 1, "coin": "gp"}, "2": {"dice": "2d8", "mult": 10, "coin": "gp"}, "3": {"dice": "2d10", "mult": 10, "coin": "pp"}, "4": {"dice": "2d8", "mult": 100, "coin": "pp"}}
+ },
+ "hoard": {
+  "_comment": "engine original hoard math by tier. coins: dice x mult gp (a share is paid in pp/sp for texture). gems/art: count dice and the value bands they draw from. magic: count dice (rarity drawn by level, category by theme). trade: chance and count of trade-good lots; bars: chance of trade bars.",
+  "by_tier": {
+   "1": {"coins": {"dice": "3d6", "mult": 20}, "gems": {"count": "1d4", "bands": [10, 25, 50]}, "art": {"count": "1d2-1", "bands": [25, 50]}, "magic": {"count": "1d3"}, "trade": {"p": 0.35, "count": "1d3"}, "bars": {"p": 0.10, "count": "1d2", "metal": ["silver"]}},
+   "2": {"coins": {"dice": "4d6", "mult": 100}, "gems": {"count": "1d6", "bands": [50, 100, 250]}, "art": {"count": "1d4", "bands": [100, 250]}, "magic": {"count": "1d4"}, "trade": {"p": 0.45, "count": "1d4"}, "bars": {"p": 0.25, "count": "1d4", "metal": ["silver", "gold"]}},
+   "3": {"coins": {"dice": "6d6", "mult": 400}, "gems": {"count": "2d4", "bands": [250, 500, 1000]}, "art": {"count": "1d6", "bands": [750, 1000, 2500]}, "magic": {"count": "1d4+1"}, "trade": {"p": 0.5, "count": "1d6"}, "bars": {"p": 0.4, "count": "2d4", "metal": ["gold", "platinum"]}},
+   "4": {"coins": {"dice": "8d6", "mult": 1500}, "gems": {"count": "2d6", "bands": [1000, 2500, 5000, 7500]}, "art": {"count": "1d8", "bands": [2500, 7500]}, "magic": {"count": "1d6+1"}, "trade": {"p": 0.5, "count": "1d8"}, "bars": {"p": 0.5, "count": "2d6", "metal": ["gold", "platinum"]}}
+  },
+  "pp_share": 0.2
+ },
+ "gems": {
+  "10": ["clear quartz", "banded agate", "hematite", "obsidian", "red jasper", "smoky quartz"],
+  "25": ["carnelian", "onyx", "bloodstone", "moonstone", "citrine"],
+  "50": ["amethyst", "garnet", "green jade", "chalcedony", "zircon"],
+  "100": ["red coral", "white pearl", "spinel", "tourmaline", "jet"],
+  "250": ["aquamarine", "peridot", "golden topaz", "violet garnet"],
+  "500": ["alexandrite", "black pearl", "deep blue spinel"],
+  "750": ["fire opal", "yellow sapphire", "imperial topaz"],
+  "1000": ["emerald", "white opal", "blue sapphire"],
+  "2500": ["ruby", "star sapphire", "black opal"],
+  "5000": ["diamond", "jacinth", "star ruby"],
+  "7500": ["flawless diamond", "dragon-eye ruby"]
+ },
+ "art": {
+  "_comment": "engine original art generator: material x form x motif, value from the band drawn.",
+  "materials": {"25": ["carved bone", "silvered wood", "painted ceramic"], "50": ["silver", "ivory", "fine silk"], "100": ["silver and garnet", "gilded wood"], "250": ["gold leaf", "jade", "embroidered velvet"], "750": ["gold", "electrum and pearl"], "1000": ["gold and gemstones", "mithral wire"], "2500": ["platinum", "enamelled gold"], "7500": ["jewelled platinum", "orichalcum"]},
+  "forms": ["chalice", "idol", "brooch", "circlet", "music box", "tapestry", "reliquary", "bracelet", "mask", "comb", "seal ring", "figurine", "candelabrum", "icon"],
+  "motifs": ["a hunting scene", "a coiled serpent", "a forgotten saint", "stars and moons", "a battle at sea", "climbing vines", "a crowned beast", "the maker's mark", "a city skyline", "dancers"]
+ },
+ "trade_goods": {
+  "_comment": "SRD 5.1 trade-good prices (price per unit). A hoard lot is 1d10 units.",
+  "items": {"wheat (1 lb)": 0.01, "flour (1 lb)": 0.02, "salt (1 lb)": 0.05, "iron (1 lb)": 0.1, "canvas (1 sq yd)": 0.1, "copper (1 lb)": 0.5, "cotton cloth (1 sq yd)": 0.5, "ginger (1 lb)": 1, "cinnamon (1 lb)": 2, "pepper (1 lb)": 2, "cloves (1 lb)": 3, "linen (1 sq yd)": 5, "silk (1 sq yd)": 10, "saffron (1 lb)": 15}
+ },
+ "bars": {"_comment": "derived from 50 coins = 1 lb: a 1-lb bar of a metal is worth 50 of that metal's coins", "silver": 5, "gold": 50, "platinum": 500},
+ "rarity_by_level": {
+  "_comment": "engine original: weights for the rarity of a magic item drawn for a party of this level. A rarity with no weight is GATED (never drawn at that level). DM can still award anything by name.",
+  "1-4": {"common": 45, "uncommon": 50, "rare": 5},
+  "5-10": {"common": 10, "uncommon": 40, "rare": 42, "very_rare": 8},
+  "11-16": {"uncommon": 15, "rare": 40, "very_rare": 38, "legendary": 7},
+  "17-20": {"rare": 20, "very_rare": 45, "legendary": 35}
+ },
+ "max_rarity_by_level": {"1-4": "rare", "5-10": "very_rare", "11-16": "legendary", "17-20": "legendary"},
+ "cadence": {
+  "_comment": "engine original award cadence for a party of 4: cumulative permanent magic items the party should have found by each level (consumables are extra). Scaled by party_size/4. behind = more than 1.5 items under target; ahead = more than 2 over.",
+  "target_by_level": {"1": 1, "2": 2, "3": 3, "4": 4, "5": 6, "6": 7, "7": 8, "8": 10, "9": 11, "10": 12, "11": 14, "12": 15, "13": 17, "14": 18, "15": 20, "16": 21, "17": 23, "18": 25, "19": 27, "20": 30},
+  "behind_margin": 1.5, "ahead_margin": 2
+ },
+ "themes": {
+  "_comment": "category weights for magic items drawn in a themed hoard (engine original names). Campaigns add their own themes in dmg_profile.json treasure.themes.",
+  "arcane": {"Wand": 20, "Staff": 10, "Scroll": 25, "Ring": 15, "Wondrous Item": 20, "Potion": 10},
+  "martial": {"Weapon": 40, "Armor": 30, "Potion": 15, "Wondrous Item": 15},
+  "practical": {"Wondrous Item": 45, "Potion": 35, "Ring": 10, "Scroll": 10},
+  "sacred": {"Wondrous Item": 30, "Rod": 15, "Scroll": 20, "Potion": 20, "Armor": 15},
+  "mixed": {"Wondrous Item": 30, "Potion": 20, "Weapon": 12, "Armor": 8, "Ring": 8, "Scroll": 10, "Wand": 6, "Staff": 3, "Rod": 3}
+ },
+ "values_gp": {"common": 100, "uncommon": 400, "rare": 4000, "very_rare": 40000, "legendary": 200000, "artifact": null},
+ "consumable_value_factor": 0.5,
+ "attunement": {"slots": 3, "time": "a Short Rest focused on the item", "cursed_lock": "attunement to a cursed item cannot be ended voluntarily until the curse is broken"},
+ "crafting": {
+  "time_days": {"common": 5, "uncommon": 10, "rare": 50, "very_rare": 125, "legendary": 250},
+  "cost_gp": {"common": 50, "uncommon": 200, "rare": 2000, "very_rare": 20000, "legendary": 100000},
+  "consumable_factor": 0.5, "hours_per_day": 8, "default_max_assistants": 1, "needs": "Arcana proficiency (crafter and assistants), the category's tool, every spell the item casts prepared each day",
+  "materials_chance": {"city": 0.75, "other": 0.25}, "materials_retry_days": 7,
+  "tools": {"Armor": "Leatherworker's, Smith's or Weaver's Tools (by armor)", "Potion": "Alchemist's Supplies or Herbalism Kit", "Ring": "Jeweler's Tools", "Rod": "Woodcarver's Tools", "Scroll": "Calligrapher's Supplies", "Staff": "Woodcarver's Tools", "Wand": "Woodcarver's Tools", "Weapon": "Leatherworker's, Smith's or Woodcarver's Tools (by weapon)", "Wondrous Item": "Tinker's Tools or the base item's tool"}
+ },
+ "resilience": {"rule": "a magic item is at least as durable as its mundane kind; most (not Potions or Scrolls) have Resistance to all damage; an Artifact is destroyed only by its special means"},
+ "sentient": {
+  "_comment": "SRD 5.2.1 sentient-item generator facts (engine wording).",
+  "abilities": "4d6kh3 for Intelligence, Wisdom and Charisma",
+  "alignment_d100": [[15, "Lawful Good"], [35, "Neutral Good"], [50, "Chaotic Good"], [63, "Lawful Neutral"], [73, "Neutral"], [85, "Chaotic Neutral"], [89, "Lawful Evil"], [96, "Neutral Evil"], [100, "Chaotic Evil"]],
+  "communication_d10": [[6, "emotion (sends feelings to its bearer)"], [9, "speech (one or more languages)"], [10, "speech and telepathy with its bearer"]],
+  "senses_d4": ["hearing and vision 30 ft", "hearing and vision 60 ft", "hearing and vision 120 ft", "hearing and Darkvision 120 ft"],
+  "purpose_d10": ["aligned (opposes the opposite alignment)", "bane (a creature type)", "creator seeker", "destiny seeker", "destroyer", "glory seeker", "lore seeker", "protector (a kind of creature)", "soulmate seeker (another sentient item)", "templar (a deity's servants)"],
+  "conflict_dc": "12 + the item's Charisma modifier (Charisma save by the bearer)",
+  "demands": ["chase my dreams", "get rid of it", "it's time for a change", "keep me close"],
+  "refusal": ["block attunement", "suppress activated properties", "try to take control (Charmed 1d12 hours on a failed save; once per dawn)"]
+ },
+ "curse_overlays": {
+  "_comment": "engine original: curses a DM can lay on ANY item (the SRD flags some items cursed already). Identify does not reveal a curse; attunement locks.",
+  "list": [
+   {"id": "clinging", "effect": "the bearer cannot willingly drop or give it away; it returns to their pack by dawn"},
+   {"id": "thirsting", "effect": "after each Long Rest the bearer must feed it (a drop of blood: 1 HP that cannot be restored until the next rest) or it goes inert"},
+   {"id": "whispering", "effect": "it murmurs at night; the bearer gains no benefit from a Long Rest on a failed DC 13 Wisdom save"},
+   {"id": "betraying", "effect": "on a natural 1 with any D20 Test while carrying it, the item's power turns against its bearer for one turn"},
+   {"id": "marking", "effect": "a sigil appears on the bearer's skin; a named enemy or faction can track it"},
+   {"id": "greedy", "effect": "the bearer has Disadvantage on Insight checks about anyone holding coin or treasure"}
+  ]
+ }
+}

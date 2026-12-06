@@ -110,7 +110,7 @@ def profile(st, pid):
 
 
 # ---------------------------------------------------------------- helpers
-def matt_absent():
+def owner_absent():
     """Absent unless crew_motives.json says the co-DM is present (default: absent -> the DM solo)."""
     try:
         if _sid() != SCOPE_ID:          # other campaigns run this only for characters apart from the POV scene
@@ -269,7 +269,7 @@ def on_time(t0, t1, roller, sid=None):
             return []
         st = load(_sid())
         facts, changed = [], False
-        absent = matt_absent()
+        absent = owner_absent()
         try:                                              # FB-57: anyone NOT in the POV scene (split group / ship camp) lives their own life; never dormant
             import party as _PT, pov as _PV
             apart = set(_PV.apart_sys_ids(_PT.load(create=False))) if (_PT.gated() and _PT.exists()) else set()

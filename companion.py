@@ -190,8 +190,8 @@ def merge_permanent(st):
     if st.get("scope", SCOPE_ID) != SCOPE_ID:      # FB-114: the sea roster never enters another campaign
         return added
     for c in seed.get("permanent", []):
-        if c["id"] in st.setdefault("permanent", {}):
-            continue
+        if c["id"] in st.setdefault("permanent", {}) or c["id"] in st.get("pool", {}) or c["id"] in st.get("_permanent_retired", {}):
+            continue                                  # a promoted companion lives in the pool, not the permanent list
         st["permanent"][c["id"]] = {"concept": c, "state": {"status": "companion", "bond": 8, "mood_baseline": 0, "mood": 0, "flags": {"aboard": True, "permanent": True, "join_condition_met": True, "secret_learned": False,
                                     "romance": "romanceable (the DM): VERY high starting thresholds; decided by the affinity system (crew_motives.json affinity block); default response is dry deflection (temperament), not a lock"}, "events": [], "perk_used_day": None, "last_bond_day": {}, "level": 2, "sheet": c.get("hand_sheet"), "met_t": None}}
         _log(st, "permanent", f"{c['id']} registered as a PERMANENT promoted companion (bond 8, level-linked; FB-55: additional, the A/B test is untouched)")
@@ -265,6 +265,53 @@ def pool_view(st, dm=False):
     return rows
 
 
+ABOARD = ("engaged", "companion", "permanent", "aboard", "joined")
+
+
+def can_go_under(st, cid):
+    """Underwater-capable now: breathes water (water_bound) OR has a temporary means unlocked at its current level
+    (pool[cid].underwater_temp = {"level": N, "how": "..."}: Water Breathing spell, an aquatic form, a potion habit...)."""
+    c = st["pool"].get(cid, {})
+    if c.get("water_bound"):
+        return True
+    t = c.get("underwater_temp")
+    return bool(t) and st["state"].get(cid, {}).get("level", 0) >= t.get("level", 99)
+
+
+def breath_weights(st, cands):
+    """BREATH BALANCE (GENERAL, off unless settings.breath_balance is on; built for water-heavy campaigns). A SOFT nudge, never a
+    filter: while fewer than settings.breath_balance_min (default 4) of everyone aboard (the PCs in settings.breath_balance_pcs plus
+    every aboard companion) can operate underwater, water-capable candidates weigh settings.breath_balance_boost (default 3) in the
+    draw; once the minimum is met, everyone weighs 1. Returns {candidate: weight}."""
+    cfg = st.get("settings", {})
+    w = {c: 1 for c in cands}
+    if not cfg.get("breath_balance"):
+        return w
+    pcs = cfg.get("breath_balance_pcs", {})
+    aboard = [cid for cid, s in st["state"].items() if s.get("status") in ABOARD and cid in st["pool"]]
+    under = sum(1 for v in pcs.values() if v) + sum(1 for cid in aboard if can_go_under(st, cid))
+    if under < cfg.get("breath_balance_min", 4):
+        if cfg.get("breath_balance_mode") == "alternate":
+            # ALTERNATE: until the core is met, arrivals go back and forth. The type of the most recent
+            # arrival (latest activated intro-clock slot) decides: after an air-breather -> water-capable only; after a water-capable
+            # -> air-breather only. Never empties the draw (falls back to everyone at weight 1).
+            last = last_arrival(st)
+            want_water = True if last is None else not can_go_under(st, last)
+            pick = {c: 1 for c in cands if can_go_under(st, c) == want_water}
+            return pick or w
+        boost = cfg.get("breath_balance_boost", 3)
+        for c in cands:
+            if can_go_under(st, c):
+                w[c] = boost
+    return w
+
+
+def last_arrival(st):
+    """The most recently arrived companion (latest activated intro-clock slot), or None."""
+    slots = [s for s in (st.get("introclock") or {}).get("slots", []) if s.get("filled_by") and s.get("activated_t")]
+    return max(slots, key=lambda s: s["activated_t"])["filled_by"] if slots else None
+
+
 def draw(st, rl, force=None, redraw=False):
     ab = st["ab_test"]
     if ab.get("draw") and not redraw:
@@ -284,7 +331,7 @@ def draw(st, rl, force=None, redraw=False):
             raise CompanionError(f"{force!r} is not drawable (status {st['state'].get(cid, {}).get('status')})")
         rec = {"id": cid, "forced": True, "at": time.strftime("%Y-%m-%d %H:%M:%S")}
     else:
-        pick, x, tot = rl.draw({c: 1 for c in cands}, who="companion", context="A/B test: which companion is introduced")
+        pick, x, tot = rl.draw(breath_weights(st, cands), who="companion", context="A/B test: which companion is introduced")
         rec = {"id": pick, "forced": False, "x": round(x, 4), "of": tot, "candidates": cands, "at": time.strftime("%Y-%m-%d %H:%M:%S")}
     ab["draw"], ab["status"] = rec, "drawn"
     st["state"][rec["id"]]["status"] = "drawn"
@@ -569,6 +616,8 @@ def perk(st, cid, now_t, use=False):
     st_ = st["settings"]
     if s["status"] in ("pool", "drawn", "scheduled"):
         return {"available": False, "why": "not introduced"}
+    if s["status"] in ("lapsed", "left"):                                       # 2026-12-02 outward gravity: a lapsed companion is cold; the perk is off until the party comes back for them
+        return {"available": False, "why": [f"{s['status']}: their pleas went unanswered"], "perk": c.get("perk")}
     why = []
     if s["bond"] < st_["perk_bond"]:
         why.append(f"bond {s['bond']} < {st_['perk_bond']}")
@@ -635,6 +684,12 @@ def relevel(st, pc_level, sid=None):
         lv = companion_level(pc_level, st["settings"]["level_offset"])
         if lv == s.get("level"):
             out.append({"id": cid, "level": lv, "changed": False})
+            continue
+        if (st["pool"].get(cid) or {}).get("level_linked"):         # hand-built, level-LINKED companions level through
+            out.append({"id": cid, "level": lv, "from": s.get("level"), "changed": True, "linked": True})     # their own level-up flow on their
+            s["level"] = lv                                          # hand sheets; never overwrite them with an SRD projection here
+            st["roster"][cid] = roster_entry(st, cid)
+            _log(st, "relevel", f"{cid} -> level {lv} (level-linked: sheet via relevel_linked)", pc_level=pc_level)
             continue
         old = s.get("sheet")
         new = sheet_path(cid, lv, sid)

@@ -8,16 +8,16 @@
   "ruin":        {"label": "a ruin, shrine or wreck", "none": 28, "cat_mult": {"dream": 1.5, "nightmare": 1.8, "omen": 1.6, "visitor": 1.5, "environment": 1.2, "sea": 0.3, "sabotage": 0.3}}
  },
  "categories": {
-  "dream":       {"label": "a dream", "base": 10, "short": 0.0, "clocks": [["sunless_call", 1.0]]},
-  "nightmare":   {"label": "a nightmare", "base": 6, "short": 0.0, "clocks": [["sunless_call", 1.5], ["drowned_muster", 1.0]]},
-  "visitor":     {"label": "a visitor in the night", "base": 5, "short": 0.6, "clocks": [["sunless_call", 1.0], ["drowned_muster", 1.0], ["lantern_guild", 0.8]]},
-  "watch":       {"label": "a watch event", "base": 6, "short": 0.8, "clocks": [["the free city_hunt", 0.6], ["admirals_reach", 0.6]]},
+  "dream":       {"label": "a dream", "base": 10, "short": 0.0, "clocks": [["patron_call", 1.0]]},
+  "nightmare":   {"label": "a nightmare", "base": 6, "short": 0.0, "clocks": [["patron_call", 1.5], ["dead_rising", 1.0]]},
+  "visitor":     {"label": "a visitor in the night", "base": 5, "short": 0.6, "clocks": [["patron_call", 1.0], ["dead_rising", 1.0], ["smugglers_guild", 0.8]]},
+  "watch":       {"label": "a watch event", "base": 6, "short": 0.8, "clocks": [["city_hunt", 0.6], ["navy_reach", 0.6]]},
   "crew":        {"label": "a crew moment", "base": 7, "short": 0.9, "clocks": [["crew_morale", 2.0]]},
   "environment": {"label": "the weather or the place", "base": 5, "short": 0.8, "clocks": [["storm_front", 2.0], ["supplies", 1.0]]},
-  "raid":        {"label": "boarders or a raid", "base": 3, "short": 0.5, "clocks": [["the free city_hunt", 3.0], ["admirals_reach", 2.0], ["lantern_guild", 1.0]]},
+  "raid":        {"label": "boarders or a raid", "base": 3, "short": 0.5, "clocks": [["city_hunt", 3.0], ["navy_reach", 2.0], ["smugglers_guild", 1.0]]},
   "sea":         {"label": "a sea event", "base": 4, "short": 0.7, "clocks": [["storm_front", 1.0], ["hull", 1.0], ["rigging", 0.8]]},
-  "sabotage":    {"label": "sabotage", "base": 2, "short": 0.4, "clocks": [["the free city_hunt", 1.5], ["crew_morale", 1.5], ["lantern_guild", 1.0]]},
-  "omen":        {"label": "a gift or an omen", "base": 4, "short": 0.5, "clocks": [["sunless_call", 0.8]]}
+  "sabotage":    {"label": "sabotage", "base": 2, "short": 0.4, "clocks": [["city_hunt", 1.5], ["crew_morale", 1.5], ["smugglers_guild", 1.0]]},
+  "omen":        {"label": "a gift or an omen", "base": 4, "short": 0.5, "clocks": [["patron_call", 0.8]]}
  },
  "short_rest": {"none_mult": 2.2, "interrupt_minutes_dice": "1d5", "note": "A short rest is one hour. A dream cannot happen in an hour. An interrupted short rest gives NO benefit (hit dice are not spent; the party may start again)."},
  "long_rest": {"hours": 8, "interrupt_hour_dice": "1d8-1", "note": "Hours rested before a waking interruption = the roll (0..7). 2024 SRD 5.2.1 'Interrupting the Rest': if you rested at least 1 hour before the interruption you gain the benefits of a SHORT rest; fewer than 1 hour = nothing. Initiative, a spell above cantrip, any damage, or 1 hour of exertion interrupts."},

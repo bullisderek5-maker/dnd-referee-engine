@@ -1,0 +1,15 @@
+{
+ "_comment": "Curious Director (#8) JOLTS: what the boredom alarm hands the director as the next beat. GENERAL kinds; `source` names an engine system that can supply the concrete content (adapter in boredom.py: envelopes #7, fortune #10, adaptive opposition #4 (adapt.py), bestiary_director rare events); with no source content the general text + the campaign flavor is used. A kind used within `cooldown_beats` is not offered again.",
+ "schema": 1,
+ "kinds": {
+  "ambush": {"pillar": "combat", "text": "Something hits the party first, on ground the party did not choose.", "source": "adapt"},
+  "revelation": {"pillar": "exploration", "text": "A truth lands that reframes the last scene.", "source": null},
+  "envelope_opens": {"pillar": "social", "text": "An old choice comes due: a sealed consequence opens.", "source": "envelopes"},
+  "rival": {"pillar": "social", "text": "A rival shows up wanting the same thing, today.", "source": null},
+  "weird_event": {"pillar": "exploration", "text": "The world does something strange that demands a look.", "source": "bestiary"},
+  "fortune_beat": {"pillar": "exploration", "text": "Luck owed comes back as story: a door left open, a stranger in the party's debt.", "source": "fortune"},
+  "time_pressure": {"pillar": "combat", "text": "A clock starts where everyone can hear it ticking.", "source": null},
+  "betrayal_hint": {"pillar": "social", "text": "Someone the party relies on is seen where they should not be.", "source": null},
+  "turn_of_weather": {"pillar": "exploration", "text": "The weather or terrain turns and forces a decision now.", "source": null}
+ }
+}

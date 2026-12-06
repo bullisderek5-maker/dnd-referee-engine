@@ -94,7 +94,7 @@
    "notes": "Scaffold only; PROVISIONAL. Vecna's cult, undead and liches, aberrations (Vecna's eye, the Far Realm), and a wide multiverse spread of places. The CR band runs far above party level 5 (stretch 15): most S creatures here are set pieces until the party grows."
   },
   "demoworld_landing": {
-   "label": "Faerun landing 1: the Barrow Vault (Rashemi highlands, Velsharoon)",
+   "label": "Highland barrow one-shot (sample profile)",
    "scopes": ["demo_landing"],
    "packs": ["demo_landing"],
    "default_environment": "graveyard",
@@ -107,7 +107,7 @@
    "ban_exempt_names": [],
    "hooks": {},
    "sources": ["packs/demo_landing/pack.json", "packs/demo_landing/player_brief.md", "packs/demo_landing/campaign/cast.json"],
-   "notes": "A necromancy vault sacred to Velsharoon in cold highlands: undead of every kind, the Red Wizards' rival crew, highland beasts."
+   "notes": "A necromancy vault in cold highlands: undead of every kind, a rival crew of necromancers, highland beasts."
   },
   "demo_camp": {
    "label": "The Cobalt Camp (kobold hill camp, level 3)",

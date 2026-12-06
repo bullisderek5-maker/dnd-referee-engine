@@ -190,6 +190,20 @@ class Director:
         band = self.band(val)
         out = {"drift": val, "parts": parts, "band": band}
         self.log("DIRECTOR", actor="director", data={"drift": val, "parts": parts, "band": band})
+        try:                                                    # DMG-2024 area 4: the active ADVENTURE object (next situation, open routes, untaken hooks as carriers)
+            import adventure as _ADV
+            av = _ADV.director_view(self.g)
+            if av:
+                out["adventure"] = av
+        except Exception:
+            pass
+        try:                                                    # Curious Director #8: which beat kind is due (known/stretch/wild, floors, boredom); only when curious_director=steer; read-only, no draw
+            import curious_director as _CUR
+            cv = _CUR.preview(self.g)
+            if cv:
+                out["curious"] = cv
+        except Exception:
+            pass
         if band == "nudge":
             out["soft_nudge_available"] = self.soft_nudge()
         elif band in ("pivot", "driver"):

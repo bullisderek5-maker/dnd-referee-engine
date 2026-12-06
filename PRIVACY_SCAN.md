@@ -1,6 +1,6 @@
 # PRIVACY SCAN — publication gate
 
-**Result: PASS.** Zero occurrences of any private/personal/campaign string across the entire output tree.
+**Result (v2.0.0): PASS.** Zero occurrences of any private/personal/campaign string across every git-tracked file.
 
 > This report is itself part of the published tree, so it deliberately **does not spell out** the private
 > strings it checked for (doing so would re-introduce them). They are described by category. The exact
@@ -30,8 +30,35 @@
 > companion-building, voice/onion and all other machinery is intact — only the campaign's *instances*
 > were removed. The full scan below was re-run to zero across every git-tracked file afterward.
 
+> **v2.0.0 pass (2026-12-06).** Everything new in v2 went through the same three passes: (1) **file selection**
+> (only general machinery and default tables; no campaign profiles, players, seeds, sealed material or book layer),
+> (2) a **content-remnant pass** (campaign premises, places, factions, arc names and character-specific lens labels
+> rewritten as neutral examples or removed from tables; per-campaign aliases emptied; creature names checked against
+> the bundled SRD), and (3) an **identity pass** (the two real players became the neutral roles `host` / `guest`;
+> every personal path became an env var with no personal default; the owner's design notes became neutral
+> comments). The scan below was then re-run over **every git-tracked file** (379) and found zero hits. It also
+> caught a few leftovers in v1 data tables (two campaign arc ids and a faction id used as rest-event clocks, a
+> campaign-specific patron, a few cast names in the generic name pools, a past one-shot's location label and the
+> co-player's name in a sources list); those were genericized in v2.
+>
+> **v2 checks added:**
+> - a **term list harvested automatically** from the private campaigns (every proper noun in their canon, cast,
+>   crew, companion, party, quest and profile files that is not an English word or already in the v1 tree), plus a
+>   curated list (owner, family, co-player, handles, e-mail, phone, drive and vault paths, every campaign id and name,
+>   every named PC/companion/NPC/ship/place/faction/arc), matched case-insensitively with word boundaries
+>   (case-sensitive for names that are also English words);
+> - a **phrase check** (multi-word capitalized names that occur in the private campaign files but not in the SRD);
+> - a **secret/credential sweep** (API-key, token and private-key patterns);
+> - a **book-text guard**: no run of 12 consecutive words from any scanned rulebook (the DMG, Monster Manual and
+>   adventure scans) appears in any tracked file. The only overlap is inside `data/tables/dmg/magic_items_srd521.json`,
+>   whose header fields are CC-BY SRD 5.2.1 text (attributed in the file).
+>
+> **Allowed exceptions (by category):** the repository's own clone URL in `README.md` / `GETTING_STARTED.md`
+> necessarily names the hosting account; published D&D terms (settings, deities, SRD creature and spell names);
+> the CC-BY SRD data and its attribution.
+
 - **Scope:** every `.py`, `.json`, `.md`, `.txt`, `.jsonl` file plus `.gitignore` / `LICENSE` /
-  `requirements.txt` under `_publish_core/` (~300 content files; `__pycache__`, `.git`, and git-ignored
+  `requirements.txt` under `_publish_core/` (379 tracked files in v2; `__pycache__`, `.git`, and git-ignored
   runtime state excluded).
 - **Method:** case-insensitive substring match for identifiers and paths; word-boundary match for terms
   that collide with ordinary English; a regex sweep for e-mail addresses.
@@ -96,13 +123,16 @@ would risk damaging legitimate generic reference data.
 
 | Step | Result |
 |---|---|
-| `python3.11 -m py_compile` all 149 modules | **PASS** |
+| `python3.11 -m py_compile` all 190 modules (v2) | **PASS** |
+| `python3.11 -m unittest discover -s tests` (v2) | **PASS** — 115 tests |
 | `campaign new <id> --template oneshot` / `--template dungeon` / `--template intrigue` | **PASS** — scaffolds the full world-file architecture |
 | `campaign validate demo` | **PASS** — status `ready`, 0 errors, 0 warnings |
 | `--seed 42 roll 1d20+5` | **PASS** — `9 (natural 4)`, reproducible |
 | `init` → `new-encounter` → `add-combatant` → `initiative` → `roster` | **PASS** — combat loop runs |
 | `monster Goblin` | **PASS** — `Goblin AC 15 HP 7 CR 1/4` (SRD) |
-| `voice packs` | **PASS** — 56 lexicon packs load |
+| `voice packs` | **PASS** — 37 lexicon packs load |
+| v2: `dmg-status`, `phase3-status`, `--dm treasure hoard 1`, `--dm bestiary roll`, `--dm curious status`, `--dm director-report` | **PASS** — run on defaults with no campaign open |
+| v2: `bestiary_director.validate('demo')` | **PASS** — the demo arc resolves to SRD creatures only |
 | Build a **fresh companion** from a concept via `companion_build.build_sheet` | **PASS** — e.g. a L3 Ranger: AC 13, HP 25, from the SRD class tables |
 | `campaign open demo --dice engine` | Runs activation + writes the report; the pre-game A–F board reports expected setup gaps (no imported party / optional rules library on a fresh install). |
 

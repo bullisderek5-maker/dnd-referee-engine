@@ -1,0 +1,18 @@
+{
+ "_comment": "Curious Director (#8) PROBES: light, optional micro-hooks. GENERAL types; each campaign's curious_flavor.json gives its own wording per type. The learner (probes.py) records bite/ignore per player and never lets any type fall to zero.",
+ "schema": 1,
+ "types": {
+  "odd_sign": {"pillar": "exploration", "text": "Something small is wrong with the place: a mark, a smell, a sound that repeats."},
+  "favor_asked": {"pillar": "social", "text": "Someone minor asks a small favor and offers something odd in return."},
+  "rival_taunt": {"pillar": "social", "text": "A rival (or someone who wants to be one) makes a public jab."},
+  "treasure_lead": {"pillar": "exploration", "text": "A half-lead to something valuable: a map scrap, a boast overheard, a locked thing."},
+  "moral_choice": {"pillar": "social", "text": "A small choice with no right answer lands in front of the party."},
+  "creature_sign": {"pillar": "exploration", "text": "Tracks, remains or a call that belongs to something that should not be here."},
+  "puzzle_lock": {"pillar": "exploration", "text": "A mechanism, code or lock that rewards thinking over force."},
+  "faction_offer": {"pillar": "social", "text": "A faction makes a quiet offer that costs something later."},
+  "lore_fragment": {"pillar": "exploration", "text": "A piece of old story surfaces: an inscription, a song, an old man's correction."},
+  "contest": {"pillar": "combat", "text": "Someone proposes a contest with stakes: arm-wrestle, race, duel to first blood, drinking match."},
+  "chase_bait": {"pillar": "combat", "text": "Someone runs, with something that matters, right now."},
+  "companion_moment": {"pillar": "social", "text": "A companion says or does something that invites a follow-up question."}
+ }
+}

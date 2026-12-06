@@ -1,14 +1,38 @@
 # MANIFEST — what is included vs excluded
 
-This is a **sanitized, publishable** copy of a private "DM referee engine." It was built into a fresh
+This is a **sanitized, publishable** copy of a private "DM referee engine." It is built into a fresh
 tree by copying the generic engine from the live source, excluding all campaign/personal content, and
-scrubbing every remaining private token. The private source engine was never modified.
+scrubbing every remaining private token. The private source engine is never modified.
 
-- **Total files shipped:** ~308 (excluding `__pycache__` / `.git`).
-- **Python modules:** 147 engine modules + 2 contract modules = **149**.
-- **Data:** 58 generic tables (`data/tables/`) + 13 root config/reference tables (`data/`) + CC-BY SRD creatures (`data/open5e/`). (Eight campaign-instance tables were removed in the content-remnant pass — see below.)
-- **Sample campaign:** 1 original pack (`packs/demo/` — "A Quiet Harbor", 31 files: the full campaign-file-type architecture).
+- **Release:** v2.0.0 (see `CHANGELOG.md`). v1 was 276 tracked files; v2 is **379**.
+- **Python modules:** 188 engine modules (147 from v1 + **41 new**) + 2 contract modules + a 23-file test suite (`tests/`, 115 tests).
+- **Data:** 90 tables under `data/tables/` (incl. 16 in `data/tables/dmg/` and 1 in `data/tables/phase3/`) + root config/reference tables (`data/`) + CC-BY SRD creatures (`data/open5e/`).
+- **Sample campaign:** 1 original pack (`packs/demo/` — "A Quiet Harbor") + its original creature arc (`data/world/campaigns/demo/creature_arc.json`, SRD creatures only).
 
+## v2.0.0 additions
+
+**New modules (41).**
+- DMG 2024 toolkit (16): `rulestack`, `treasure`, `equipment`, `encounter_run`, `adjudicate`, `adventure`, `campaign_layer`, `exploration`, `influence`, `langgate`, `world_layer`, `dangers`, `bastion`, `dmg_status`, `dmgprofile`, `cli_dmg`.
+- Creature Arc Director (1): `bestiary_director`.
+- Consequences and pressure (13): `envelopes`, `fortune`, `contracts`, `rumors`, `planar`, `adapt`, `provenance`, `offscreen_table`, `foodweb`, `phase3profile`, `phase3_hooks`, `phase3_status`, `cli_phase3`.
+- Curious Director (11): `curious_profile`, `speaker_attrib`, `lens_signals`, `kit_index`, `war_council`, `curious_director`, `probes`, `boredom`, `cleverness`, `cli_curious`, `player_lens_scrub`.
+
+**New tables (32).** `data/tables/dmg/` (16, incl. `magic_items_srd521.json`, header fields from the CC-BY 4.0 SRD 5.2.1 with its attribution in `_source`), `data/tables/phase3/profile_defaults.json`, and `bestiary_domains`, `consequence_tables`, `contract_clauses`, `food_web`, `fortune_boons`, `rumor_rules`, `planar_bleed`, `countermeasures`, `provenance_patterns`, `downtime_projects`, `director_mix`, `probe_hooks`, `jolts`, `council_styles`, `lens_lexicon`.
+
+**Updated modules (11).** `cli.py`, `cli_v2.py`, `clock.py`, `director.py`, `planner.py`, `ai.py`, `game.py`, `weather.py`, `session_v21.py`, `companion.py` (breath-balance draw rule, off by default), `offscreen.py` (`owner_absent`); plus comment-only cleanups in `lore.py` and `social.py`. Changes were merged three-way onto the sanitized v1 files, so v1's scrubs stay in place; each new hook is guarded.
+
+**Other.** `tests/` + `pcs/test_*.json` (four play-test PCs with neutral names), `data/players/README.md` (the folder itself is git-ignored: player profiles describe real people), `CHANGELOG.md`, a new contract section (`contract/core.md` 000mo).
+
+## v2.0.0 exclusions (by category, never by name)
+
+- **Campaign instances of the new systems:** every per-campaign profile (`dmg_profile`, `phase3_profile`, `curious_flavor`, `creature_arc`, `movesets`, `levelup_roster`), authored adventures, contract seeds, the campaign aliases that pointed at them, and the sealed-character lists. Defaults ship; the demo pack gets one original arc.
+- **Player data:** both players' lens profiles, the roster with their voice cues, attribution corrections, scrub state and caches, and the hand-labeled attribution fixture (and the test that needs it). Player ids are now the neutral roles `host` / `guest`; log and report locations are env-configurable (`DND_CHAT_LOGS_DIR`, `DND_LENS_REPORT_DIR`, `DND_LENS_HEARTBEAT`) with no default personal path.
+- **Not yet published machinery (held back):** the personality/token engine, conflict star, companion chains, level-up lens and moveset modules and their tables (they carry the most campaign-bound data; a later release). The new modules use them only through guarded optional imports, so their absence is silent.
+- **Book layer:** `book_ref.py` / `booklib.py` (they read a private scanned-book library) and the test that needs it. The DMG systems keep page/section pointers (`DMG_REF`) only. No text from any scanned book ships (checked: no 12-word run of any scan appears outside the CC-BY SRD data).
+- **Tests needing private campaigns:** 106 of the 221 ported tests asserted a specific campaign's profile, cast or places and were dropped; the 115 that remain run on defaults and the demo pack.
+- **Personal tools:** the video book scanner and its helpers, the launcher/orchestrator wiring, every build log, report and progress doc.
+
+---
 ---
 
 ## INCLUDED
@@ -120,7 +144,7 @@ campaign's **content** (its cast, deity/religion, regions, eras, and a named com
 
 ### Cruft
 - Every `*.bak*` file, `__pycache__/`, `.pytest_cache/`, `._*` AppleDouble files.
-- The test suite (`tests/`) was excluded: it depends on private campaign fixtures. The `selftest` command therefore has no bundled suite; core behavior is covered by the run check in `PRIVACY_SCAN.md`.
+- v1: the private test suite was excluded (it depends on private campaign fixtures). v2 ships a rebuilt suite for the new systems (`tests/`, 115 tests on defaults and the demo pack).
 
 ### Path / credential sanitization
 - All hardcoded absolute external drive paths replaced with repo-relative, env-configurable defaults (`DND_CHAR_DIR`, `DND_PLAYERS_DIR`, `DND_LIBRARY_INDEX`, `DND_RULINGS`, `DND_RULES_SRC`, `DND_MM_DIR`, `DND_GOOGLE_DIR`, `DND_REDACT_NAMES`).

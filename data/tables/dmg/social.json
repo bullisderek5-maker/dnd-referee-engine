@@ -1,0 +1,173 @@
+{
+ "_comment": "DMG-2024 build area 9 (social half): the INFLUENCE action vs attitudes, RENOWN and marks of prestige, NPC combat stat blocks. Influence mechanics are SRD 5.2.1 facts (willing / unwilling / hesitant; the check by approach; DC = 15 or the creature's Intelligence score, whichever is higher; Friendly = Advantage, Hostile = Disadvantage; a failed urging waits 24 hours). Attitude shifts by margin, renown ranks/perks and the role -> stat-block map are ENGINE ORIGINAL.",
+ "_source": "SRD 5.2.1 (CC-BY-4.0, Wizards of the Coast) Influence action + engine original",
+ "influence": {
+  "approaches": {
+   "deceive": {
+    "ability": "cha",
+    "skill": "deception"
+   },
+   "intimidate": {
+    "ability": "cha",
+    "skill": "intimidation"
+   },
+   "amuse": {
+    "ability": "cha",
+    "skill": "performance"
+   },
+   "persuade": {
+    "ability": "cha",
+    "skill": "persuasion"
+   },
+   "coax": {
+    "ability": "wis",
+    "skill": "animal_handling",
+    "for": "Beasts and Monstrosities"
+   }
+  },
+  "dc_floor": 15,
+  "retry_hours": 24,
+  "attitude_map": {
+   "hostile": "hostile",
+   "unfriendly": "hostile",
+   "neutral": "indifferent",
+   "indifferent": "indifferent",
+   "friendly": "friendly",
+   "helpful": "friendly"
+  },
+  "attitude_adv": {
+   "friendly": "adv",
+   "hostile": "dis",
+   "indifferent": null
+  },
+  "shift": {
+   "_comment": "engine original: a strong success warms the attitude one step, a bad failure cools it (never past Hostile/Friendly)",
+   "warm_margin": 5,
+   "cool_margin": -5,
+   "intimidate_cools_on_success": true
+  },
+  "order": [
+   "hostile",
+   "indifferent",
+   "friendly"
+  ]
+ },
+ "renown": {
+  "_comment": "engine original renown per faction: points earned by deeds for (or against) a faction; ranks unlock perks. Campaigns name their factions, ranks and perks in dmg_profile social.factions.",
+  "default_ranks": [
+   [
+    0,
+    "unknown"
+   ],
+   [
+    3,
+    "known"
+   ],
+   [
+    10,
+    "trusted"
+   ],
+   [
+    25,
+    "honoured"
+   ],
+   [
+    50,
+    "legend"
+   ]
+  ],
+  "deeds": {
+   "minor": 1,
+   "notable": 2,
+   "major": 4,
+   "legendary": 8,
+   "betrayal": -6,
+   "embarrassment": -2
+  },
+  "marks_of_prestige": [
+   "a title",
+   "a medal or token",
+   "a letter of recommendation",
+   "a writ or warrant",
+   "land or a residence",
+   "a commission",
+   "a seat at a council",
+   "a named honour among the faithful"
+  ]
+ },
+ "statblocks": {
+  "_comment": "engine original map: NPC role keyword -> stat-block candidates from the bundled CC-BY SRD bestiary (ordered by CR). The engine picks the candidate whose CR fits the wanted challenge.",
+  "guard": [
+   "Guard",
+   "Veteran"
+  ],
+  "soldier": [
+   "Guard",
+   "Veteran"
+  ],
+  "watch": [
+   "Guard",
+   "Veteran"
+  ],
+  "bandit": [
+   "Bandit",
+   "Bandit Captain"
+  ],
+  "pirate": [
+   "Bandit",
+   "Bandit Captain"
+  ],
+  "sailor": [
+   "Commoner",
+   "Bandit"
+  ],
+  "thug": [
+   "Thug"
+  ],
+  "cultist": [
+   "Cultist",
+   "Cult Fanatic"
+  ],
+  "priest": [
+   "Acolyte",
+   "Priest"
+  ],
+  "mage": [
+   "Mage"
+  ],
+  "noble": [
+   "Noble"
+  ],
+  "knight": [
+   "Knight"
+  ],
+  "scout": [
+   "Scout"
+  ],
+  "spy": [
+   "Spy"
+  ],
+  "assassin": [
+   "Assassin"
+  ],
+  "gladiator": [
+   "Gladiator"
+  ],
+  "druid": [
+   "Druid"
+  ],
+  "commoner": [
+   "Commoner"
+  ],
+  "merchant": [
+   "Commoner",
+   "Noble"
+  ],
+  "berserker": [
+   "Berserker"
+  ],
+  "veteran": [
+   "Veteran"
+  ]
+ }
+}

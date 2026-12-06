@@ -1,0 +1,54 @@
+{
+ "_comment": "DMG-2024 build area 1: the PROVENANCE REGISTRY for rules that exist in more than one layer. Each entry: kind:id -> per-layer readings (engine wording). conflict_topic links an entry to the FB-21 rule-conflict table (ruleconflict.py): when that topic is pinned (a/b) or set to coin, the pinned/flipped layer becomes the reading for that ONE action. conflict_map says which conflict option is which layer. Campaign homebrew and table rulings are NOT kept here: they live in each campaign's dmg_profile.json (rulestack.homebrew) and in the save (game.dmg.rulestack.rulings).",
+ "_source": "engine original wording; mechanical facts from SRD 5.1 and SRD 5.2.1 (both CC-BY-4.0, Wizards of the Coast)",
+ "entries": {
+  "rule:rage_duration": {"conflict_topic": "rage_version", "conflict_map": {"a": "2024_primary", "b": "2014_base"},
+   "2014_base": {"duration": "1 minute", "ends_early": "if you neither attacked a hostile creature nor took damage since your last turn"},
+   "2024_primary": {"duration": "until the end of your next turn", "extend": "attack roll, forcing a save, or a Bonus Action", "max": "10 minutes"}},
+  "rule:surprise": {"conflict_topic": "initiative_surprise", "conflict_map": {"a": "2024_primary", "b": "2014_base"},
+   "2014_base": {"effect": "surprised creatures cannot move, act or react on their first turn"},
+   "2024_primary": {"effect": "surprised creatures roll Initiative with Disadvantage"}},
+  "rule:grapple": {"conflict_topic": "grapple_shove", "conflict_map": {"a": "2024_primary", "b": "2014_base"},
+   "2014_base": {"resolution": "Athletics contested by Athletics or Acrobatics", "action": "replaces one attack"},
+   "2024_primary": {"resolution": "target Str or Dex save vs 8 + Str mod + PB", "action": "Unarmed Strike option", "escape": "action, Athletics or Acrobatics vs the same DC"}},
+  "rule:great_weapon_master": {"conflict_topic": "gwm_variants", "conflict_map": {"a": "2024_primary", "b": "2014_base"},
+   "2014_base": {"power_attack": "-5 to hit, +10 damage (Heavy)", "bonus_attack": "on a crit or a kill"},
+   "2024_primary": {"damage": "+PB to a Heavy-weapon hit on your turn", "bonus_attack": "Hew: on a crit or a kill"}},
+  "rule:flurry_of_blows": {"conflict_topic": "flurry_count", "conflict_map": {"a": "2024_primary", "b": "2014_base"},
+   "2014_base": {"cost": "1 ki", "strikes": 2, "needs": "Attack action this turn"},
+   "2024_primary": {"cost": "1 Focus Point", "strikes": 2, "needs": "Bonus Action"}},
+  "rule:tavern_brawler": {"conflict_topic": "tavern_brawler_reroll", "conflict_map": {"a": "2024_primary", "b": "table_ruling"},
+   "2014_base": {"unarmed_damage": "1d4", "bonus_grapple": "Bonus Action grapple after an unarmed/improvised hit"},
+   "2024_primary": {"reroll": "a 1 on an Unarmed Strike damage die", "push": "5 ft once per turn on an Attack-action Unarmed Strike hit"}},
+  "rule:exhaustion": {
+   "2014_base": {"scale": "six levels with a fixed effect each", "death_at": 6},
+   "2024_primary": {"per_level": "-2 to D20 Tests, -5 ft Speed", "death_at": 6, "long_rest": "removes 1 level"}},
+  "rule:hide": {
+   "2014_base": {"check": "Dexterity (Stealth) contested by passive Perception"},
+   "2024_primary": {"check": "DC 15 Dexterity (Stealth)", "result": "the total becomes the DC to find you", "ends": "you make a sound, attack, cast with a verbal component, or are found"}},
+  "rule:help": {
+   "2014_base": {"effect": "Advantage on the next check or attack against a creature within 5 ft"},
+   "2024_primary": {"effect": "Advantage on the next check (with the right proficiency) or the next attack against an enemy within 5 ft of you"}},
+  "rule:potion_action": {
+   "2014_base": {"action": "Action"},
+   "2024_primary": {"action": "Bonus Action"}},
+  "rule:attunement_slots": {
+   "2014_base": {"max": 3},
+   "2024_primary": {"max": 3, "note": "class features (Artificer) may raise it"}},
+  "rule:short_rest": {
+   "2014_base": {"length": "1 hour", "hit_dice": "spend any"},
+   "2024_primary": {"length": "1 hour", "hit_dice": "spend any", "interrupt": "combat or casting interrupts"}},
+  "rule:long_rest": {
+   "2014_base": {"length": "8 hours", "hit_dice_back": "half", "once_per": "24 hours"},
+   "2024_primary": {"length": "8 hours", "hit_dice_back": "all", "exhaustion": "-1 level", "once_per": "16 hours apart"}},
+  "rule:concentration": {
+   "2014_base": {"save": "Con DC 10 or half the damage"},
+   "2024_primary": {"save": "Con DC 10 or half the damage, max DC 30"}},
+  "rule:flanking": {
+   "2014_base": {"optional": true, "effect": "Advantage on melee attacks when an ally is directly opposite (optional DMG 2014 rule)"},
+   "2024_primary": {}},
+  "rule:diagonals": {
+   "2014_base": {"optional": true, "effect": "every second diagonal costs 10 ft (optional variant)"},
+   "2024_primary": {"effect": "each diagonal square costs 5 ft"}}
+ }
+}

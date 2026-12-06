@@ -1,0 +1,677 @@
+{
+ "_comment": "DMG-2024 build area 3: EQUIPMENT AS LIVE STATE. Armor table, don/doff, Strength/Stealth penalties, armor training, Shield; carrying capacity by size; container capacities; ammunition storage and recovery; object AC/HP; adventuring-gear weights. Weapons (with mastery) stay in data/weapons.json and mastery is applied in combat by features.py: equipment.py only reports which masteries a wielder has unlocked.",
+ "_source": "SRD 5.2.1 (CC-BY-4.0, Wizards of the Coast; see dmgprofile.SRD_ATTRIBUTION): Armor table and Armor Training, Carrying Capacity, Adventuring Gear, Ammunition, Object AC/HP. Variant encumbrance (opt_encumbrance_variant) is the 2014 base layer (SRD 5.1).",
+ "armor": {
+  "padded": {
+   "name": "Padded Armor",
+   "category": "light",
+   "base": 11,
+   "dex_cap": null,
+   "str": 0,
+   "stealth_dis": true,
+   "weight": 8,
+   "cost_gp": 5
+  },
+  "leather": {
+   "name": "Leather Armor",
+   "category": "light",
+   "base": 11,
+   "dex_cap": null,
+   "str": 0,
+   "stealth_dis": false,
+   "weight": 10,
+   "cost_gp": 10
+  },
+  "studded_leather": {
+   "name": "Studded Leather Armor",
+   "category": "light",
+   "base": 12,
+   "dex_cap": null,
+   "str": 0,
+   "stealth_dis": false,
+   "weight": 13,
+   "cost_gp": 45
+  },
+  "hide": {
+   "name": "Hide Armor",
+   "category": "medium",
+   "base": 12,
+   "dex_cap": 2,
+   "str": 0,
+   "stealth_dis": false,
+   "weight": 12,
+   "cost_gp": 10
+  },
+  "chain_shirt": {
+   "name": "Chain Shirt",
+   "category": "medium",
+   "base": 13,
+   "dex_cap": 2,
+   "str": 0,
+   "stealth_dis": false,
+   "weight": 20,
+   "cost_gp": 50
+  },
+  "scale_mail": {
+   "name": "Scale Mail",
+   "category": "medium",
+   "base": 14,
+   "dex_cap": 2,
+   "str": 0,
+   "stealth_dis": true,
+   "weight": 45,
+   "cost_gp": 50
+  },
+  "breastplate": {
+   "name": "Breastplate",
+   "category": "medium",
+   "base": 14,
+   "dex_cap": 2,
+   "str": 0,
+   "stealth_dis": false,
+   "weight": 20,
+   "cost_gp": 400
+  },
+  "half_plate": {
+   "name": "Half Plate Armor",
+   "category": "medium",
+   "base": 15,
+   "dex_cap": 2,
+   "str": 0,
+   "stealth_dis": true,
+   "weight": 40,
+   "cost_gp": 750
+  },
+  "ring_mail": {
+   "name": "Ring Mail",
+   "category": "heavy",
+   "base": 14,
+   "dex_cap": 0,
+   "str": 0,
+   "stealth_dis": true,
+   "weight": 40,
+   "cost_gp": 30
+  },
+  "chain_mail": {
+   "name": "Chain Mail",
+   "category": "heavy",
+   "base": 16,
+   "dex_cap": 0,
+   "str": 13,
+   "stealth_dis": true,
+   "weight": 55,
+   "cost_gp": 75
+  },
+  "splint": {
+   "name": "Splint Armor",
+   "category": "heavy",
+   "base": 17,
+   "dex_cap": 0,
+   "str": 15,
+   "stealth_dis": true,
+   "weight": 60,
+   "cost_gp": 200
+  },
+  "plate": {
+   "name": "Plate Armor",
+   "category": "heavy",
+   "base": 18,
+   "dex_cap": 0,
+   "str": 15,
+   "stealth_dis": true,
+   "weight": 65,
+   "cost_gp": 1500
+  }
+ },
+ "shield": {
+  "name": "Shield",
+  "bonus": 2,
+  "weight": 6,
+  "cost_gp": 10,
+  "don": "Utilize action",
+  "doff": "Utilize action"
+ },
+ "don_doff_minutes": {
+  "light": {
+   "don": 1,
+   "doff": 1
+  },
+  "medium": {
+   "don": 5,
+   "doff": 1
+  },
+  "heavy": {
+   "don": 10,
+   "doff": 5
+  }
+ },
+ "str_short_speed_penalty": 10,
+ "untrained": "Disadvantage on every D20 Test that involves Strength or Dexterity, and no spellcasting (armor); no AC benefit (Shield)",
+ "unarmored": {
+  "_comment": "base AC formulas when no armor is worn (engine keys used on records' armor.unarmored_defense)",
+  "none": {
+   "base": 10,
+   "add": [
+    "dex"
+   ]
+  },
+  "barbarian": {
+   "base": 10,
+   "add": [
+    "dex",
+    "con"
+   ],
+   "shield_ok": true
+  },
+  "monk": {
+   "base": 10,
+   "add": [
+    "dex",
+    "wis"
+   ],
+   "shield_ok": false
+  },
+  "draconic": {
+   "base": 13,
+   "add": [
+    "dex"
+   ]
+  },
+  "mage_armor": {
+   "base": 13,
+   "add": [
+    "dex"
+   ]
+  },
+  "natural": {
+   "base": null,
+   "add": []
+  }
+ },
+ "carry": {
+  "per_str_lb": 15,
+  "drag_per_str_lb": 30,
+  "size_mult": {
+   "Tiny": 0.5,
+   "Small": 1,
+   "Medium": 1,
+   "Large": 2,
+   "Huge": 4,
+   "Gargantuan": 8
+  },
+  "over_carry": "Speed can be no more than 5 feet while dragging, lifting or pushing more than you can carry"
+ },
+ "variant_encumbrance": {
+  "_layer": "2014_base",
+  "encumbered_per_str": 5,
+  "heavily_per_str": 10,
+  "encumbered_speed": -10,
+  "heavily_speed": -20,
+  "heavily_note": "Disadvantage on ability checks, attack rolls and saving throws that use Strength, Dexterity or Constitution"
+ },
+ "containers": {
+  "backpack": {
+   "lb": 30,
+   "cuft": 1
+  },
+  "sack": {
+   "lb": 30,
+   "cuft": 1
+  },
+  "basket": {
+   "lb": 40,
+   "cuft": 2
+  },
+  "chest": {
+   "lb": null,
+   "cuft": 12
+  },
+  "bucket": {
+   "lb": null,
+   "cuft": 0.5
+  },
+  "pouch": {
+   "lb": 6,
+   "cuft": 0.2
+  },
+  "quiver": {
+   "count": 20,
+   "holds": "arrows"
+  },
+  "case_crossbow_bolt": {
+   "count": 20,
+   "holds": "bolts"
+  },
+  "case_map_or_scroll": {
+   "count": 10,
+   "holds": "scrolls/maps"
+  },
+  "bag_of_holding": {
+   "lb": 500,
+   "cuft": 64,
+   "magic": true
+  },
+  "handy_haversack": {
+   "lb": 120,
+   "cuft": 20,
+   "magic": true,
+   "note": "two side pouches 20 lb each and a central pouch of 80 lb"
+  },
+  "portable_hole": {
+   "lb": null,
+   "cuft": 282,
+   "magic": true
+  },
+  "_note": "pouch weight limit is the engine's assumption (SRD gives no pound limit for a Pouch); backpack/sack/basket/chest/bucket/quiver/case from SRD 5.2.1"
+ },
+ "ammunition": {
+  "arrows": {
+   "per": 20,
+   "storage": "quiver",
+   "weight_per_bundle": 1,
+   "cost_gp": 1
+  },
+  "bolts": {
+   "per": 20,
+   "storage": "case_crossbow_bolt",
+   "weight_per_bundle": 1.5,
+   "cost_gp": 1
+  },
+  "bullets_firearm": {
+   "per": 10,
+   "storage": "pouch",
+   "weight_per_bundle": 2,
+   "cost_gp": 3,
+   "firearm": true
+  },
+  "bullets_sling": {
+   "per": 20,
+   "storage": "pouch",
+   "weight_per_bundle": 1.5,
+   "cost_gp": 0.04
+  },
+  "needles": {
+   "per": 50,
+   "storage": "pouch",
+   "weight_per_bundle": 1,
+   "cost_gp": 1
+  },
+  "recovery": "after a fight, spend 1 minute to recover half the ammunition (round down) you used",
+  "weapon_kind": {
+   "Longbow": "arrows",
+   "Shortbow": "arrows",
+   "Light Crossbow": "bolts",
+   "Heavy Crossbow": "bolts",
+   "Hand Crossbow": "bolts",
+   "Sling": "bullets_sling",
+   "Blowgun": "needles",
+   "Musket": "bullets_firearm",
+   "Pistol": "bullets_firearm"
+  }
+ },
+ "coin_weight_per_lb": 50,
+ "objects": {
+  "ac_by_material": {
+   "cloth": 11,
+   "paper": 11,
+   "rope": 11,
+   "crystal": 13,
+   "glass": 13,
+   "ice": 13,
+   "wood": 15,
+   "stone": 17,
+   "iron": 19,
+   "steel": 19,
+   "mithral": 21,
+   "adamantine": 23
+  },
+  "hp_by_size": {
+   "Tiny": {
+    "fragile": "1d4",
+    "resilient": "2d4"
+   },
+   "Small": {
+    "fragile": "1d6",
+    "resilient": "3d6"
+   },
+   "Medium": {
+    "fragile": "1d8",
+    "resilient": "4d8"
+   },
+   "Large": {
+    "fragile": "1d10",
+    "resilient": "5d10"
+   }
+  }
+ },
+ "gear": {
+  "Acid": {
+   "weight_lb": 1.0,
+   "cost_gp": 25.0
+  },
+  "Jug": {
+   "weight_lb": 4.0,
+   "cost_gp": 0.02
+  },
+  "Alchemist's Fire": {
+   "weight_lb": 1.0,
+   "cost_gp": 50.0
+  },
+  "Ladder": {
+   "weight_lb": 25.0,
+   "cost_gp": 0.1
+  },
+  "Ammunition": {
+   "weight_lb": null,
+   "cost_gp": null
+  },
+  "Lamp": {
+   "weight_lb": 1.0,
+   "cost_gp": 0.5
+  },
+  "Antitoxin": {
+   "weight_lb": 0,
+   "cost_gp": 50.0
+  },
+  "Lantern, Bullseye": {
+   "weight_lb": 2.0,
+   "cost_gp": 10.0
+  },
+  "Arcane Focus": {
+   "weight_lb": null,
+   "cost_gp": null
+  },
+  "Lantern, Hooded": {
+   "weight_lb": 2.0,
+   "cost_gp": 5.0
+  },
+  "Backpack": {
+   "weight_lb": 5.0,
+   "cost_gp": 2.0
+  },
+  "Lock": {
+   "weight_lb": 1.0,
+   "cost_gp": 10.0
+  },
+  "Ball Bearings": {
+   "weight_lb": 2.0,
+   "cost_gp": 1.0
+  },
+  "Magnifying Glass": {
+   "weight_lb": 0,
+   "cost_gp": 100.0
+  },
+  "Barrel": {
+   "weight_lb": 70.0,
+   "cost_gp": 2.0
+  },
+  "Manacles": {
+   "weight_lb": 6.0,
+   "cost_gp": 2.0
+  },
+  "Basket": {
+   "weight_lb": 2.0,
+   "cost_gp": 0.4
+  },
+  "Map": {
+   "weight_lb": 0,
+   "cost_gp": 1.0
+  },
+  "Bedroll": {
+   "weight_lb": 7.0,
+   "cost_gp": 1.0
+  },
+  "Mirror": {
+   "weight_lb": 0.5,
+   "cost_gp": 5.0
+  },
+  "Bell": {
+   "weight_lb": 0,
+   "cost_gp": 1.0
+  },
+  "Net": {
+   "weight_lb": 3.0,
+   "cost_gp": 1.0
+  },
+  "Blanket": {
+   "weight_lb": 3.0,
+   "cost_gp": 0.5
+  },
+  "Oil": {
+   "weight_lb": 1.0,
+   "cost_gp": 0.1
+  },
+  "Block and Tackle": {
+   "weight_lb": 5.0,
+   "cost_gp": 1.0
+  },
+  "Paper": {
+   "weight_lb": 0,
+   "cost_gp": 0.2
+  },
+  "Book": {
+   "weight_lb": 5.0,
+   "cost_gp": 25.0
+  },
+  "Parchment": {
+   "weight_lb": 0,
+   "cost_gp": 0.1
+  },
+  "Bottle, Glass": {
+   "weight_lb": 2.0,
+   "cost_gp": 2.0
+  },
+  "Perfume": {
+   "weight_lb": 0,
+   "cost_gp": 5.0
+  },
+  "Bucket": {
+   "weight_lb": 2.0,
+   "cost_gp": 0.05
+  },
+  "Poison, Basic": {
+   "weight_lb": 0,
+   "cost_gp": 100.0
+  },
+  "Burglar's Pack": {
+   "weight_lb": 42.0,
+   "cost_gp": 16.0
+  },
+  "Pole": {
+   "weight_lb": 7.0,
+   "cost_gp": 0.05
+  },
+  "Caltrops": {
+   "weight_lb": 2.0,
+   "cost_gp": 1.0
+  },
+  "Pot, Iron": {
+   "weight_lb": 10.0,
+   "cost_gp": 2.0
+  },
+  "Candle": {
+   "weight_lb": 0,
+   "cost_gp": 0.01
+  },
+  "Potion of Healing": {
+   "weight_lb": 0.5,
+   "cost_gp": 50.0
+  },
+  "Case, Crossbow Bolt": {
+   "weight_lb": 1.0,
+   "cost_gp": 1.0
+  },
+  "Pouch": {
+   "weight_lb": 1.0,
+   "cost_gp": 0.5
+  },
+  "Case, Map or Scroll": {
+   "weight_lb": 1.0,
+   "cost_gp": 1.0
+  },
+  "Priest's Pack": {
+   "weight_lb": 29.0,
+   "cost_gp": 33.0
+  },
+  "Chain": {
+   "weight_lb": 10.0,
+   "cost_gp": 5.0
+  },
+  "Quiver": {
+   "weight_lb": 1.0,
+   "cost_gp": 1.0
+  },
+  "Chest": {
+   "weight_lb": 25.0,
+   "cost_gp": 5.0
+  },
+  "Ram, Portable": {
+   "weight_lb": 35.0,
+   "cost_gp": 4.0
+  },
+  "Climber's Kit": {
+   "weight_lb": 12.0,
+   "cost_gp": 25.0
+  },
+  "Rations": {
+   "weight_lb": 2.0,
+   "cost_gp": 0.5
+  },
+  "Clothes, Fine": {
+   "weight_lb": 6.0,
+   "cost_gp": 15.0
+  },
+  "Robe": {
+   "weight_lb": 4.0,
+   "cost_gp": 1.0
+  },
+  "Clothes, Traveler's": {
+   "weight_lb": 4.0,
+   "cost_gp": 2.0
+  },
+  "Rope": {
+   "weight_lb": 5.0,
+   "cost_gp": 1.0
+  },
+  "Component Pouch": {
+   "weight_lb": 2.0,
+   "cost_gp": 25.0
+  },
+  "Sack": {
+   "weight_lb": 0.5,
+   "cost_gp": 0.01
+  },
+  "Costume": {
+   "weight_lb": 4.0,
+   "cost_gp": 5.0
+  },
+  "Scholar's Pack": {
+   "weight_lb": 22.0,
+   "cost_gp": 40.0
+  },
+  "Crowbar": {
+   "weight_lb": 5.0,
+   "cost_gp": 2.0
+  },
+  "Shovel": {
+   "weight_lb": 5.0,
+   "cost_gp": 2.0
+  },
+  "Diplomat's Pack": {
+   "weight_lb": 39.0,
+   "cost_gp": 39.0
+  },
+  "Signal Whistle": {
+   "weight_lb": 0,
+   "cost_gp": 0.05
+  },
+  "Druidic Focus": {
+   "weight_lb": null,
+   "cost_gp": null
+  },
+  "Spell Scroll (Cantrip)": {
+   "weight_lb": 0,
+   "cost_gp": 30.0
+  },
+  "Dungeoneer's Pack": {
+   "weight_lb": 55.0,
+   "cost_gp": 12.0
+  },
+  "Entertainer's Pack": {
+   "weight_lb": 58.5,
+   "cost_gp": 40.0
+  },
+  "Spikes, Iron": {
+   "weight_lb": 5.0,
+   "cost_gp": 1.0
+  },
+  "Explorer's Pack": {
+   "weight_lb": 55.0,
+   "cost_gp": 10.0
+  },
+  "Spyglass": {
+   "weight_lb": 1.0,
+   "cost_gp": 1000.0
+  },
+  "Flask": {
+   "weight_lb": 1.0,
+   "cost_gp": 0.02
+  },
+  "String": {
+   "weight_lb": 0,
+   "cost_gp": 0.1
+  },
+  "Grappling Hook": {
+   "weight_lb": 4.0,
+   "cost_gp": 2.0
+  },
+  "Tent": {
+   "weight_lb": 20.0,
+   "cost_gp": 2.0
+  },
+  "Healer's Kit": {
+   "weight_lb": 3.0,
+   "cost_gp": 5.0
+  },
+  "Tinderbox": {
+   "weight_lb": 1.0,
+   "cost_gp": 0.5
+  },
+  "Holy Symbol": {
+   "weight_lb": null,
+   "cost_gp": null
+  },
+  "Torch": {
+   "weight_lb": 1.0,
+   "cost_gp": 0.01
+  },
+  "Holy Water": {
+   "weight_lb": 1.0,
+   "cost_gp": 25.0
+  },
+  "Vial": {
+   "weight_lb": 0,
+   "cost_gp": 1.0
+  },
+  "Hunting Trap": {
+   "weight_lb": 25.0,
+   "cost_gp": 5.0
+  },
+  "Waterskin": {
+   "weight_lb": 5.0,
+   "cost_gp": 0.2
+  },
+  "Ink": {
+   "weight_lb": 0,
+   "cost_gp": 10.0
+  },
+  "Ink Pen": {
+   "weight_lb": 0,
+   "cost_gp": 0.02
+  },
+  "Spell Scroll (Level 1)": {
+   "weight_lb": 0,
+   "cost_gp": 50
+  }
+ }
+}

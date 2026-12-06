@@ -1,8 +1,8 @@
 #!/usr/bin/env python3.11
 """lore.py: LORE LOCK (the DM, 2026-11-04). Deities, patrons and other named powers have ONE lore file; the narrator speaks of them ONLY from it.
 
-WHY: names and facts about gods and patrons drift over a long campaign.  a companion's deity is the The sea patron (canon id sea_patron) and the hero's patron is the
-Kraken-Sovereign (kraken_sovereign): both LOCKED.  Anything not in the lore file is not canon.  New facts are added to the lore file FIRST and stay
+WHY: names and facts about gods and patrons drift over a long campaign.  Once a deity or patron has a lore file (e.g. a companion's deity
+or the hero's warlock patron) it is LOCKED.  Anything not in the lore file is not canon.  New facts are added to the lore file FIRST and stay
 PROVISIONAL until the DM confirms them.
 
 FILES (per campaign scope, under <data>/world/campaigns/<scope>/lore/):

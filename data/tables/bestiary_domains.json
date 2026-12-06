@@ -1,0 +1,1024 @@
+{
+ "_comment": "CREATURE ARC DIRECTOR (bestiary_director.py, 2026-12-05, every campaign general data). The DOMAIN taxonomy (where the party is, finer than environment.py places), the default odds of the three tiers (LIKELY / LESS LIKELY / RARE), the monster PRESSURE meter settings, the SIGNS ladder, and general (any-campaign) rare event seeds. Per-campaign tables, arcs, events and masks live in data/world/campaigns/<scope>/creature_arc.json and override or extend this file. Every creature named here or there must resolve to a stat block in data/monsters_2024.json or data/custom_monsters.json (a test enforces it); 'as' gives a reskin label for the same stat block (no new stat blocks). DM-ONLY data.",
+ "version": 1,
+ "settings": {
+  "humanoid_cap": 0.5,
+  "window": 6,
+  "bias_strength": 1.0,
+  "bias_max": 2.0,
+  "tier_odds": {
+   "likely": 0.68,
+   "less_likely": 0.25,
+   "rare": 0.07
+  },
+  "night_parts": [
+   "night",
+   "late night",
+   "midnight",
+   "witching",
+   "dusk"
+  ],
+  "night_civil_shift": 0.6,
+  "event_chance": 0.04,
+  "event_chance_over_cap": 0.08,
+  "event_cooldown_hours": 72,
+  "cr_cap_factor": 1.5,
+  "cr_cap_plus": 1,
+  "phase_boost": 1.8,
+  "out_of_phase_mult": 0.35,
+  "backfill_from_records": true,
+  "note": "humanoid_cap: when the share of humanoids among the last `window` recorded encounters/scenes is ABOVE the cap, the next draw is biased toward non-humanoid entries. bias = 1 + bias_strength * (share - cap) / (1 - cap), capped at bias_max. It multiplies non-humanoid weights and divides humanoid ones: a lean, never a switch. Table setting `bestiary_humanoid_cap` (0..1) and campaign arc settings override this. Civilised domains (civil x night shift >= civil_odds_threshold) use tier_odds_civil: a safe city rolls people most of the time. A domain or a campaign arc table may set its own tier_odds.",
+  "count_as_monster": [
+   "Sahuagin",
+   "Lizardfolk",
+   "Merfolk",
+   "Gnoll"
+  ],
+  "note_count_as_monster": "creatures whose stat block says Humanoid but who play as monsters at the table (sea folk, beast-folk) count as NON-humanoid for the pressure meter",
+  "tier_odds_civil": {
+   "likely": 0.8,
+   "less_likely": 0.16,
+   "rare": 0.04
+  },
+  "civil_odds_threshold": 0.8
+ },
+ "humanoid_types": [
+  "humanoid"
+ ],
+ "tiers": [
+  "likely",
+  "less_likely",
+  "rare"
+ ],
+ "tier_labels": {
+  "likely": "LIKELY",
+  "less_likely": "LESS LIKELY",
+  "rare": "RARE / FREAK"
+ },
+ "domains": {
+  "city_street": {
+   "label": "city street or alley",
+   "place": "city_street",
+   "civil": 0.85,
+   "keywords": [
+    "street",
+    "alley",
+    "lane",
+    "square",
+    "plaza",
+    "city",
+    "lower city",
+    "gate",
+    "crossing"
+   ]
+  },
+  "market": {
+   "label": "market, bazaar or fair",
+   "place": "city_street",
+   "civil": 0.92,
+   "keywords": [
+    "market",
+    "bazaar",
+    "fair",
+    "stall",
+    "wide",
+    "grand market",
+    "fish market"
+   ]
+  },
+  "noble_district": {
+   "label": "noble district, manor or villa",
+   "place": "city_street",
+   "secondary": [
+    "keep"
+   ],
+   "civil": 0.9,
+   "keywords": [
+    "upper city",
+    "manor",
+    "villa",
+    "estate",
+    "patriar",
+    "noble",
+    "mansion",
+    "high hall"
+   ]
+  },
+  "slums": {
+   "label": "slums, rookery or shanty quarter",
+   "place": "city_street",
+   "secondary": [
+    "sewer"
+   ],
+   "civil": 0.7,
+   "keywords": [
+    "slum",
+    "slums",
+    "rookery",
+    "shanty",
+    "tenement",
+    "outer city",
+    "tumbledown",
+    "blackgate",
+    "stews"
+   ]
+  },
+  "tavern_inn": {
+   "label": "tavern or inn",
+   "place": "town",
+   "secondary": [
+    "city_street"
+   ],
+   "civil": 0.95,
+   "keywords": [
+    "tavern",
+    "inn",
+    "alehouse",
+    "taproom",
+    "elfsong",
+    "lantern",
+    "bar",
+    "festhall"
+   ]
+  },
+  "temple": {
+   "label": "temple, chapel or abbey",
+   "place": "city_street",
+   "secondary": [
+    "graveyard"
+   ],
+   "civil": 0.85,
+   "keywords": [
+    "temple",
+    "church",
+    "chapel",
+    "cathedral",
+    "abbey",
+    "sanctuary",
+    "lady's hall",
+    "hospital"
+   ]
+  },
+  "docks_harbor": {
+   "label": "docks, harbor or quay",
+   "place": "harbor",
+   "secondary": [
+    "city_street"
+   ],
+   "civil": 0.75,
+   "keywords": [
+    "dock",
+    "docks",
+    "pier",
+    "quay",
+    "wharf",
+    "harbor",
+    "harbour",
+    "anchorage",
+    "jetty",
+    "berth",
+    "longest pier"
+   ]
+  },
+  "port_town": {
+   "label": "port town or fishing village",
+   "place": "town",
+   "secondary": [
+    "harbor"
+   ],
+   "civil": 0.85,
+   "keywords": [
+    "port",
+    "village",
+    "hamlet",
+    "town",
+    "fishing village"
+   ]
+  },
+  "beach_coast": {
+   "label": "beach, cove or coast",
+   "place": "coast",
+   "civil": 0.5,
+   "keywords": [
+    "beach",
+    "cove",
+    "shore",
+    "strand",
+    "coast",
+    "tide pool",
+    "dunes",
+    "cliff",
+    "headland",
+    "spit"
+   ],
+   "freak_from": [
+    "open_sea",
+    "deep_sea",
+    "reef"
+   ]
+  },
+  "sewer": {
+   "label": "sewer, drain or undercity",
+   "place": "sewer",
+   "civil": 0.3,
+   "keywords": [
+    "sewer",
+    "sewers",
+    "drain",
+    "undercity",
+    "cistern",
+    "culvert",
+    "outflow",
+    "sewer keep"
+   ]
+  },
+  "graveyard": {
+   "label": "graveyard, crypt or tomb",
+   "place": "graveyard",
+   "civil": 0.3,
+   "keywords": [
+    "graveyard",
+    "cemetery",
+    "crypt",
+    "tomb",
+    "barrow",
+    "ossuary",
+    "mausoleum",
+    "catacomb"
+   ]
+  },
+  "keep": {
+   "label": "keep, fort or stronghold",
+   "place": "keep",
+   "civil": 0.8,
+   "keywords": [
+    "keep",
+    "fort",
+    "fortress",
+    "castle",
+    "citadel",
+    "tower",
+    "barracks"
+   ]
+  },
+  "road": {
+   "label": "road, trail or caravan route",
+   "place": "road",
+   "secondary": [
+    "plain"
+   ],
+   "civil": 0.55,
+   "keywords": [
+    "road",
+    "trail",
+    "highway",
+    "caravan",
+    "trade way",
+    "pass"
+   ]
+  },
+  "farmland": {
+   "label": "farmland, plain or grassland",
+   "place": "plain",
+   "civil": 0.45,
+   "keywords": [
+    "farm",
+    "field",
+    "plain",
+    "grassland",
+    "meadow",
+    "pasture"
+   ]
+  },
+  "forest": {
+   "label": "forest or woods",
+   "place": "forest",
+   "civil": 0.2,
+   "keywords": [
+    "forest",
+    "woods",
+    "grove",
+    "thicket"
+   ]
+  },
+  "hills_mountain": {
+   "label": "hills or mountains",
+   "place": "mountain",
+   "civil": 0.2,
+   "keywords": [
+    "hill",
+    "hills",
+    "mountain",
+    "mountains",
+    "highlands",
+    "crag",
+    "ridge"
+   ]
+  },
+  "swamp_marsh": {
+   "label": "swamp, marsh or bog",
+   "place": "swamp",
+   "civil": 0.15,
+   "keywords": [
+    "swamp",
+    "marsh",
+    "bog",
+    "fen",
+    "mire",
+    "saltmarsh"
+   ]
+  },
+  "riverside": {
+   "label": "river bank, ford or bridge",
+   "place": "riverside",
+   "civil": 0.45,
+   "keywords": [
+    "river",
+    "ford",
+    "bridge",
+    "riverbank",
+    "chionthar",
+    "ferry"
+   ]
+  },
+  "cave_underground": {
+   "label": "cave, dungeon or underdark",
+   "place": "underground",
+   "secondary": [
+    "cave"
+   ],
+   "civil": 0.25,
+   "keywords": [
+    "cave",
+    "caves",
+    "dungeon",
+    "underdark",
+    "cellar",
+    "vault",
+    "undercroft",
+    "mine"
+   ]
+  },
+  "ruin": {
+   "label": "ruin",
+   "place": "ruin",
+   "civil": 0.2,
+   "keywords": [
+    "ruin",
+    "ruins",
+    "ruined",
+    "abandoned",
+    "haunted house",
+    "weeping house"
+   ]
+  },
+  "open_sea": {
+   "label": "open sea (surface)",
+   "place": "open_sea",
+   "secondary": [
+    "ship_sea"
+   ],
+   "civil": 0.25,
+   "keywords": [
+    "open sea",
+    "at sea",
+    "sea",
+    "ocean",
+    "offshore",
+    "squall",
+    "under sail"
+   ],
+   "freak_from": [
+    "deep_sea"
+   ]
+  },
+  "ship_deck": {
+   "label": "aboard ship",
+   "place": "ship_sea",
+   "civil": 0.5,
+   "keywords": [
+    "deck",
+    "ship",
+    "brig",
+    "cog",
+    "sloop",
+    "hold",
+    "stern",
+    "bow",
+    "rigging",
+    "cabin"
+   ],
+   "freak_from": [
+    "open_sea",
+    "deep_sea"
+   ]
+  },
+  "deep_water": {
+   "label": "underwater, below the surface",
+   "place": "deep_sea",
+   "civil": 0.05,
+   "keywords": [
+    "underwater",
+    "below the surface",
+    "dive",
+    "depths",
+    "seafloor",
+    "sea floor",
+    "abyss"
+   ]
+  },
+  "reef": {
+   "label": "reef, shoals or lagoon",
+   "place": "reef",
+   "civil": 0.1,
+   "keywords": [
+    "reef",
+    "shoal",
+    "shoals",
+    "lagoon",
+    "atoll",
+    "hollow reef"
+   ]
+  },
+  "wreck": {
+   "label": "wreck",
+   "place": "wreck",
+   "civil": 0.08,
+   "keywords": [
+    "wreck",
+    "shipwreck",
+    "hulk",
+    "sunken",
+    "derelict"
+   ]
+  },
+  "sea_cave": {
+   "label": "sea cave (tidal)",
+   "place": "sea_cave",
+   "civil": 0.12,
+   "keywords": [
+    "sea cave",
+    "grotto",
+    "tidal cave",
+    "smugglers' cave"
+   ]
+  },
+  "island": {
+   "label": "island, skerry or island shrine",
+   "place": "island_shrine",
+   "secondary": [
+    "coast"
+   ],
+   "civil": 0.2,
+   "keywords": [
+    "island",
+    "isle",
+    "skerry",
+    "rock",
+    "gull rock",
+    "shrine"
+   ],
+   "freak_from": [
+    "open_sea"
+   ]
+  },
+  "hells_wasteland": {
+   "label": "the Hells: wasteland, ash plain, the Styx",
+   "place": "hells_wasteland",
+   "civil": 0.05,
+   "keywords": [
+    "avernus",
+    "hells",
+    "hell",
+    "wasteland",
+    "styx",
+    "ash plain"
+   ]
+  },
+  "infernal_city": {
+   "label": "infernal city, fortress or war camp",
+   "place": "infernal_city",
+   "civil": 0.2,
+   "keywords": [
+    "elturel",
+    "infernal city",
+    "war camp",
+    "fortress of"
+   ]
+  },
+  "volcanic": {
+   "label": "volcanic ground",
+   "place": "volcanic",
+   "civil": 0.05,
+   "keywords": [
+    "volcanic",
+    "lava",
+    "ashfall",
+    "caldera"
+   ]
+  },
+  "desert": {
+   "label": "desert or badlands",
+   "place": "desert",
+   "civil": 0.15,
+   "keywords": [
+    "desert",
+    "badlands",
+    "dunes of",
+    "waste"
+   ]
+  },
+  "arctic": {
+   "label": "arctic or glacier",
+   "place": "arctic",
+   "civil": 0.1,
+   "keywords": [
+    "arctic",
+    "glacier",
+    "tundra",
+    "ice field"
+   ]
+  }
+ },
+ "place_default_domain": {
+  "city_street": "city_street",
+  "town": "port_town",
+  "harbor": "docks_harbor",
+  "coast": "beach_coast",
+  "sewer": "sewer",
+  "graveyard": "graveyard",
+  "keep": "keep",
+  "road": "road",
+  "plain": "farmland",
+  "forest": "forest",
+  "mountain": "hills_mountain",
+  "swamp": "swamp_marsh",
+  "riverside": "riverside",
+  "underground": "cave_underground",
+  "cave": "cave_underground",
+  "ruin": "ruin",
+  "open_sea": "open_sea",
+  "ship_sea": "ship_deck",
+  "deep_sea": "deep_water",
+  "reef": "reef",
+  "wreck": "wreck",
+  "sea_cave": "sea_cave",
+  "island_shrine": "island",
+  "hells_wasteland": "hells_wasteland",
+  "infernal_city": "infernal_city",
+  "volcanic": "volcanic",
+  "desert": "desert",
+  "arctic": "arctic"
+ },
+ "signs": {
+  "rungs": [
+   "sign",
+   "sound",
+   "remains",
+   "rumor",
+   "sighting",
+   "encounter"
+  ],
+  "start_rung_by_tier": {
+   "likely": 4,
+   "less_likely": 2,
+   "rare": 0
+  },
+  "hours_per_rung": {
+   "likely": "1d4",
+   "less_likely": "1d6+2",
+   "rare": "2d6+4"
+  },
+  "ecology_level": {
+   "sign": 1,
+   "sound": 2,
+   "remains": 3,
+   "sighting": 4
+  },
+  "note": "A monster arrives the way a table DM seeds it: signs (tracks, smells), sounds, remains, rumors from NPCs, a sighting, then the encounter. A thread starts at a rung set by its tier (a likely creature is half-expected; a rare one gets the whole ladder) and advances one rung per rolled span of hours or when the DM pushes it. Sign, sound, remains and sighting lines come from ecology.py omens (player-safe, no creature names); sound and rumor lines below add flavour per omen family. Masks use the same ladder, with reveal tells."
+ },
+ "rung_lines": {
+  "grave": {
+   "sound": [
+    "Something gnaws, wet and patient, behind a wall that should hold only earth.",
+    "A scrape of nails on stone, then a long, satisfied quiet."
+   ],
+   "rumor": [
+    "A gravedigger swears the fresh plots are being opened from below.",
+    "The beggars have stopped sleeping near the old crypts, and none will say why."
+   ]
+  },
+  "fiend": {
+   "sound": [
+    "A dry chuckle from a rooftop where nobody stands.",
+    "Wings, leathery and close, then nothing in the sky."
+   ],
+   "rumor": [
+    "People say a man sold his luck on a scrap of red paper and got it back doubled, for a while.",
+    "A chandler's boy talks of a raven that spoke to him in a rich man's voice."
+   ]
+  },
+  "beast": {
+   "sound": [
+    "A low growl, closer than the last one.",
+    "Claws on cobbles or rock, a pause, and the sound of sniffing."
+   ],
+   "rumor": [
+    "A carter lost a dog last night and found only the collar.",
+    "Hunters say the tracks are too big for anything they would name."
+   ]
+  },
+  "swarm": {
+   "sound": [
+    "A rising squeal and skitter from every drain at once.",
+    "The thin whine of many small wings."
+   ],
+   "rumor": [
+    "The ratcatchers have doubled their price, then stopped coming.",
+    "A whole cellar of grain was stripped in a night."
+   ]
+  },
+  "ooze": {
+   "sound": [
+    "A slow drip that runs uphill, and a hiss where it lands.",
+    "A wet, sliding sound in the dark that never quite stops."
+   ],
+   "rumor": [
+    "A sewer man came up with his boots eaten through to the skin.",
+    "A copper pot in the scullery dissolved overnight."
+   ]
+  },
+  "sea_beast": {
+   "sound": [
+    "Something huge breathes once beside the hull, then the water closes.",
+    "A rasping drag along the keel, end to end."
+   ],
+   "rumor": [
+    "The net-menders say something takes whole catches and leaves the nets cut clean.",
+    "Swimmers have quit the cove since a boy came back with a bite the size of a door."
+   ]
+  },
+  "sea_raider": {
+   "sound": [
+    "A clicking chant from under the pier pilings.",
+    "Conch notes, far off and low, answered from another direction."
+   ],
+   "rumor": [
+    "Fishermen talk of fins with spears among them, circling the outer moorings.",
+    "A lighthouse keeper says the lamp was put out from below the waterline."
+   ]
+  },
+  "sea_deep": {
+   "sound": [
+    "The sea goes flat and silent for a hundred yards in every direction.",
+    "A sound below hearing, felt in the planks and the teeth."
+   ],
+   "rumor": [
+    "Old sailors will not name it, only that it wakes when the tithe is late.",
+    "A whole fishing fleet came back early, and none of the men will talk."
+   ]
+  },
+  "hag": {
+   "sound": [
+    "A woman's laugh from the water where no woman could be.",
+    "Somebody humming a lullaby off-key, in the fog."
+   ],
+   "rumor": [
+    "The smugglers leave a share of every run on a rock at low tide, and they will not say for whom.",
+    "A girl was promised beauty by an old woman at the tideline. Her family has not seen her since."
+   ]
+  },
+  "spirit": {
+   "sound": [
+    "Someone says a name once, kindly, from an empty room.",
+    "A ship's bell rings a single note, untouched."
+   ],
+   "rumor": [
+    "The watchmen will not walk the old ward after midnight; one says a drowned man asked him the way.",
+    "Candles in the chapel keep burning blue."
+   ]
+  },
+  "vampire": {
+   "sound": [
+    "A door that was barred is heard to open, politely.",
+    "Bats, many of them, settle into silence all at once."
+   ],
+   "rumor": [
+    "Three servants of a fine house have taken ill, pale and smiling.",
+    "A noble who never comes out by day threw a party that ended at dawn."
+   ]
+  },
+  "raider": {
+   "sound": [
+    "Boots on the road behind, matching your pace.",
+    "A whistle, answered by another from the trees."
+   ],
+   "rumor": [
+    "A caravan came in short two wagons and one guard.",
+    "Somebody is buying rope and blades in quantity."
+   ]
+  },
+  "folk": {
+   "sound": [
+    "Raised voices, then a sudden hush.",
+    "Running feet, and a door slammed."
+   ],
+   "rumor": [
+    "Somebody is asking after strangers matching your description.",
+    "There is talk of trouble in the lower streets tonight."
+   ]
+  },
+  "deep_thing": {
+   "sound": [
+    "A thought that is not yours, very briefly, in a voice you do not know.",
+    "A wet, rhythmic sound from below, like something enormous swallowing."
+   ],
+   "rumor": [
+    "Divers come up with headaches and the same nightmare.",
+    "The fish have left these waters; even the gulls avoid them."
+   ]
+  },
+  "underdark": {
+   "sound": [
+    "Clicks in the dark, measuring the room.",
+    "Stone settling where no stone should move."
+   ],
+   "rumor": [
+    "Miners broke into an old gallery and sealed it again the same day.",
+    "Lamps go out in the lower tunnels, one by one."
+   ]
+  },
+  "song": {
+   "sound": [
+    "A song from the rocks, sweet enough to make the helmsman turn.",
+    "High voices in harmony, far across the water."
+   ],
+   "rumor": [
+    "A crew followed a song onto the rocks last month; the survivors still hum it.",
+    "The bosun stuffs wax in his ears past the point."
+   ]
+  },
+  "storm": {
+   "sound": [
+    "The wind drops, then comes back from the wrong side.",
+    "A wave breaks where there is no shoal."
+   ],
+   "rumor": [
+    "Weather-witches say this squall was called, not born.",
+    "A water spout walked into the harbour and stood there."
+   ]
+  },
+  "fire": {
+   "sound": [
+    "A roar like a furnace door opening, in open country.",
+    "Cinders tick and settle on stone that should be cold."
+   ],
+   "rumor": [
+    "Barns are burning in a straight line toward the city.",
+    "A smith says his forge fire leaned toward the gate and hissed."
+   ]
+  },
+  "construct": {
+   "sound": [
+    "Metal steps, perfectly even, that do not tire.",
+    "A grinding of gears behind a wall."
+   ],
+   "rumor": [
+    "The guard captain swears an empty suit of armour walked the walls.",
+    "A wizard's tower has been very quiet, and its doors open on their own."
+   ]
+  },
+  "ritual": {
+   "sound": [
+    "Chanting in a cellar, stopped by a single word.",
+    "A gong struck once at midnight, somewhere below."
+   ],
+   "rumor": [
+    "Masked visitors come and go from a respectable house after dark.",
+    "Someone is buying incense, chalk and goats' blood in odd quantities."
+   ]
+  },
+  "generic": {
+   "sound": [
+    "Something moves just out of sight, then stops when you do.",
+    "A sound that does not belong here, once."
+   ],
+   "rumor": [
+    "Folk are uneasy and will not quite say why.",
+    "There is a story going round, and it gets worse each time."
+   ]
+  }
+ },
+ "events": [
+  {
+   "id": "gen_town_overrun",
+   "name": "The town that went quiet: overrun by the hungry dead",
+   "domains": [
+    "port_town",
+    "slums",
+    "city_street",
+    "graveyard"
+   ],
+   "weight": 1,
+   "triggers": {
+    "time": "night",
+    "weather_any": [
+     "fog",
+     "rain",
+     "storm",
+     "drizzle"
+    ],
+    "pressure_over_cap": false
+   },
+   "creatures": [
+    {
+     "name": "Ghoul",
+     "count": "2d4"
+    },
+    {
+     "name": "Ghast",
+     "count": "1d2"
+    },
+    {
+     "name": "Vampire Spawn",
+     "count": "1",
+     "min_level": 5
+    }
+   ],
+   "first_sign": "Shutters nailed from the outside, and no dogs barking anywhere.",
+   "hook": "Whoever profits from the dead (grave-robbers, a cult, a quarantine-for-hire) is the human thread.",
+   "scale": "set piece: run as a town siege over several scenes, not one fight",
+   "once": true
+  },
+  {
+   "id": "gen_beast_from_water",
+   "name": "A beast comes out of the water",
+   "domains": [
+    "beach_coast",
+    "docks_harbor",
+    "riverside"
+   ],
+   "weight": 2,
+   "triggers": {
+    "weather_any": [
+     "storm",
+     "squall",
+     "gale",
+     "fog"
+    ],
+    "time": "any"
+   },
+   "creatures": [
+    {
+     "name": "Giant Crab",
+     "count": "1d4+1"
+    },
+    {
+     "name": "Giant Octopus",
+     "count": "1"
+    },
+    {
+     "name": "Crocodile",
+     "count": "1d2",
+     "domains": [
+      "riverside"
+     ]
+    }
+   ],
+   "first_sign": "The tide pools are empty of fish, and the crabs have all gone up the beach.",
+   "hook": "Something deeper drove it in.",
+   "scale": "single scene"
+  },
+  {
+   "id": "gen_gull_mob",
+   "name": "Gulls mob the docks",
+   "domains": [
+    "docks_harbor",
+    "beach_coast",
+    "port_town"
+   ],
+   "weight": 3,
+   "triggers": {
+    "time": "day"
+   },
+   "creatures": [
+    {
+     "name": "Swarm of Ravens",
+     "as": "a screaming mob of harbour gulls",
+     "count": "1d3"
+    }
+   ],
+   "first_sign": "The gulls are not landing; they wheel and scream over one spot.",
+   "hook": "They are after something somebody dropped or hid.",
+   "scale": "nuisance, chase or distraction"
+  },
+  {
+   "id": "gen_rat_tide",
+   "name": "The rat tide",
+   "domains": [
+    "sewer",
+    "slums",
+    "docks_harbor"
+   ],
+   "weight": 2,
+   "triggers": {
+    "weather_any": [
+     "rain",
+     "storm",
+     "drizzle"
+    ],
+    "time": "any"
+   },
+   "creatures": [
+    {
+     "name": "Swarm of Rats",
+     "count": "1d4+1"
+    },
+    {
+     "name": "Giant Rat",
+     "count": "2d4"
+    }
+   ],
+   "first_sign": "Rats in daylight, all running the same way.",
+   "hook": "Something below drove them up.",
+   "scale": "single scene"
+  },
+  {
+   "id": "gen_graveyard_rising",
+   "name": "The fresh graves open",
+   "domains": [
+    "graveyard",
+    "temple"
+   ],
+   "weight": 2,
+   "triggers": {
+    "time": "night"
+   },
+   "creatures": [
+    {
+     "name": "Zombie",
+     "count": "2d4"
+    },
+    {
+     "name": "Skeleton",
+     "count": "1d6"
+    }
+   ],
+   "first_sign": "Soil heaped wrong on the new plots, as if pushed from beneath.",
+   "hook": "Someone with a reason to raise them.",
+   "scale": "single scene"
+  },
+  {
+   "id": "gen_stirge_dusk",
+   "name": "Stirges at dusk",
+   "domains": [
+    "swamp_marsh",
+    "riverside",
+    "forest",
+    "cave_underground"
+   ],
+   "weight": 2,
+   "triggers": {
+    "time": "night"
+   },
+   "creatures": [
+    {
+     "name": "Stirge",
+     "count": "3d4"
+    }
+   ],
+   "first_sign": "A bloodless deer carcass, pierced in a dozen places.",
+   "hook": "",
+   "scale": "single scene"
+  },
+  {
+   "id": "gen_wolves_road",
+   "name": "Hungry wolves on the road",
+   "domains": [
+    "road",
+    "forest",
+    "hills_mountain",
+    "farmland"
+   ],
+   "weight": 2,
+   "triggers": {
+    "time": "night"
+   },
+   "creatures": [
+    {
+     "name": "Wolf",
+     "count": "2d4"
+    },
+    {
+     "name": "Dire Wolf",
+     "count": "1",
+     "min_level": 3
+    }
+   ],
+   "first_sign": "Howls answered from two directions.",
+   "hook": "",
+   "scale": "single scene"
+  }
+ ],
+ "arc_alias": {}
+}

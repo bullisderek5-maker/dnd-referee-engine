@@ -1,0 +1,53 @@
+{
+ "_comment": "CREATURE ARC for the bundled demo pack 'A Quiet Harbor' (bestiary_director.py). DM-ONLY. ORIGINAL sample data: a small fishing village with a lighthouse. Village lanes and the quay roll mostly people; the shore, the shallows and the old sea cave roll the sea's creatures. Every creature resolves to the bundled CC-BY SRD bestiary (data/open5e/); 'as' is a reskin label. Copy this file's shape for your own campaign.",
+ "scope": "demo",
+ "premise": "The lighthouse lamp has gone out twice this month. Something in the sea cave under the headland wants the harbor dark.",
+ "settings": {"humanoid_cap": 0.6, "window": 6, "event_chance": 0.05},
+ "phases": [
+  {"id": "shore", "order": 1, "label": "Trouble on the shore", "families": ["shore_scavengers", "shallows"], "enters_when": {"default": true},
+   "note": "The opening scenes: nets cut, crabs on the slipway, rats in the fish store."},
+  {"id": "the_cave", "order": 2, "label": "What lives under the headland", "families": ["cave_folk"], "enters_when": {"flags_any": ["lamp_dark_twice", "sea_cave_found"]},
+   "note": "Once the party looks under the headland, the cave's tenants start to notice them."}
+ ],
+ "families": {
+  "shore_scavengers": {"label": "shore scavengers", "creatures": ["Swarm of Rats", "Giant Crab"], "omen": "beast",
+   "lair": "the fish store and the slipway", "eats": "the catch", "wants": "an easy meal", "faction": "none"},
+  "shallows": {"label": "hunters of the shallows", "creatures": ["Reef Shark", "Giant Octopus"], "omen": "sea_beast",
+   "lair": "the reef past the harbor mouth", "eats": "fish and anything that falls in", "wants": "blood in the water", "faction": "none"},
+  "cave_folk": {"label": "the sea-cave tenants", "creatures": ["Merrow", "Sea Hag"], "omen": "sea_deep",
+   "lair": "the flooded cave under the lighthouse headland", "eats": "wreck salvage and drowned luck", "wants": "the harbor dark so ships run aground", "faction": "the cave"}
+ },
+ "domains": {
+  "port_town": {
+   "likely": [{"name": "Commoner", "w": 6, "count": "2d4", "as": "fisherfolk"}, {"name": "Guard", "w": 2, "count": "1d2", "as": "the harbor watch"}],
+   "less_likely": [{"name": "Swarm of Rats", "w": 2, "count": "1", "family": "shore_scavengers"}, {"name": "Bandit", "w": 1, "count": "1d4", "as": "smugglers", "when": "night"}],
+   "rare": [{"name": "Sea Hag", "w": 1, "count": "1", "mask": true, "phase": "the_cave", "family": "cave_folk"}]
+  },
+  "beach_coast": {
+   "likely": [{"name": "Giant Crab", "w": 4, "count": "1d4", "family": "shore_scavengers"}, {"name": "Commoner", "w": 2, "count": "1d4", "as": "net-menders"}],
+   "less_likely": [{"name": "Bandit", "w": 2, "count": "1d4", "as": "wreckers", "when": "night"}],
+   "rare": [{"name": "Merrow", "w": 1, "count": "1", "when": "night", "phase": "the_cave", "family": "cave_folk"}]
+  },
+  "sea_cave": {
+   "likely": [{"name": "Giant Crab", "w": 3, "count": "1d3", "family": "shore_scavengers"}],
+   "less_likely": [{"name": "Merrow", "w": 2, "count": "1d2", "phase": "the_cave", "family": "cave_folk"}],
+   "rare": [{"name": "Sea Hag", "w": 1, "count": "1", "phase": "the_cave", "family": "cave_folk"}]
+  },
+  "open_sea": {
+   "likely": [{"name": "Reef Shark", "w": 3, "count": "1d2", "family": "shallows"}],
+   "less_likely": [{"name": "Giant Octopus", "w": 1, "count": "1", "family": "shallows"}],
+   "rare": []
+  }
+ },
+ "events": [
+  {"id": "demo_lamp_out", "name": "The lamp goes out", "domains": ["port_town", "beach_coast"], "weight": 2, "phase_min": "the_cave",
+   "triggers": {"time": "night"}, "creatures": [{"name": "Merrow", "count": "1"}],
+   "first_sign": "Wet footprints on the lighthouse stair, going up and coming back down.",
+   "hook": "Someone wants the light out on the night the supply boat comes in.", "scale": "one scene"}
+ ],
+ "masks": [
+  {"id": "demo_mask_netmender", "creature": "Sea Hag", "cover": "an old net-mender who sits by the slipway", "domains": ["port_town", "beach_coast"],
+   "phase": "the_cave", "tells": ["her nets are always dry", "gulls will not land near her"], "reveal": "she walks into the sea at low tide and does not come back up",
+   "faction": "the cave"}
+ ]
+}

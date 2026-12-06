@@ -69,7 +69,15 @@ def plan(roller, st, g, force=False, enter=None, anchor=False):
     tl = timeline(name) if name else None
 
     def fact(status, **kw):
-        return {"type": "PLAN_AHEAD", "dm_only": True, "status": status, "pack": name, **kw}
+        out = {"type": "PLAN_AHEAD", "dm_only": True, "status": status, "pack": name, **kw}
+        try:                                                    # Curious Director #8: the beat kind due next, staged with the phase (only when curious_director=steer; read-only)
+            import curious_director as _CUR
+            cv = _CUR.preview(g)
+            if cv:
+                out["curious"] = cv
+        except Exception:
+            pass
+        return out
     if anchor:
         pst.update(on=True, anchor_t=g["t"], last_t=None, staged_for=None, section=None)
     if not pst["on"] and not force:

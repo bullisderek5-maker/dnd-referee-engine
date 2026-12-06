@@ -1,0 +1,7 @@
+{
+ "schema": "food_web/1",
+ "generated": "2026-12-05",
+ "_comment": "Phase 3 #3 MONSTER FOOD WEB (GENERAL, every campaign). Monsters affect each other; an ecosystem remembers. Per region, populations (0..cap) of the campaign's BESTIARY FAMILIES (creature_arc.json) linked by eats [predator, prey], competes [a, b], scavenges [family] (feeds on corpses), fears [a, b] (a avoids where b is strong), farms [farmer, stock]. Daily dynamics are deterministic (no dice): predation, competition, scavenging corpses, and a pull back toward each family's own level (so nothing drifts into absurd states). The REFERENCE is the web's own equilibrium from the authored start, so an untouched web never changes the encounter odds; kills, corpses, lures and poison move it. Empty lairs are claimed by a LOGGED draw among the region's claimers. Encounter weights: bestiary family weight x clamp(pop / reference).",
+ "params": {"predation": 0.25, "conversion": 0.1, "regrowth": 0.04, "competition": 0.03, "scavenge": 0.06, "corpse_decay": 0.3, "farm_boost": 0.04, "fear_mult": 0.6, "fear_at": 1.2,
+            "cap": 1.6, "mult_floor": 0.25, "mult_ceiling": 3.0, "equilibrium_days": 600, "lair_claim_chance": 0.15, "max_tick_days": 90}
+}

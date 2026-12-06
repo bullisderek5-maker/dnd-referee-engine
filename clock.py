@@ -42,6 +42,18 @@ def part_of(hour):
     return "night"
 
 
+def world_year(year, sid=None):
+    """Engine year (1, 2, ...) -> the campaign's world calendar year, e.g. 1 -> 1494 DR.  cfg 'calendar': {epoch_year, era}.  No cfg = engine year."""
+    try:
+        import scope
+        cal = scope.campaign_cfg(sid).get("calendar") or {}
+        if cal.get("epoch_year"):
+            return f"{int(cal['epoch_year']) + int(year) - 1} {cal.get('era', '')}".strip()
+    except Exception:
+        pass
+    return None
+
+
 def date_of(t):
     di = int(t // DAY)
     year = di // 365 + 1
@@ -50,7 +62,26 @@ def date_of(t):
     h, m = sec // 3600, (sec % 3600) // 60
     return {"t": int(t), "day_index": di, "year": year, "month": month, "day": day, "season": season, "festival": fest, "hour": h, "minute": m,
             "time": f"{h:02d}:{m:02d}", "part": part_of(h), "weekday": WEEKDAYS[di % 7], "moon": MOON[(di // 4) % 8],
-            "label": (f"{fest}" if fest else f"{day} {month}") + f", year {year}, {h:02d}:{m:02d} ({part_of(h)})"}
+            "label": (f"{fest}" if fest else f"{day} {month}") + f", year {year}, {h:02d}:{m:02d} ({part_of(h)})",
+            "world_year": world_year(year)}
+
+
+def dm_label(t, sid=None):
+    """2026-12-02 (final queue item 6): the DM-facing date with the campaign's WORLD year, e.g. '30 Marpenoth, 1494 DR (year 1), 07:03 (morning)'.
+    The internal label ('..., year 1, ...') is unchanged (it is parsed back by label_to_day_index and the chronicle); without a campaign calendar
+    this is the plain label."""
+    d = date_of(t)
+    wy = world_year(d["year"], sid) if sid else d.get("world_year")
+    if not wy:
+        return d["label"]
+    return (f"{d['festival']}" if d["festival"] else f"{d['day']} {d['month']}") + f", {wy} (year {d['year']}), {d['time']} ({d['part']})"
+
+
+def dm_date(t, sid=None):
+    """The date part only: '30 Marpenoth, 1494 DR' (or '30 Marpenoth, year 1' without a calendar)."""
+    d = date_of(t)
+    wy = world_year(d["year"], sid) if sid else d.get("world_year")
+    return (f"{d['festival']}" if d["festival"] else f"{d['day']} {d['month']}") + (f", {wy}" if wy else f", year {d['year']}")
 
 
 # ---------------------------------------------------------------- CAMPAIGN DAY (FB-62)
@@ -133,7 +164,8 @@ def stamp(game, t=None, place=None, military=False):
     t = game["t"] if t is None else t
     d = date_of(t)
     dt = f"{d['festival']}" if d["festival"] else f"{d['day']} {d['month']}"
-    s = f"Day {campaign_day(t, game)} | {dt}, Year {d['year']} | {world_time_words(d['hour'], d['minute'])}"
+    wy = d.get("world_year") if not game.get("_engine_year_only") else None
+    s = f"Day {campaign_day(t, game)} | {dt}, {wy or 'Year ' + str(d['year'])} | {world_time_words(d['hour'], d['minute'])}"
     if military:
         s += f" [{d['time']}]"
     return s + (f" | {place}" if place else "")
@@ -282,11 +314,20 @@ def advance(game, seconds, why, roller, ctx=None):
                     except Exception as _e:
                         facts.append({"type": "BOND_PROMOTE_ERROR", "error": str(_e), "dm_only": True})
         if nxt % DAY == 0:                                     # midnight: day change
-            today, fc = W.roll_day(roller, game["region"], d["season"], game["weather"]["prev_state"], game["weather"]["forecast"])
+            _wb = None
+            try:                                              # Phase 3 planar bleed: weather bias on newly drawn days (None below the thresholds = the chain unchanged)
+                import planar as _planar
+                _wb = _planar.weather_bias(game) or None
+            except Exception:
+                _wb = None
+            if _wb:
+                today, fc = W.roll_day(roller, game["region"], d["season"], game["weather"]["prev_state"], game["weather"]["forecast"], bias=_wb)
+            else:
+                today, fc = W.roll_day(roller, game["region"], d["season"], game["weather"]["prev_state"], game["weather"]["forecast"])
             game["weather"] = {"today": today, "forecast": fc, "prev_state": today["state"], "day": d["day_index"]}
             cd = campaign_day(nxt, game)                      # FB-62: every midnight crossed is logged (multi-day jumps log each roll)
             facts.append({"type": "DAY_ROLL", "campaign_day": cd, "date": d["label"].split(",")[0] + f", year {d['year']}", "weekday": d["weekday"], "season": d["season"],
-                          "weather": W.sentence_facts(today), "announce": f"A new day begins: {d['label'].split(',')[0]}, year {d['year']} ({d['weekday']}), {today['state']}."})
+                          "weather": W.sentence_facts(today), "announce": f"A new day begins: {dm_date(nxt)} ({d['weekday']}), {today['state']}."})
             facts.append({"type": "WEATHER", "day": d["label"], **W.sentence_facts(today), "forecast_dm_only": [f["state"] for f in fc], "dm_only_fields": ["forecast_dm_only"]})
             if game["supplies"].get("eating", True):
                 try:
@@ -346,6 +387,15 @@ def advance(game, seconds, why, roller, ctx=None):
                     facts[-1]["pool_dm_only"] = _h
             except Exception:
                 pass
+            try:                                             # Creature Arc Director (2026-12-05): DM-ONLY monster pressure + due signs (table setting bestiary_seams=off silences it)
+                import settings as _ts
+                if str(_ts.load().get("bestiary_seams", "on")).lower() != "off":
+                    import bestiary_director as _bd
+                    _bh = _bd.hint(game)
+                    if _bh:
+                        facts[-1]["bestiary_dm_only"] = _bh
+            except Exception:
+                pass
     facts += tick_effects(ctx.get("enc"), seconds)
     try:                                                     # FB-76: timed spell/ability effects end when the world clock passes them
         import statusfx
@@ -373,6 +423,16 @@ def advance(game, seconds, why, roller, ctx=None):
         try:                                                 # FB-42: offscreen agency for the absent player's PC (same scope gate; DM-only)
             import offscreen
             facts += offscreen.on_time(t0, game["t"], roller)
+        except Exception:
+            pass
+        try:                                                 # DMG-2024 area 5: campaign conflict clocks tick offscreen (only when the campaign's campaign_layer.auto_tick is on)
+            import campaign_layer
+            facts += campaign_layer.on_time(game, t0, game["t"], roller)
+        except Exception:
+            pass
+        try:                                                 # Phase 3 (2026-12-05): envelope due notices; rumors / offscreen projects / food web tick only with phase3.auto_tick (DM-only)
+            import phase3_hooks
+            facts += phase3_hooks.on_time(game, t0, game["t"], roller)
         except Exception:
             pass
     d1 = date_of(game["t"])

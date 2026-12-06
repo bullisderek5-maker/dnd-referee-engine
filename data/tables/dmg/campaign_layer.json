@@ -1,0 +1,29 @@
+{
+ "_comment": "DMG-2024 build area 5: the CAMPAIGN LAYER (engine original logic and wording; DMG 2024 ch. 5 'Creating Campaigns' guidance encoded). Campaign conflicts advance OFFSCREEN on clocks; the campaign has a STYLE (episodic / serial / mixed) that changes what an adventure's denouement must do; every PC has a PERSONAL THREAD; time BETWEEN adventures is downtime; a campaign JOURNAL records milestones; ENDINGS are conditions the engine can check. Lifestyle costs are the SRD 5.1 (2014 base layer) daily figures.",
+ "_source": "engine original; lifestyle expenses SRD 5.1 (CC-BY-4.0, Wizards of the Coast)",
+ "styles": {
+  "episodic": {"rule": "each adventure resolves its own conflict in its denouement; threads between adventures are light", "denouement_must": "resolve"},
+  "serial": {"rule": "adventures chain; every denouement leaves at least one thread pulling into the next", "denouement_must": "leave_thread"},
+  "mixed": {"rule": "a spine of serial threads with episodic side adventures", "denouement_must": "either"}
+ },
+ "clock": {"default_segments": 8, "default_tick_days": 3, "default_chance": 0.5},
+ "lifestyle_gp_per_day": {"_layer": "2014_base", "wretched": 0, "squalid": 0.1, "poor": 0.2, "modest": 1, "comfortable": 2, "wealthy": 4, "aristocratic": 10},
+ "downtime": {
+  "_comment": "engine-original resolutions: days, a check against the difficulty ladder and an outcome by margin band (adjudicate.consequence bands).",
+  "activities": {
+   "buy_magic_item": {"days": 5, "check": "Persuasion", "tier": "medium", "cost": "the item's value", "result": "find a seller for one item of the wanted rarity (rarer = harder tier: rare hard, very rare very_hard)"},
+   "sell_magic_item": {"days": 5, "check": "Persuasion", "tier": "medium", "result": "an offer of half to full value by margin"},
+   "carousing": {"days": 3, "check": "Persuasion", "tier": "medium", "cost_gp": 10, "result": "a contact, a rumour, or trouble (a complication) by margin"},
+   "crafting": {"days": "treasure.craft_plan", "check": null, "result": "progress on a crafting job (treasure craft-work)"},
+   "research": {"days": 2, "check": "Arcana|History|Religion|Nature|Investigation", "tier": "medium", "cost_gp": 5, "result": "one useful fact per success; a triumph gives two"},
+   "training": {"days": 30, "check": null, "cost_gp": 25, "result": "progress toward a tool or language (engine: 8 sessions of 30 days at 25 gp, the DM may shorten)"},
+   "working": {"days": 5, "check": "the trade's skill", "tier": "easy", "result": "earn a modest lifestyle for the period (comfortable on a triumph)"},
+   "recuperating": {"days": 3, "check": "Constitution save", "tier": "medium", "result": "advantage against a lingering disease or poison, or end one lingering effect"},
+   "religious_service": {"days": 5, "check": "Religion|Persuasion", "tier": "medium", "result": "a temple's favour (renown with that faith)"},
+   "scribe_scroll": {"days": "by level", "check": null, "result": "SRD scroll scribing (equipment rules)"},
+   "bastion_turn": {"days": 7, "check": null, "result": "issue bastion orders (bastion.py, if bastions are on)"},
+   "pursue_thread": {"days": 3, "check": "by the thread", "tier": "medium", "result": "advance the PC's personal thread one step"}
+  }
+ },
+ "journal_kinds": ["milestone", "decision", "death", "arrival", "loss", "victory", "ruling", "note"]
+}

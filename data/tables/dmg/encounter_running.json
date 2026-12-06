@@ -1,0 +1,55 @@
+{
+ "_comment": "DMG-2024 build area 6: MONSTER BEHAVIOUR AND ENCOUNTER RUNNING (engine original logic and wording; DMG 2024 ch. 3-4 running-combat guidance and SRD 5.2.1 'Combat Encounters: Adjustments' (flee = easier, reinforcements = harder) encoded as rules, not text). Motivation decides HOW a broken creature leaves the fight; the morale check decides WHETHER it breaks. Works with mood.py bands, deescalate.morale_breaks() break points and ai.py's tactics-profile morale (a creature with a motivation feeds ai.morale through encounter_run.morale_overrides).",
+ "_source": "engine original; SRD 5.2.1 (CC-BY-4.0) Combat Encounters for the flee/reinforce adjustment principle and the XP budget table already in budget.py",
+ "motivations": {
+  "hunger":     {"label": "hunting for food", "break": {"flee": 70, "fight_on": 20, "fall_back": 10}, "morale_mod": -1, "fearless": false},
+  "territory":  {"label": "defending its ground", "break": {"fall_back": 50, "flee": 30, "fight_on": 20}, "morale_mod": 1, "fearless": false},
+  "greed":      {"label": "here for coin or loot", "break": {"surrender": 35, "parley": 35, "flee": 30}, "morale_mod": -2, "fearless": false},
+  "orders":     {"label": "following orders", "break": {"fall_back": 45, "surrender": 30, "flee": 25}, "morale_mod": 0, "fearless": false},
+  "duty":       {"label": "sworn duty or the law", "break": {"surrender": 40, "parley": 40, "fall_back": 20}, "morale_mod": 2, "fearless": false},
+  "faith":      {"label": "zealous faith", "break": {"fight_on": 50, "fall_back": 30, "surrender": 20}, "morale_mod": 3, "fearless": false},
+  "revenge":    {"label": "revenge on someone here", "break": {"fight_on": 45, "flee": 35, "parley": 20}, "morale_mod": 2, "fearless": false},
+  "fear":       {"label": "cornered and afraid", "break": {"flee": 60, "surrender": 40}, "morale_mod": -3, "fearless": false},
+  "curiosity":  {"label": "curious, testing the intruders", "break": {"flee": 50, "parley": 50}, "morale_mod": -2, "fearless": false},
+  "protect":    {"label": "protecting young, a ward or a master", "break": {"fall_back": 60, "fight_on": 40}, "morale_mod": 3, "fearless": false},
+  "compelled":  {"label": "compelled by magic or will not its own", "break": {}, "morale_mod": 0, "fearless": true}
+ },
+ "type_defaults": {
+  "_comment": "creature-type keyword (from creature_type) -> default motivation. First match wins; campaign factions (by name keyword) beat these.",
+  "Undead": "compelled", "Construct": "compelled", "Ooze": "hunger", "Beast": "hunger", "Monstrosity": "hunger", "Plant": "territory",
+  "Elemental": "compelled", "Fiend": "faith", "Celestial": "duty", "Dragon": "territory", "Giant": "territory", "Fey": "curiosity",
+  "Aberration": "compelled", "Humanoid": "orders"
+ },
+ "morale": {
+  "_comment": "the check: d20 + the creature's Wisdom modifier + motivation morale_mod + band mod + 2 if a leader still stands, against DC 10 + 2 per break reason beyond the first. PANIC breaks automatically; FANATIC and fearless motivations hold automatically.",
+  "dc_base": 10, "dc_per_extra_reason": 2, "leader_alive_bonus": 2,
+  "band_mod": {"PANIC": "auto_break", "COWARD": -4, "WARY": -2, "STEADY": 0, "AGGRESSIVE": 2, "FANATIC": "auto_hold"}
+ },
+ "outcome_effects": {
+  "flee": "it disengages and runs for the nearest exit (fleeing flag; the pursuit ledger takes over once it is gone)",
+  "surrender": "it drops its weapon and asks for quarter (surrendered: it no longer acts or reacts)",
+  "parley": "it lowers its weapon and calls out terms (stand_down until a further hostile act)",
+  "fall_back": "it retreats toward its leader, a defensible spot or reinforcements and keeps fighting from there",
+  "fight_on": "it fights on, desperate: it never surrenders this fight"
+ },
+ "tension": {
+  "_comment": "tension 0-100 from the party's state vs the foes'. bands guide pacing.",
+  "bands": [[0, "lull"], [25, "rising"], [55, "peak"], [80, "crisis"]],
+  "long_fight_rounds": 5,
+  "weights": {"party_hp_lost": 45, "pcs_down": 25, "foes_hp_left": 20, "rounds": 10}
+ },
+ "adjustments": {
+  "_comment": "mid-fight difficulty dials, engine wording. The engine never fudges a die: it changes the FICTION (who arrives, who runs, what the foes want).",
+  "ease": ["one or more foes break and flee (run a morale check now)", "the foes try to capture rather than kill: knock-outs, nets, demands", "a promised reinforcement does not come", "the leader calls a parley or offers terms", "terrain shifts in the party's favour (a door bars, a wind turns, a deck tilts)", "a foe turns on its own side over loot or fear"],
+  "harden": ["reinforcements arrive from the planned pool", "the leader rallies the line (mood rally) or reveals a second phase", "a hazard wakes (fire spreads, water rises, the floor gives)", "the foes go for the weakest or isolated member", "an objective clock ticks (the ritual, the fuse, the tide)"],
+  "rules": {"ease_if": "a PC is down before round 3, or the party has lost more HP% than the foes by 40 points", "harden_if": "the foes are below half their HP by the end of round 2 while no PC is below half", "end_if": "the fight has run past long_fight_rounds and the foes are beaten: end it with flight or surrender"}
+ },
+ "mob": {
+  "_comment": "engine math (not a book table): for N identical attackers with +X against AC, chance per attack p = (21 - (AC - X)) / 20 clamped 0.05-0.95; hits = round(N * p); a natural-20 share N/20 crits. Saves the same way with p = (21 - (DC - bonus)) / 20.",
+  "min_p": 0.05, "max_p": 0.95, "use_when": "more than 4 identical creatures act on the same initiative"
+ },
+ "party_exit": {
+  "_comment": "fight-or-flight for the party: when tension is crisis, the DM offers a way out the fiction already supports.",
+  "offer_when": "crisis", "always_offer": ["fall back to a choke point", "parley or surrender for terms", "abandon the objective and run"]
+ }
+}

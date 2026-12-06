@@ -1,0 +1,24 @@
+{
+ "schema": "fortune_boons/1",
+ "generated": "2026-12-05",
+ "_comment": "Phase 3 #10 FORTUNE'S LEDGER (GENERAL, every campaign). The engine never fudges: luck has a memory, the world pays back in STORY, never in numbers. A boon is a small in-world beat; it never carries a bonus, an advantage, a reroll or a changed result (the validator refuses those keys). Campaigns add their own flavor in phase3_profile.json fortune.boons.",
+ "expected_natural": {"straight": 10.5, "adv": 13.825, "dis": 7.175},
+ "settings": {"decay": 0.93, "threshold": 32.0, "nat1_extra": 2.0, "nat20_extra": 0.0, "hot_reset": 24.0, "floor": -30.0, "min_rolls_between": 12, "max_owed_per_char": 2},
+ "forbidden_keys": ["bonus", "advantage", "reroll", "modifier", "dc", "result", "total", "natural", "damage", "hp"],
+ "scenes": {
+  "travel":  [{"id": "shortcut_found", "kind": "find", "text": "a half-hidden trail or channel turns out to save hours"},
+              {"id": "kind_stranger_road", "kind": "kindness", "text": "a stranger on the way shares food, water or directions, and asks nothing back"},
+              {"id": "good_omen_sky", "kind": "omen", "text": "the weather breaks just long enough for a clear look at what lies ahead"}],
+  "town":    [{"id": "dropped_purse", "kind": "find", "text": "a few coins in the gutter, or an overpaid tab the innkeeper forgets to collect"},
+              {"id": "friendly_face", "kind": "kindness", "text": "someone recognises the character kindly and offers a small favour"},
+              {"id": "overheard_lead", "kind": "lead", "text": "an overheard conversation points toward something the party wants"}],
+  "rest":    [{"id": "deep_sleep", "kind": "comfort", "text": "an unusually peaceful night: good dreams, no interruptions, a warm meal at dawn"},
+              {"id": "small_gift", "kind": "find", "text": "a useful small thing turns up in a pack or a pocket that wasn't noticed before"}],
+  "combat_aftermath": [{"id": "useful_salvage", "kind": "find", "text": "the fallen carried something small and useful"},
+                       {"id": "witness_respect", "kind": "kindness", "text": "someone who saw the fight goes out of their way to help afterwards"}],
+  "dungeon": [{"id": "draft_of_air", "kind": "omen", "text": "a draft, a sound or a scratch mark hints at a safer way through"},
+              {"id": "forgotten_cache", "kind": "find", "text": "a forgotten cache: a torch, a ration, a rope where it is needed"}],
+  "social":  [{"id": "good_timing", "kind": "timing", "text": "the right person walks in at the right moment"},
+              {"id": "warm_reception", "kind": "kindness", "text": "the listener happens to be in a generous mood today"}]
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "_comment": "Phase 3 (2026-12-05) base profile: every campaign inherits these switches and neutral defaults; a campaign's own data/world/campaigns/<scope>/phase3_profile.json overrides them (deep merge). GENERAL: no campaign names.",
+ "aliases": {},
+ "switches": {
+  "envelopes": "on",
+  "fortune": "on",
+  "contracts": "on",
+  "rumors": "on",
+  "planar": "on",
+  "adapt": "on",
+  "provenance": "on",
+  "offscreen_table": "on",
+  "foodweb": "on"
+ },
+ "envelopes": {
+  "max_open": 12,
+  "light_causes": [
+   "spare",
+   "betray",
+   "promise"
+  ],
+  "flavor": {},
+  "hooks": {},
+  "template_priors": {},
+  "places": []
+ },
+ "party": {
+  "pcs": [],
+  "companions": [],
+  "dice_aliases": {}
+ },
+ "phase3": {
+  "auto_tick": false
+ },
+ "fortune": {
+  "companions": true,
+  "settings": {},
+  "boons": {}
+ },
+ "contracts": {
+  "powers": {},
+  "readers": {}
+ },
+ "rumors": {
+  "places": {},
+  "edges": [],
+  "seeds": [],
+  "seed_tables": [],
+  "factions": {},
+  "default_place": null
+ },
+ "planar": {
+  "plane": null,
+  "start": 0,
+  "event_shifts": {},
+  "flavor": {}
+ },
+ "adapt": {
+  "factions": {},
+  "half_life_days": 30
+ },
+ "provenance": {
+  "eras": [
+   "long ago",
+   "a generation ago",
+   "recently"
+  ],
+  "owners": {},
+  "claimants": {},
+  "origins": [],
+  "owed_to_powers": []
+ },
+ "offscreen_table": {
+  "seeds": [],
+  "names": {},
+  "settings": {}
+ },
+ "foodweb": {
+  "regions": {}
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "schema": "consequence_tables/1",
+ "generated": "2026-12-05",
+ "_comment": "Phase 3 #7 SEALED-ENVELOPE CONSEQUENCES (GENERAL: no campaign names). Base outcome weights by CAUSE, then multiplied by WHO it is (temperament: personality axes -100..+100, values, star bars), the per-NPC REPEAT-OFFENDER record, and CONTEXT (how, witnesses, stakes). Sparing someone is no guarantee; some are rotten and mercy feeds their contempt; others change only with a real cause. multiplier(outcome) = exp(sum(coef[axis] * value/100)), clamped to [mult_floor, mult_ceiling].",
+ "outcomes": {
+  "grateful_ally":    {"stance": "friendly", "label": "grateful ally",        "delay": "2d10+3", "scene": "they come back to repay the mercy: a warning, a door held open, a hand in a fight", "chain": null},
+  "informant":        {"stance": "friendly", "label": "quiet informant",      "delay": "1d10+2", "scene": "a note, a whisper, a name: they trade what they know, quietly and for their own reasons", "chain": null},
+  "neutral_gone":     {"stance": "neutral",  "label": "neutral and gone",     "delay": "3d10+5", "scene": "word that they left the region; they want nothing more to do with you", "chain": null, "low_weight": true},
+  "resentful_debtor": {"stance": "neutral",  "label": "resentful debtor",     "delay": "2d8+4",  "scene": "they pay the debt once, exactly and coldly, and make it clear the account is closed", "chain": null},
+  "fair_rival":       {"stance": "rival",    "label": "rival who wants to win fair", "delay": "2d10+4", "scene": "they turn up where you are going, after the same prize, and they mean to beat you honestly", "chain": "rival_rematch"},
+  "repeat_offender":  {"stance": "hostile",  "label": "repeat offender",      "delay": "1d12+2", "scene": "they are back at it: the same crime, the same kind of victim, closer to you this time", "chain": "relapse_again"},
+  "vengeful_enemy":   {"stance": "hostile",  "label": "vengeful enemy with friends", "delay": "2d12+5", "scene": "they come back for you, and they did not come alone", "chain": "vengeance_escalates"}
+ },
+ "causes": {
+  "spare":        {"mercy": true,  "weights": {"grateful_ally": 22, "informant": 14, "neutral_gone": 24, "resentful_debtor": 10, "fair_rival": 10, "repeat_offender": 12, "vengeful_enemy": 8}},
+  "release":      {"mercy": true,  "weights": {"grateful_ally": 14, "informant": 12, "neutral_gone": 22, "resentful_debtor": 8,  "fair_rival": 8,  "repeat_offender": 26, "vengeful_enemy": 10}},
+  "bribe":        {"mercy": true,  "weights": {"grateful_ally": 6,  "informant": 18, "neutral_gone": 26, "resentful_debtor": 16, "fair_rival": 6,  "repeat_offender": 18, "vengeful_enemy": 10}},
+  "help":         {"mercy": true,  "weights": {"grateful_ally": 40, "informant": 20, "neutral_gone": 22, "resentful_debtor": 10, "fair_rival": 4,  "repeat_offender": 2,  "vengeful_enemy": 2}},
+  "threaten":     {"mercy": false, "weights": {"grateful_ally": 2,  "informant": 16, "neutral_gone": 30, "resentful_debtor": 10, "fair_rival": 10, "repeat_offender": 12, "vengeful_enemy": 20}},
+  "caught":       {"mercy": false, "weights": {"grateful_ally": 4,  "informant": 18, "neutral_gone": 20, "resentful_debtor": 12, "fair_rival": 8,  "repeat_offender": 22, "vengeful_enemy": 16}},
+  "betray":       {"mercy": false, "weights": {"grateful_ally": 0,  "informant": 2,  "neutral_gone": 14, "resentful_debtor": 6,  "fair_rival": 14, "repeat_offender": 6,  "vengeful_enemy": 58}},
+  "insult":       {"mercy": false, "weights": {"grateful_ally": 2,  "informant": 4,  "neutral_gone": 40, "resentful_debtor": 6,  "fair_rival": 28, "repeat_offender": 4,  "vengeful_enemy": 16}},
+  "humiliate":    {"mercy": false, "weights": {"grateful_ally": 1,  "informant": 4,  "neutral_gone": 18, "resentful_debtor": 10, "fair_rival": 20, "repeat_offender": 7,  "vengeful_enemy": 40}},
+  "rob":          {"mercy": false, "weights": {"grateful_ally": 0,  "informant": 6,  "neutral_gone": 30, "resentful_debtor": 8,  "fair_rival": 10, "repeat_offender": 16, "vengeful_enemy": 30}},
+  "kill_witness": {"mercy": false, "subject": "the dead one's circle", "weights": {"grateful_ally": 4, "informant": 6, "neutral_gone": 40, "resentful_debtor": 0, "fair_rival": 10, "repeat_offender": 0, "vengeful_enemy": 40}},
+  "promise":      {"mercy": true,  "branches": {"kept": {"grateful_ally": 34, "informant": 20, "neutral_gone": 24, "resentful_debtor": 10, "fair_rival": 6, "repeat_offender": 3, "vengeful_enemy": 3},
+                                                "broken": {"grateful_ally": 1, "informant": 4, "neutral_gone": 20, "resentful_debtor": 14, "fair_rival": 16, "repeat_offender": 10, "vengeful_enemy": 35}},
+                   "weights": {"grateful_ally": 34, "informant": 20, "neutral_gone": 24, "resentful_debtor": 10, "fair_rival": 6, "repeat_offender": 3, "vengeful_enemy": 3}}
+ },
+ "encounter_kinds": ["spared", "released", "caught", "bribed", "threatened", "helped", "betrayed", "insulted", "humiliated", "robbed", "promised", "relapse", "cause"],
+ "cause_to_encounter": {"spare": "spared", "release": "released", "caught": "caught", "bribe": "bribed", "threaten": "threatened", "help": "helped", "betray": "betrayed", "insult": "insulted", "humiliate": "humiliated", "rob": "robbed", "promise": "promised", "kill_witness": "caught"},
+ "temperament": {
+  "_comment": "coefficients per outcome on the 18 personality axes (data/tables/personality). Positive coef = the outcome grows toward the axis' + pole.",
+  "mult_floor": 0.15, "mult_ceiling": 6.0,
+  "coef": {
+   "grateful_ally":    {"compass_y": 1.0, "compass_z": 0.6, "temperament_y": 0.6, "needs_z": -0.6, "origin_z": -0.4},
+   "informant":        {"compass_x": -0.2, "temperament_x": -0.4, "mood_z": -0.5, "origin_y": 0.3},
+   "neutral_gone":     {"temperament_x": -0.5, "origin_y": 0.6, "needs_y": -0.3},
+   "resentful_debtor": {"compass_x": 0.8, "mood_z": 0.4, "needs_z": 0.5},
+   "fair_rival":       {"compass_x": 0.5, "temperament_x": 0.7, "mood_z": 0.6, "compass_y": 0.2},
+   "repeat_offender":  {"compass_y": -0.8, "compass_x": -0.8, "temperament_z": 0.5, "origin_x": -0.3},
+   "vengeful_enemy":   {"needs_z": 1.0, "compass_z": -0.8, "compass_y": -0.6, "temperament_z": 0.6, "mood_z": 0.5}
+  },
+  "rotten": {"_comment": "some people are simply rotten: mercy feeds their contempt. A real cause still counts, at reduced strength.",
+             "when": {"compass_y_max": -55, "any_of": {"compass_z_max": -40, "needs_z_min": 55}},
+             "mercy_mult": {"grateful_ally": 0.05, "informant": 0.3, "neutral_gone": 0.6, "resentful_debtor": 0.8, "fair_rival": 0.7, "repeat_offender": 2.0, "vengeful_enemy": 2.2},
+             "cause_strength_factor": 0.25}
+ },
+ "context": {
+  "how": {
+   "dignity":    {"grateful_ally": 1.5, "fair_rival": 1.2, "vengeful_enemy": 0.7},
+   "humiliated": {"grateful_ally": 0.4, "fair_rival": 1.3, "vengeful_enemy": 2.0},
+   "robbed":     {"grateful_ally": 0.5, "resentful_debtor": 0.5, "repeat_offender": 1.4, "vengeful_enemy": 1.6},
+   "warned":     {"repeat_offender": 0.7, "neutral_gone": 1.4},
+   "healed":     {"grateful_ally": 1.6, "informant": 1.2},
+   "paid":       {"informant": 1.4, "resentful_debtor": 1.3},
+   "plain":      {}
+  },
+  "witness_amplifies": {"humiliated": {"vengeful_enemy": 0.15, "fair_rival": 0.05}, "dignity": {"grateful_ally": 0.05}, "max_witnesses": 6},
+  "stakes": {
+   "high_gain": {"vengeful_enemy": 1.3, "repeat_offender": 1.3, "fair_rival": 1.2, "neutral_gone": 0.7},
+   "low_gain":  {"neutral_gone": 1.3},
+   "risky_return": {"neutral_gone": 1.3, "vengeful_enemy": 0.85, "repeat_offender": 0.85},
+   "normal": {}
+  }
+ },
+ "record": {
+  "_comment": "the REPEAT-OFFENDER record: every encounter with the party is logged; a release that ends in a relapse hardens the record.",
+  "relapse_mult": {"repeat_offender": 0.6, "vengeful_enemy": 0.35},
+  "relapse_decay": {"grateful_ally": 0.6, "informant": 0.8},
+  "hostile_history_mult": 1.3, "hostile_history_max": 3,
+  "relapse_kinds": ["caught", "threatened", "robbed", "relapse"],
+  "after_kinds": ["spared", "released", "bribed", "helped", "promised"]
+ },
+ "change_causes": {
+  "_comment": "a REAL CAUSE for change (consumed by the next envelope for that NPC). strength 0..1.",
+  "life_saved": 1.0, "debt_paid": 0.6, "broken_by_loss": 0.8, "faith_found": 0.7, "family_restored": 0.8, "mercy_witnessed": 0.4, "fresh_start_given": 0.5,
+  "effect": {"grateful_ally": 1.0, "informant": 0.4, "neutral_gone": 0.6, "repeat_offender": -0.6, "vengeful_enemy": -0.5, "relapse_softening": 1.0}
+ },
+ "values": {"_comment": "companion values (data/tables/companion_values.json, -2..+2) for the act matching the cause", "act_for_cause": {"spare": "mercy_spare", "help": "help_stranger", "betray": "betray_deal", "promise": "keep_word", "bribe": "bribe", "threaten": "intimidate"},
+            "per_point": {"grateful_ally": 0.3, "vengeful_enemy": -0.2}},
+ "star": {"_comment": "a star point's conscience and allegiance bars (0..1): high bars lean grateful, low bars lean hostile", "domains": ["conscience", "allegiance"]},
+ "template_priors": {
+  "_comment": "when the NPC has no personality set points, ONE logged draw picks a temperament archetype (data/tables/personality/archetypes.json) from its template's prior; it is stored on the NPC's record and never re-rolled.",
+  "bandit":  {"mercenary": 3, "gray_rogue": 3, "vengeful_survivor": 2, "broken_soldier": 2, "playful_sadist": 1, "cold_tyrant": 1},
+  "thug":    {"mercenary": 3, "playful_sadist": 2, "broken_soldier": 2, "cold_tyrant": 1, "gray_rogue": 2},
+  "cultist": {"zealot": 5, "broken_soldier": 1, "polite_monster": 1, "vengeful_survivor": 1},
+  "acolyte": {"zealot": 2, "pious_mystic": 2, "innocent_healer": 1, "polite_monster": 1},
+  "guard":   {"paladin": 2, "broken_soldier": 2, "mercenary": 2, "hearth_guardian": 2, "cold_tyrant": 1},
+  "guard_captain": {"paladin": 2, "cold_tyrant": 2, "mercenary": 1, "bg3_martial_zealot": 1},
+  "commoner": {"hearth_guardian": 3, "innocent_healer": 1, "broken_soldier": 1, "gray_rogue": 1, "trickster": 1},
+  "noble":   {"cold_tyrant": 2, "bg3_silver_tongue": 2, "polite_monster": 1, "bg3_noble_hero": 1},
+  "spy":     {"trickster": 3, "gray_rogue": 2, "polite_monster": 1, "mercenary": 1},
+  "pirate":  {"mercenary": 3, "gray_rogue": 2, "playful_sadist": 1, "trickster": 2, "vengeful_survivor": 1},
+  "bandit_captain": {"cold_tyrant": 2, "mercenary": 2, "playful_sadist": 1, "vengeful_survivor": 1},
+  "veteran": {"broken_soldier": 3, "stoic_ranger": 1, "mercenary": 2, "paladin": 1},
+  "default": {"mercenary": 2, "gray_rogue": 2, "hearth_guardian": 2, "broken_soldier": 2, "trickster": 1, "vengeful_survivor": 1, "playful_sadist": 1, "innocent_healer": 1, "zealot": 1, "cold_tyrant": 1}
+ },
+ "chains": {
+  "_comment": "phase 3 of #7: an opening can seal the NEXT envelope (one opening seals another), drawn the same way.",
+  "rival_rematch":       {"cause": "insult", "how": "plain"},
+  "relapse_again":       {"cause": "release", "how": "plain", "record": "relapse"},
+  "vengeance_escalates": {"cause": "humiliate", "how": "plain"}
+ }
+}

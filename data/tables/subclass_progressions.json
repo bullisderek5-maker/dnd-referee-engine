@@ -11,7 +11,7 @@
    "native_level": 3,
    "table_level": 3,
    "confidence": "web_summary",
-   "scan_note": "Feature names/levels match web summaries (BoLS, dnd-wiki, dungeonmister); exact numbers (die counts, DCs, spells above 3rd) are from memory/summary. Check the 2024 PHB (the co-DM) before relying on numbers.",
+   "scan_note": "Feature names/levels match web summaries (BoLS, dnd-wiki, dungeonmister); exact numbers (die counts, DCs, spells above 3rd) are from memory/summary. Check the 2024 PHB before relying on numbers.",
    "sources": [
     "https://www.belloflostsouls.net/2024/09/dd-5-5e-an-ocean-of-power-inside-the-druids-new-circle-of-the-sea-subclass.html",
     "https://dnd-wiki.org/wiki/Circle_of_the_Sea_(5e24)",
@@ -94,7 +94,7 @@
    "native_level": 1,
    "table_level": 3,
    "confidence": "unverified_scan_needed",
-   "scan_note": "SCAN THE CO-DM'S BOOK TO VERIFY: the co-DM owns Tasha's Cauldron of Everything (unscanned). Feature names are corroborated by web summaries (dnd-wiki, wikidot, D&D Beyond Warlock 101), but every number below (uses, dice, ranges, expanded spells) is from model memory and not confirmed. Fan sites disagree with each other on tentacle details.",
+   "scan_note": "UNVERIFIED against the book (Tasha's Cauldron of Everything). Feature names are corroborated by web summaries (dnd-wiki, wikidot, D&D Beyond Warlock 101), but every number below (uses, dice, ranges, expanded spells) is from model memory and not confirmed. Fan sites disagree with each other on tentacle details.",
    "sources": [
     "https://new.dnd-wiki.org/wiki/The_Sunless",
     "https://dnd5e.wikidot.com/warlock:sunless",
@@ -122,7 +122,7 @@
      "Cone of Cold"
     ]
    },
-   "spells_note": "2014 'expanded spell list': these are ADDED to the warlock choices, they are not automatically prepared (2014 mode). Keys are SPELL levels (2014 layout). Under 2024 mode a DM may rule them always-prepared: ask the DM/the co-DM. UNVERIFIED.",
+   "spells_note": "2014 'expanded spell list': these are ADDED to the warlock choices, they are not automatically prepared (2014 mode). Keys are SPELL levels (2014 layout). Under 2024 mode a DM may rule them always-prepared: ask the DM. UNVERIFIED.",
    "features": [
     {
      "level": 3,
@@ -173,7 +173,7 @@
     "Sunless Plunge (1/short rest, L14)",
     "Pact Magic slots (shared with the class; Pact slots refresh on short rest)"
    ],
-   "at_next_choice": "Patron/subclass chosen at level 3: The Sunless (the DM ruling; patron is the Kraken-Sovereign, canon id kraken_sovereign). At 3 he gains the expanded spells, Tentacle of the Deeps and Gift of the Sea together (all three would have been level 1 features natively). Invocations and Pact Boon are separate choices at 2/3 per the class table.",
+   "at_next_choice": "Patron/subclass chosen at level 3: The Sunless (a DM ruling). At 3 he gains the expanded spells, Tentacle of the Deeps and Gift of the Sea together (all three would have been level 1 features natively). Invocations and Pact Boon are separate choices at 2/3 per the class table.",
    "player_choices": {
     "3": "Subclass (decided: The Sunless); Pact Boon if the table uses it",
     "4": "ASI or feat",
@@ -186,7 +186,7 @@
     "16": "ASI or feat"
    },
    "extra": {
-    "lore_ref": "canon id kraken_sovereign (lore/kraken_sovereign.md): the pact is the mechanical channel; keep the patron unnamed and not a god.",
+    "lore_ref": "the patron's lore file (lore/<patron id>.md): the pact is the mechanical channel; keep the patron unnamed and not a god.",
     "edition_note": "Native Tasha's levels are 1/6/10/14 (patron chosen at 1). Under the 2024 rules a patron is chosen at 3, so the level-1 package lands at 3; 6/10/14 stay."
    },
    "id": "the_sunless",
@@ -420,10 +420,9 @@
    "native_level": 3,
    "table_level": 3,
    "confidence": "web_summary",
-   "scan_note": "Feature names and levels match the co-DM's sheet builder (secondary-source text, single source) and the usual public summaries; exact numbers at levels 6, 11 and 17 are from memory. Check the co-DM's 2024 PHB before relying on them. Level 3 numbers (Hand of Harm +1d8+3, Hand of Healing 1d8+3) match the sheet.",
+   "scan_note": "Feature names and levels match a secondary-source summary (single source) and the usual public summaries; exact numbers at levels 6, 11 and 17 are from memory. Check the 2024 PHB before relying on them. Level 3 numbers (Hand of Harm +1d8+3, Hand of Healing 1d8+3) match the sheet.",
    "sources": [
-    "the co-DM's sheet builder: Characters/_build_matt_monk_owlin_l5.py (local)",
-    "pcs/campaign_sheets/demo_pass/sample_c_l5.json (local)"
+        "pcs/campaign_sheets/demo_pass/sample_c_l5.json (local)"
    ],
    "spells": {},
    "spells_note": "No subclass spell list.",

@@ -1,0 +1,34 @@
+{
+ "_comment": "DMG-2024 build area 1 (2026-12-05): the RULES LAYER STACK. The design philosophy: older rules are the FOUNDATION, 2024 is the FUNNEL and primary backbone, homebrew is a SANCTIONED overlay, a table ruling made in play sits on top. Nothing is X'd out: older content is translated through 2024 conventions instead of blocked. Precedence is low -> high; a higher layer wins only for the fields it actually defines, so a layer that is silent lets the one under it show through. Wording here is the engine's own.",
+ "_source": "engine original logic; edition facts summarised in the engine's own words from SRD 5.1 (CC-BY-4.0) and SRD 5.2.1 (CC-BY-4.0, Wizards of the Coast; see dmgprofile.SRD_ATTRIBUTION)",
+ "layers": [
+  {"id": "2014_base", "label": "2014 base (foundation)", "rank": 0, "note": "SRD 5.1 / 2014 core books. Always available; fills any gap the 2024 layer leaves."},
+  {"id": "2024_primary", "label": "2024 primary (backbone)", "rank": 1, "note": "SRD 5.2.1 / 2024 core books. The default reading wherever it speaks."},
+  {"id": "homebrew", "label": "homebrew (sanctioned overlay)", "rank": 2, "note": "Campaign or table homebrew authored in the campaign's dmg_profile.json (rulestack.homebrew)."},
+  {"id": "table_ruling", "label": "table ruling (made in play)", "rank": 3, "note": "A ruling the DM made at the table (adjudicate ruling / rulestack rule). Logged with who and when; highest layer."}
+ ],
+ "source_layers": {
+  "free2024": "2024_primary", "mm2024book": "2024_primary", "srd521": "2024_primary", "SRD 5.2.1 weapons table": "2024_primary", "srd_5_2_1": "2024_primary",
+  "open5e-srd": "2014_base", "srd51": "2014_base", "srd_5_1": "2014_base", "2014": "2014_base", "phb2014": "2014_base", "dmg2014": "2014_base", "mm2014": "2014_base",
+  "custom": "homebrew", "homebrew": "homebrew", "pack": "homebrew", "table": "table_ruling"
+ },
+ "translate_2014": {
+  "_comment": "How a 2014-only record is read through 2024 conventions (applied by rulestack.translate). Field renames and term swaps; values are never thrown away (the 2014 original rides along under _2014).",
+  "terms": {
+   "race": "species", "races": "species", "Use an Object": "Utilize", "use an object": "Utilize", "Inspiration": "Heroic Inspiration",
+   "ki point": "Focus Point", "ki points": "Focus Points", "Ki": "Focus", "challenge_rating": "cr", "Use a Magic Item": "Magic action"
+  },
+  "monster_fields": {"add_initiative_from_dex": true, "add_pb_from_cr": true, "speed_default_walk": true},
+  "conventions": [
+   {"id": "surprise", "rule": "Surprise no longer costs a turn: a surprised creature rolls Initiative with Disadvantage."},
+   {"id": "exhaustion", "rule": "Exhaustion is the 2024 scale: each level is -2 to D20 Tests and -5 ft Speed; level 6 kills. A 2014 'exhaustion level N' maps level for level."},
+   {"id": "grapple_shove", "rule": "Grapple and Shove are Unarmed Strike options: the target saves (Str or Dex) against 8 + Str mod + PB."},
+   {"id": "hide", "rule": "Hide is an action with a DC 15 Dexterity (Stealth) check; the result becomes the DC to find the hider."},
+   {"id": "influence", "rule": "Social pressure on an NPC is the Influence action (Deception, Intimidation, Performance, Persuasion or Animal Handling) against its attitude."},
+   {"id": "potions", "rule": "Drinking or administering a potion is a Bonus Action."},
+   {"id": "attunement", "rule": "A creature can be attuned to at most three magic items at once (class features may raise this)."},
+   {"id": "two_weapon", "rule": "Fighting with two Light weapons uses the Light property (and the Nick mastery when it has it)."},
+   {"id": "spell_names", "rule": "A 2014 spell keeps its effect; a renamed 2024 spell of the same effect is the same spell."}
+  ]
+ }
+}

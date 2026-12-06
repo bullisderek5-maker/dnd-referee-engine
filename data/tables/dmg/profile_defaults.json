@@ -1,0 +1,128 @@
+{
+ "_comment": "DMG-2024 build (2026-12-05): the BASE PROFILE every campaign inherits (dmgprofile.py). A campaign's data/world/campaigns/<scope>/dmg_profile.json overrides any key. Switches default ON only where the system is advisory/command-driven and cannot change live play by itself.",
+ "_source": "engine original",
+ "switches": {
+  "rulestack": true,
+  "treasure": true,
+  "equipment": true,
+  "encounter_running": true,
+  "adjudication": true,
+  "adventure": true,
+  "campaign_layer": true,
+  "exploration": true,
+  "social": true,
+  "languages": true,
+  "world": true,
+  "dangers": true,
+  "bastions": false,
+  "opt_fear_stress": false,
+  "opt_firearms": false,
+  "opt_encumbrance_variant": false,
+  "opt_mob_rules": true,
+  "opt_morale": true
+ },
+ "_switch_note": "bastions, fear/mental stress, firearms and variant encumbrance are OPTIONAL rules and stay OFF until the DM turns them on per campaign (table setting dmg_<system> on|off also overrides).",
+ "party": {
+  "level": 1,
+  "size": 4,
+  "pcs": []
+ },
+ "rulestack": {
+  "ruleset": "2024",
+  "homebrew": {},
+  "notes": "2024 primary; 2014 fills gaps; nothing blocked."
+ },
+ "treasure": {
+  "default_theme": "mixed",
+  "themes": {},
+  "trade_goods": {},
+  "coin_names": {},
+  "cursed_chance": 0.05,
+  "sentient_chance": 0.02,
+  "attunement_slots": {}
+ },
+ "equipment": {
+  "firearms": false,
+  "cold_gear": [],
+  "notes": ""
+ },
+ "encounter_running": {
+  "factions": {
+   "bandit": "greed",
+   "pirate": "greed",
+   "cultist": "faith",
+   "guard": "duty",
+   "thug": "greed",
+   "scout": "orders"
+  },
+  "reinforcement_pools": {},
+  "retreat_routes": [],
+  "notes": ""
+ },
+ "adjudication": {
+  "complications": [],
+  "notes": ""
+ },
+ "adventure": {
+  "active": null,
+  "hook_seeds": {
+   "patron": [],
+   "supernatural": [],
+   "happenstance": []
+  },
+  "notes": ""
+ },
+ "campaign_layer": {
+  "style": "mixed",
+  "auto_tick": false,
+  "conflicts": [],
+  "pc_threads": {},
+  "endings": [],
+  "notes": ""
+ },
+ "exploration": {
+  "default_terrain": "grassland",
+  "regions": {},
+  "traps": {},
+  "chase_complications": {},
+  "dressing": {},
+  "chase_complication_p": 0.25,
+  "notes": ""
+ },
+ "social": {
+  "factions": {},
+  "notes": ""
+ },
+ "languages": {
+  "in_play": [
+   "Common"
+  ],
+  "local": {},
+  "concealers": {},
+  "notes": ""
+ },
+ "world": {
+  "settlements": {},
+  "pantheon": {},
+  "patrons": {},
+  "planes_in_play": [
+   "material"
+  ],
+  "portals": {},
+  "notes": ""
+ },
+ "dangers": {
+  "local_contagions": {},
+  "local_poisons": {},
+  "curses_in_play": [],
+  "gifts": {
+   "blessings": {},
+   "charms": {}
+  },
+  "notes": ""
+ },
+ "bastions": {
+  "candidates": {},
+  "notes": "optional rule; OFF until the DM turns it on"
+ }
+}

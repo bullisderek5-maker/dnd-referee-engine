@@ -1,0 +1,41 @@
+{
+ "schema": "planar_bleed/1",
+ "generated": "2026-12-05",
+ "_comment": "Phase 3 #9 PLANAR BLEED (GENERAL, every campaign). A campaign sits near a plane; a pressure meter (0..10) rises and falls with story events, and THRESHOLDS switch effects on (and off again when the meter falls: every effect is computed from the meter, never written onto a character, so all of it is reversible). Effect kinds: signs (fiction), weather (state multipliers on the next drawn days), spells (tagged modifiers, ADVISORY: the DM announces them in fiction and applies them), creatures (bestiary family multipliers), mood (NPC mood lean shift), npc (behaviour notes). Spell tags match spell slugs/names and damage words.",
+ "meter": {"min": 0, "max": 10},
+ "spell_tags": {
+  "fire": {"words": ["fire", "flame", "burning", "scorching", "inferno", "immolation", "hellish rebuke", "fireball", "firebolt", "fire bolt", "wall of fire", "create bonfire", "heat metal", "flaming sphere"]},
+  "holy": {"words": ["cure wounds", "healing word", "mass healing", "bless", "sacred flame", "guiding bolt", "spirit guardians", "daylight", "revivify", "prayer of healing", "lesser restoration", "greater restoration", "turn undead", "divine smite", "radiant"]},
+  "water": {"words": ["control water", "create or destroy water", "tidal wave", "wall of water", "water breathing", "water walk", "shape water", "watery sphere", "tsunami"]},
+  "cold": {"words": ["cold", "frost", "ice", "sleet", "cone of cold", "ray of frost", "wall of ice"]},
+  "lightning": {"words": ["lightning", "thunder", "call lightning", "witch bolt", "storm"]},
+  "necrotic": {"words": ["necrotic", "inflict wounds", "chill touch", "blight", "animate dead", "toll the dead"]}
+ },
+ "planes": {
+  "avernus": {"name": "Avernus, first layer of the Nine Hells", "thresholds": [
+   {"at": 2, "id": "wrong_heat", "signs": ["the heat is wrong: warm stone at midnight, a brimstone tang on the wind"], "mood": {"lean": 1, "note": "tempers flare: NPC mood rolls lean +1 toward aggressive"}},
+   {"at": 4, "id": "fire_surges", "signs": ["flames lean toward people; candles burn red"], "weather": {"heat_wave": 2.0, "clear": 1.2, "snow": 0.5, "blizzard": 0.4},
+    "spells": {"fire": {"text": "fire magic surges", "mech": {"damage_dice": "+1 die"}}, "cold": {"text": "cold magic falters at the edges", "mech": {"damage_dice": "-1 die (min 1)"}}},
+    "creatures": {"cult_imps": 1.5, "hell_hounds": 1.5, "fiends_in_masks": 1.3}},
+   {"at": 6, "id": "holy_strains", "signs": ["prayers feel heavy; holy symbols are warm to the touch"],
+    "spells": {"holy": {"text": "holy light strains to reach through", "mech": {"healing": "roll healing dice twice, take the lower", "radiant_damage": "-1 die (min 1)"}}},
+    "creatures": {"villa_devils": 2.0, "devil_ranks": 1.6, "war_beasts": 1.4}, "npc": "devils walk more openly; cultists grow bold"},
+   {"at": 8, "id": "hellfire", "signs": ["the sky is the colour of a forge at dusk; ash falls like snow"], "weather": {"heat_wave": 3.0, "storm": 1.3},
+    "spells": {"fire": {"text": "fire becomes hellfire", "mech": {"damage_dice": "+1 die", "note": "half of fire damage is necrotic (advisory)"}}},
+    "mood": {"lean": 2, "note": "fear and rage spread: NPC mood rolls lean +2"}, "creatures": {"demon_horde": 1.5, "devil_ranks": 2.0}},
+   {"at": 10, "id": "breakthrough", "signs": ["the plane breaks through: a rift opens and the Hells are simply there"], "npc": "a breakthrough is a campaign event: the director treats it as a filled clock"}
+  ]},
+  "water": {"name": "the Elemental Plane of Water", "thresholds": [
+   {"at": 2, "id": "damp_wrong", "signs": ["salt crust on dry wood; tides run an hour off the tables"], "mood": {"lean": 0, "note": "sailors are uneasy; omens are taken seriously"}},
+   {"at": 4, "id": "storms_worsen", "signs": ["squalls come out of a clear sky"], "weather": {"storm": 2.0, "rain": 1.5, "fog": 1.5, "clear": 0.7},
+    "spells": {"water": {"text": "water answers more eagerly", "mech": {"area": "+5 ft", "save_dc": "+1"}}, "lightning": {"text": "storm-magic crackles", "mech": {"damage_dice": "+1 die"}}},
+    "creatures": {"sharks_and_hunters": 1.3, "grapplers_of_the_shallows": 1.4}},
+   {"at": 6, "id": "drowned_rise", "signs": ["the drowned do not always stay down: bodies drift against the tide"],
+    "creatures": {"drowned_dead": 2.0, "ship_haunts": 1.5, "hag_and_tallymen": 1.4}, "npc": "the drowned dead walk; burial at sea is no longer trusted"},
+   {"at": 8, "id": "sea_acts", "signs": ["the sea itself acts: a wave rises against one ship and not another"], "weather": {"storm": 3.0, "fog": 2.0},
+    "spells": {"water": {"text": "the sea takes part", "mech": {"area": "+10 ft", "save_dc": "+2"}}, "fire": {"text": "fire gutters in the wet air", "mech": {"damage_dice": "-1 die (min 1)"}}},
+    "creatures": {"deep_horror": 1.8, "great_beasts": 1.5}, "mood": {"lean": 1, "note": "the crew's nerve frays"}},
+   {"at": 10, "id": "breakthrough", "signs": ["the plane breaks through: the sea stands up"], "npc": "a breakthrough is a campaign event: the director treats it as a filled clock"}
+  ]}
+ }
+}

@@ -1,0 +1,1247 @@
+{
+ "_comment": "Curious Director (#8) WAR COUNCIL styles (GENERAL, every campaign). A companion's advice = archetype weights from FIVE inputs blended: (1) the lens blend (backbone: what they are good at), (2) personality (personality axes needles, affinity traits, companion_values stances), (3) history/background (sheet background + profile play_style/backstory keyword CATEGORY only; never quoted; skipped for sealed characters), (4) experience (fights, levels, scenes, council outcomes), (5) bond-scaled learned player preferences (shift emphasis, never erase the personality). Abilities come only from kit_index (the real sheets/movesets of the people present).",
+ "schema": 1,
+ "input_weights": {
+  "lens": 0.35,
+  "personality": 0.32,
+  "background": 0.13,
+  "experience": 0.1,
+  "prefs": 0.25
+ },
+ "archetypes": {
+  "challenge": {
+   "label": "make it one-on-one",
+   "need": [
+    "duel",
+    "control"
+   ],
+   "support": [
+    "protect",
+    "fear",
+    "social"
+   ],
+   "fit": {
+    "combat": 1.0,
+    "standoff": 1.3,
+    "social": 0.6,
+    "infiltration": 0.2,
+    "explore": 0.3,
+    "camp": 0.4,
+    "chase": 0.6
+   },
+   "plan": "{lead} names their leader and makes it one-on-one with {a1}; {b} keeps the rest honest with {a2} so nobody jumps in.",
+   "second": [
+    "control",
+    "protect",
+    "fear"
+   ]
+  },
+  "con": {
+   "label": "talk or trick our way past",
+   "need": [
+    "deceive"
+   ],
+   "support": [
+    "social",
+    "stealth",
+    "lift"
+   ],
+   "fit": {
+    "combat": 0.3,
+    "standoff": 1.1,
+    "social": 1.3,
+    "infiltration": 1.3,
+    "explore": 0.5,
+    "camp": 0.6,
+    "chase": 0.4
+   },
+   "plan": "{lead} sells them a story with {a1} while {b} works the angle nobody is watching with {a2}.",
+   "second": [
+    "lift",
+    "stealth",
+    "illusion"
+   ]
+  },
+  "ambush": {
+   "label": "choose the ground, strike first",
+   "need": [
+    "stealth"
+   ],
+   "support": [
+    "control",
+    "strike",
+    "scout"
+   ],
+   "fit": {
+    "combat": 1.1,
+    "standoff": 0.8,
+    "social": 0.2,
+    "infiltration": 1.1,
+    "explore": 0.8,
+    "camp": 0.7,
+    "chase": 0.9
+   },
+   "plan": "Don't meet them where they want. {lead} gets unseen with {a1}; {b} opens with {a2} the moment they commit.",
+   "second": [
+    "strike",
+    "control"
+   ]
+  },
+  "retreat": {
+   "label": "pull back, regroup, pick a better fight",
+   "need": [
+    "mobility"
+   ],
+   "support": [
+    "heal",
+    "protect",
+    "control"
+   ],
+   "fit": {
+    "combat": 1.0,
+    "standoff": 0.9,
+    "social": 0.4,
+    "infiltration": 0.7,
+    "explore": 0.6,
+    "camp": 0.3,
+    "chase": 1.2
+   },
+   "plan": "This isn't our ground. {lead} gets us out with {a1}; {b} covers the withdrawal with {a2}; we come back on our terms.",
+   "second": [
+    "protect",
+    "control",
+    "mobility"
+   ]
+  },
+  "reshape": {
+   "label": "change the battlefield",
+   "need": [
+    "control"
+   ],
+   "support": [
+    "terrain",
+    "strike",
+    "mobility"
+   ],
+   "fit": {
+    "combat": 1.3,
+    "standoff": 0.9,
+    "social": 0.2,
+    "infiltration": 0.6,
+    "explore": 0.9,
+    "camp": 0.4,
+    "chase": 1.0
+   },
+   "plan": "Make the ground fight for us: {lead} breaks their footing with {a1}, then {b} punishes whoever is stuck with {a2}.",
+   "second": [
+    "strike"
+   ]
+  },
+  "bold_strike": {
+   "label": "go straight for the head",
+   "need": [
+    "strike"
+   ],
+   "support": [
+    "mobility",
+    "fear",
+    "rally"
+   ],
+   "fit": {
+    "combat": 1.3,
+    "standoff": 0.9,
+    "social": 0.3,
+    "infiltration": 0.3,
+    "explore": 0.4,
+    "camp": 0.2,
+    "chase": 0.8
+   },
+   "plan": "Hit the one giving orders and hit him first: {lead} goes in with {a1}; {b} makes sure he can't run with {a2}.",
+   "second": [
+    "control",
+    "mobility",
+    "fear"
+   ]
+  },
+  "parley": {
+   "label": "talk first, learn what they want",
+   "need": [
+    "social"
+   ],
+   "support": [
+    "insight",
+    "protect",
+    "magic_truth"
+   ],
+   "fit": {
+    "combat": 0.4,
+    "standoff": 1.3,
+    "social": 1.3,
+    "infiltration": 0.6,
+    "explore": 0.5,
+    "camp": 0.9,
+    "chase": 0.3
+   },
+   "plan": "Swords stay sheathed a moment longer: {lead} opens the talk with {a1}; {b} watches the faces with {a2} and calls the lie.",
+   "second": [
+    "insight",
+    "magic_truth"
+   ]
+  },
+  "scout": {
+   "label": "know before we move",
+   "need": [
+    "scout"
+   ],
+   "support": [
+    "stealth",
+    "insight",
+    "mobility"
+   ],
+   "fit": {
+    "combat": 0.7,
+    "standoff": 0.8,
+    "social": 0.5,
+    "infiltration": 1.2,
+    "explore": 1.4,
+    "camp": 1.0,
+    "chase": 1.0
+   },
+   "plan": "Nobody moves blind: {lead} gets eyes on it with {a1}; {b} confirms with {a2}; then we pick the plan that fits what we see.",
+   "second": [
+    "scout",
+    "insight",
+    "magic_truth"
+   ]
+  },
+  "protect": {
+   "label": "nobody of ours goes down",
+   "need": [
+    "protect",
+    "heal"
+   ],
+   "support": [
+    "control",
+    "mobility",
+    "rally"
+   ],
+   "fit": {
+    "combat": 1.1,
+    "standoff": 0.8,
+    "social": 0.4,
+    "infiltration": 0.5,
+    "explore": 0.6,
+    "camp": 0.8,
+    "chase": 0.8
+   },
+   "plan": "Guard the weakest first: {lead} holds the line with {a1}; {b} keeps us standing with {a2}.",
+   "second": [
+    "heal"
+   ]
+  },
+  "ruthless": {
+   "label": "the ugly way that works",
+   "need": [
+    "fear",
+    "strike"
+   ],
+   "support": [
+    "control",
+    "deceive",
+    "stealth"
+   ],
+   "fit": {
+    "combat": 1.0,
+    "standoff": 1.1,
+    "social": 0.8,
+    "infiltration": 0.8,
+    "explore": 0.4,
+    "camp": 0.5,
+    "chase": 0.7
+   },
+   "refusable": true,
+   "plan": "You won't like it: {lead} makes an example of one with {a1} and {b} lets the rest watch with {a2}. Fear ends this faster than steel.",
+   "second": [
+    "fear",
+    "control"
+   ]
+  },
+  "trick": {
+   "label": "misdirect them",
+   "need": [
+    "illusion",
+    "deceive"
+   ],
+   "support": [
+    "mobility",
+    "lift",
+    "social"
+   ],
+   "fit": {
+    "combat": 0.9,
+    "standoff": 1.0,
+    "social": 1.0,
+    "infiltration": 1.2,
+    "explore": 0.7,
+    "camp": 0.6,
+    "chase": 1.1
+   },
+   "plan": "Give them something to chase that isn't us: {lead} sets the lure with {a1}; {b} moves while they look the wrong way, with {a2}.",
+   "second": [
+    "stealth",
+    "lift",
+    "mobility"
+   ]
+  },
+  "rally": {
+   "label": "make us better than them",
+   "need": [
+    "rally"
+   ],
+   "support": [
+    "heal",
+    "protect",
+    "strike"
+   ],
+   "fit": {
+    "combat": 1.1,
+    "standoff": 0.8,
+    "social": 0.6,
+    "infiltration": 0.3,
+    "explore": 0.4,
+    "camp": 0.5,
+    "chase": 0.6
+   },
+   "plan": "We win this by being more than we are: {lead} lifts the party with {a1}; {b} turns that edge into a finish with {a2}.",
+   "second": [
+    "strike",
+    "control"
+   ]
+  }
+ },
+ "ability_tags": {
+  "duel": [
+   "compelled duel",
+   "command",
+   "challenge",
+   "champion",
+   "smite",
+   "slayer's prey",
+   "hunter's mark",
+   "the roast",
+   "toll is due",
+   "mark"
+  ],
+  "control": [
+   "erupting earth",
+   "entangle",
+   "hail of thorns",
+   "spike growth",
+   "horde breaker",
+   "gust of wind",
+   "thunderwave",
+   "fog cloud",
+   "enlarge/reduce",
+   "ensnaring strike",
+   "tentacle of the deeps",
+   "sleep",
+   "crushing throw",
+   "giant's havoc",
+   "command",
+   "elementalism",
+   "grapple",
+   "shove",
+   "ray of frost",
+   "faerie fire",
+   "ray of enfeeblement",
+   "bane",
+   "spirit guardians",
+   "wrath of the sea",
+   "zephyr strike",
+   "suggestion",
+   "silence",
+   "hold the line",
+   "giant crab"
+  ],
+  "deceive": [
+   "disguise self",
+   "charm person",
+   "friends",
+   "suggestion",
+   "deception",
+   "illusory script",
+   "silent image",
+   "minor illusion",
+   "distort value",
+   "fierna",
+   "play the room",
+   "the right gift",
+   "court jester"
+  ],
+  "illusion": [
+   "silent image",
+   "minor illusion",
+   "disguise self",
+   "illusory script",
+   "druidcraft",
+   "faerie fire",
+   "fog cloud",
+   "starry wisp"
+  ],
+  "stealth": [
+   "stealth",
+   "invisibility",
+   "silent approach",
+   "vanishing act",
+   "hidden dagger",
+   "knife in the dark",
+   "steady aim",
+   "silence",
+   "fog cloud",
+   "cunning action",
+   "octopus",
+   "panther",
+   "hide"
+  ],
+  "scout": [
+   "wild shape",
+   "the sounding",
+   "speak with animals",
+   "locate animals or plants",
+   "detect magic",
+   "detect poison",
+   "hunter's sense",
+   "track the quarry",
+   "fly",
+   "perception",
+   "deep whisper",
+   "read the room",
+   "insight",
+   "divine sense",
+   "augury",
+   "speak with dead",
+   "roving",
+   "survival",
+   "investigation",
+   "message",
+   "fairy flight",
+   "starry wisp"
+  ],
+  "heal": [
+   "cure wounds",
+   "healing word",
+   "aid",
+   "lay on hands",
+   "spare the dying",
+   "revivify",
+   "goodberry",
+   "surgeon's mate",
+   "hand of healing",
+   "beacon of hope",
+   "prayer of healing",
+   "mass healing word",
+   "medicine",
+   "circle of mortality",
+   "false life"
+  ],
+  "protect": [
+   "shield of faith",
+   "protection from evil",
+   "uncanny dodge",
+   "sentinel",
+   "shell guard",
+   "bless",
+   "blade ward",
+   "carry a rider",
+   "champion challenge",
+   "turn the tide",
+   "mage armor",
+   "patient defense",
+   "deflect",
+   "giant crab",
+   "hold the line",
+   "line-holder",
+   "rescuer"
+  ],
+  "social": [
+   "persuasion",
+   "insight",
+   "performance",
+   "play the room",
+   "the right gift",
+   "zone of truth",
+   "message",
+   "intimidation",
+   "the roast",
+   "vicious mockery",
+   "advocate",
+   "testimony",
+   "friends",
+   "charm person",
+   "deception",
+   "song"
+  ],
+  "insight": [
+   "insight",
+   "read the room",
+   "read who lies",
+   "divine sense",
+   "zone of truth",
+   "detect",
+   "perception"
+  ],
+  "magic_truth": [
+   "zone of truth",
+   "augury",
+   "divine sense",
+   "detect magic"
+  ],
+  "strike": [
+   "attack",
+   "multiattack",
+   "rage",
+   "flurry",
+   "smite",
+   "eldritch blast",
+   "elemental cleaver",
+   "reckless attack",
+   "rend",
+   "unarmed strike",
+   "toll the dead",
+   "vampiric touch",
+   "hand of harm",
+   "crossbow",
+   "sneak attack",
+   "thunderous smite",
+   "wrathful smite",
+   "ray of frost",
+   "dissonant whispers",
+   "vicious mockery",
+   "starry wisp"
+  ],
+  "fear": [
+   "intimidation",
+   "wrathful smite",
+   "turn undead",
+   "dissonant whispers",
+   "hellish rebuke",
+   "frightened",
+   "the roast",
+   "vicious mockery",
+   "toll is due",
+   "rage",
+   "giant",
+   "path to the grave"
+  ],
+  "mobility": [
+   "misty step",
+   "dash",
+   "disengage",
+   "fly",
+   "roving",
+   "tumbling fool",
+   "step of the wind",
+   "fairy flight",
+   "cunning action",
+   "withdraw",
+   "swim",
+   "frightened fool",
+   "zephyr strike",
+   "slow fall"
+  ],
+  "terrain": [
+   "erupting earth",
+   "create or destroy water",
+   "elementalism",
+   "druidcraft",
+   "mending",
+   "gift of the sea",
+   "gust of wind",
+   "enlarge/reduce",
+   "fog cloud",
+   "crushing throw",
+   "thunderwave"
+  ],
+  "lift": [
+   "sleight of hand",
+   "mage hand",
+   "legerdemain",
+   "lift a key",
+   "thieves' tools",
+   "the lift"
+  ],
+  "rally": [
+   "bardic inspiration",
+   "bless",
+   "aid",
+   "beacon of hope",
+   "shoulder herald",
+   "guidance",
+   "enlarge",
+   "the enhancer",
+   "song",
+   "performance",
+   "faerie fire"
+  ]
+ },
+ "lens_archetypes": {
+  "Battlefield Shaper": {
+   "reshape": 1.0,
+   "ambush": 0.3
+  },
+  "The Enhancer": {
+   "rally": 0.7,
+   "bold_strike": 0.3
+  },
+  "The Trapper": {
+   "ambush": 0.8,
+   "reshape": 0.5
+  },
+  "The Beast": {
+   "bold_strike": 0.8,
+   "protect": 0.3
+  },
+  "The Reader": {
+   "parley": 0.6,
+   "scout": 0.6,
+   "con": 0.4
+  },
+  "The Vanishing Act": {
+   "retreat": 0.6,
+   "ambush": 0.4
+  },
+  "The Spymaster": {
+   "scout": 0.7,
+   "trick": 0.5,
+   "con": 0.3
+  },
+  "Knife in the Dark": {
+   "ambush": 1.0,
+   "ruthless": 0.3
+  },
+  "Silent Approach": {
+   "ambush": 0.8,
+   "retreat": 0.3
+  },
+  "The Line-Holder": {
+   "protect": 1.0,
+   "challenge": 0.3
+  },
+  "The Advocate": {
+   "parley": 1.0,
+   "challenge": 0.3
+  },
+  "The Rescuer": {
+   "protect": 0.8
+  },
+  "Horde Breaker": {
+   "reshape": 0.8,
+   "bold_strike": 0.6,
+   "protect": 0.2
+  },
+  "Big-Game Hunter": {
+   "challenge": 0.6,
+   "bold_strike": 0.5
+  },
+  "Lorekeeper": {
+   "scout": 0.6,
+   "parley": 0.2
+  }
+ },
+ "class_archetypes": {
+  "barbarian": {
+   "bold_strike": 1.0
+  },
+  "fighter": {
+   "bold_strike": 0.7,
+   "protect": 0.4
+  },
+  "paladin": {
+   "challenge": 0.7,
+   "protect": 0.6
+  },
+  "rogue": {
+   "ambush": 0.8,
+   "con": 0.5
+  },
+  "bard": {
+   "rally": 0.7,
+   "trick": 0.5
+  },
+  "cleric": {
+   "protect": 0.8,
+   "parley": 0.3
+  },
+  "druid": {
+   "scout": 0.6,
+   "reshape": 0.6
+  },
+  "ranger": {
+   "scout": 0.7,
+   "ambush": 0.6
+  },
+  "wizard": {
+   "reshape": 0.8,
+   "scout": 0.3
+  },
+  "warlock": {
+   "trick": 0.5,
+   "bold_strike": 0.4
+  },
+  "sorcerer": {
+   "reshape": 0.6,
+   "bold_strike": 0.4
+  },
+  "monk": {
+   "bold_strike": 0.6,
+   "ambush": 0.4
+  }
+ },
+ "temperament_archetypes": {
+  "bold": {
+   "bold_strike": 1.0,
+   "challenge": 0.5,
+   "reshape": 0.2,
+   "retreat": -0.7,
+   "ambush": -0.1
+  },
+  "caution": {
+   "retreat": 1.0,
+   "ambush": 0.7,
+   "scout": 0.6,
+   "protect": 0.3,
+   "bold_strike": -0.6,
+   "challenge": -0.3
+  },
+  "honor": {
+   "challenge": 1.0,
+   "parley": 0.4,
+   "protect": 0.3,
+   "con": -0.7,
+   "ambush": -0.4,
+   "ruthless": -0.8,
+   "trick": -0.3
+  },
+  "guile": {
+   "con": 1.0,
+   "trick": 0.6,
+   "ambush": 0.5,
+   "challenge": -0.4
+  },
+  "mercy": {
+   "protect": 0.8,
+   "parley": 0.5,
+   "ruthless": -1.0
+  },
+  "ruthless": {
+   "ruthless": 1.0,
+   "bold_strike": 0.3,
+   "ambush": 0.3,
+   "parley": -0.3,
+   "protect": -0.2
+  },
+  "play": {
+   "trick": 1.0,
+   "con": 0.4,
+   "rally": 0.4
+  },
+  "talk": {
+   "parley": 1.0,
+   "con": 0.3
+  }
+ },
+ "trait_temperament": {
+  "bold": {
+   "bold": 0.6
+  },
+  "anxious": {
+   "caution": 0.6
+  },
+  "guarded": {
+   "caution": 0.4
+  },
+  "pragmatic": {
+   "guile": 0.3,
+   "caution": 0.2
+  },
+  "protective": {
+   "mercy": 0.4,
+   "honor": 0.2
+  },
+  "proud": {
+   "honor": 0.3,
+   "bold": 0.2
+  },
+  "playful": {
+   "play": 0.6
+  },
+  "flirtatious": {
+   "guile": 0.3,
+   "talk": 0.3
+  },
+  "stoic": {
+   "caution": 0.2,
+   "honor": 0.2
+  },
+  "reserved": {
+   "caution": 0.3
+  },
+  "earnest": {
+   "talk": 0.4,
+   "honor": 0.2
+  },
+  "wry": {
+   "play": 0.3,
+   "guile": 0.2
+  },
+  "devout": {
+   "honor": 0.4,
+   "mercy": 0.2
+  },
+  "warm_hearted": {
+   "mercy": 0.5,
+   "talk": 0.2
+  },
+  "solitary": {
+   "caution": 0.2
+  }
+ },
+ "axis_temperament": {
+  "temperament_x": {
+   "+": {
+    "bold": 1.0
+   },
+   "-": {
+    "caution": 1.0
+   }
+  },
+  "compass_x": {
+   "+": {
+    "honor": 0.8
+   },
+   "-": {
+    "guile": 0.6,
+    "bold": 0.2
+   }
+  },
+  "compass_z": {
+   "+": {
+    "mercy": 0.9
+   },
+   "-": {
+    "ruthless": 1.0
+   }
+  },
+  "compass_y": {
+   "+": {
+    "mercy": 0.3
+   },
+   "-": {
+    "ruthless": 0.6
+   }
+  },
+  "temperament_z": {
+   "+": {
+    "bold": 0.3,
+    "ruthless": 0.2
+   },
+   "-": {
+    "caution": 0.2
+   }
+  },
+  "origin_z": {
+   "+": {
+    "caution": 0.4
+   }
+  },
+  "origin_x": {
+   "-": {
+    "guile": 0.4
+   }
+  }
+ },
+ "value_temperament": {
+  "lie_deceive": {
+   "guile": 0.5
+  },
+  "steal": {
+   "guile": 0.3
+  },
+  "bribe": {
+   "guile": 0.2
+  },
+  "keep_word": {
+   "honor": 0.4
+  },
+  "obey_authority": {
+   "honor": 0.4
+  },
+  "defy_authority": {
+   "guile": 0.2,
+   "bold": 0.1
+  },
+  "mercy_spare": {
+   "mercy": 0.4
+  },
+  "kill_helpless": {
+   "ruthless": 0.5
+  },
+  "torture": {
+   "ruthless": 0.5
+  },
+  "intimidate": {
+   "ruthless": 0.3
+  },
+  "rob_by_force": {
+   "ruthless": 0.3
+  },
+  "flee_abandon": {
+   "caution": 0.5
+  },
+  "reckless_violence": {
+   "bold": 0.4
+  },
+  "risk_self_for_others": {
+   "mercy": 0.3,
+   "bold": 0.2
+  },
+  "diplomacy_first": {
+   "talk": 0.5
+  }
+ },
+ "background_categories": {
+  "lawkeeper": {
+   "words": [
+    "bailiff",
+    "watch",
+    "guard",
+    "magistrate",
+    "officer",
+    "clerk",
+    "prize-court",
+    "law",
+    "constable",
+    "sheriff"
+   ],
+   "archetypes": {
+    "challenge": 0.6,
+    "protect": 0.3,
+    "parley": 0.2
+   }
+  },
+  "criminal": {
+   "words": [
+    "criminal",
+    "charlatan",
+    "thief",
+    "smuggler",
+    "con",
+    "fence",
+    "pirate",
+    "cutpurse",
+    "street",
+    "gutter",
+    "forger"
+   ],
+   "archetypes": {
+    "con": 0.6,
+    "ambush": 0.4,
+    "ruthless": 0.2
+   }
+  },
+  "clergy": {
+   "words": [
+    "acolyte",
+    "priest",
+    "temple",
+    "hedge priest",
+    "rites",
+    "parish",
+    "chant",
+    "shrine"
+   ],
+   "archetypes": {
+    "protect": 0.5,
+    "parley": 0.3
+   }
+  },
+  "performer": {
+   "words": [
+    "entertainer",
+    "court",
+    "tavern",
+    "double act",
+    "sang",
+    "jester",
+    "musician",
+    "performer"
+   ],
+   "archetypes": {
+    "trick": 0.5,
+    "rally": 0.4,
+    "con": 0.3
+   }
+  },
+  "sailor": {
+   "words": [
+    "sailor",
+    "fleet",
+    "ship",
+    "deck",
+    "crew",
+    "navy",
+    "boatswain",
+    "bosun"
+   ],
+   "archetypes": {
+    "scout": 0.3,
+    "reshape": 0.2,
+    "protect": 0.2
+   }
+  },
+  "noble": {
+   "words": [
+    "noble",
+    "highborn",
+    "heir",
+    "lady",
+    "lord"
+   ],
+   "archetypes": {
+    "parley": 0.5,
+    "challenge": 0.3
+   }
+  },
+  "hunter": {
+   "words": [
+    "hunter",
+    "ranger",
+    "tracker",
+    "trapper",
+    "bounty",
+    "contract"
+   ],
+   "archetypes": {
+    "ambush": 0.5,
+    "scout": 0.5
+   }
+  },
+  "scholar": {
+   "words": [
+    "sage",
+    "scholar",
+    "apprentice",
+    "wizard",
+    "library",
+    "academy"
+   ],
+   "archetypes": {
+    "reshape": 0.4,
+    "scout": 0.3
+   }
+  },
+  "soldier": {
+   "words": [
+    "soldier",
+    "mercenary",
+    "veteran",
+    "militia",
+    "sergeant"
+   ],
+   "archetypes": {
+    "bold_strike": 0.4,
+    "protect": 0.3
+   }
+  }
+ },
+ "situations": {
+  "combat": [
+   "fight",
+   "attack",
+   "ambush",
+   "battle",
+   "enemies",
+   "bandits",
+   "combat",
+   "raid",
+   "boards",
+   "boarding",
+   "boarders",
+   "repel"
+  ],
+  "standoff": [
+   "block",
+   "blocked",
+   "blocking",
+   "blocks",
+   "checkpoint",
+   "customs",
+   "demand",
+   "gangway",
+   "gate",
+   "guards",
+   "officer",
+   "standoff",
+   "stop us",
+   "surrounded",
+   "toll"
+  ],
+  "social": [
+   "talk",
+   "meet",
+   "court",
+   "tavern",
+   "negotiate",
+   "ask",
+   "party",
+   "noble"
+  ],
+  "infiltration": [
+   "sneak",
+   "infiltrate",
+   "break in",
+   "steal",
+   "hold",
+   "locked",
+   "warehouse"
+  ],
+  "explore": [
+   "explore",
+   "ruins",
+   "cave",
+   "reef",
+   "island",
+   "trail",
+   "search"
+  ],
+  "camp": [
+   "camp",
+   "rest",
+   "night",
+   "watch"
+  ],
+  "chase": [
+   "chase",
+   "flee",
+   "pursue",
+   "escape",
+   "running"
+  ]
+ },
+ "adapt": {
+  "min_bond": 0.15,
+  "max_shift": 0.6,
+  "personality_floor": 0.6,
+  "step": 0.34
+ },
+ "checkin_lines": {
+  "low": "{name} doesn't ask. They do it their way; that's what you get from them for now.",
+  "mid": "{name}, after the fight: \"Was that what you wanted from me? Say so if it wasn't.\"",
+  "high": "{name}, quietly: \"How am I doing for you? Should I plan or fight differently to cover you better?\""
+ },
+ "feedback_words": {
+  "bold_strike": [
+   "more aggressive",
+   "go harder",
+   "hit harder",
+   "be bolder",
+   "charge in",
+   "go for the kill",
+   "fight harder",
+   "attack more"
+  ],
+  "retreat": [
+   "play it safe",
+   "more careful",
+   "pull back",
+   "safer",
+   "protect yourself",
+   "don't die",
+   "be careful"
+  ],
+  "ambush": [
+   "sneakier",
+   "stealthier",
+   "ambush",
+   "catch them off guard",
+   "from the shadows",
+   "strike first"
+  ],
+  "parley": [
+   "talk more",
+   "talk first",
+   "negotiate",
+   "less fighting",
+   "diplomacy",
+   "reason with"
+  ],
+  "con": [
+   "lie to them",
+   "trick them",
+   "con them",
+   "bluff",
+   "deceive"
+  ],
+  "trick": [
+   "illusion",
+   "distraction",
+   "misdirect",
+   "creative",
+   "clever",
+   "weird stuff",
+   "unexpected"
+  ],
+  "protect": [
+   "heal me",
+   "cover me",
+   "protect me",
+   "keep me up",
+   "guard",
+   "tank"
+  ],
+  "reshape": [
+   "control",
+   "terrain",
+   "battlefield",
+   "lock them down",
+   "crowd control"
+  ],
+  "challenge": [
+   "duel",
+   "one on one",
+   "challenge them",
+   "call them out"
+  ],
+  "scout": [
+   "scout",
+   "recon",
+   "information first",
+   "look first",
+   "intel"
+  ],
+  "rally": [
+   "buff",
+   "inspire",
+   "support me",
+   "boost"
+  ],
+  "ruthless": [
+   "brutal",
+   "no mercy",
+   "ruthless",
+   "intimidate",
+   "scare them"
+  ]
+ },
+ "feedback_negators": [
+  "less",
+  "stop",
+  "don't",
+  "do not",
+  "never",
+  "fewer",
+  "quit",
+  "no more",
+  "not so much"
+ ]
+}

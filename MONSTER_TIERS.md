@@ -193,10 +193,10 @@ Shadow (CR 0.5), Lich (CR 21), Mummy Lord (CR 15), Cultist (CR 0.125), Skeleton 
 
 Ancient Black Dragon, Ancient Blue Dragon, Ancient Bronze Dragon, Ancient Copper Dragon, Ancient Gold Dragon, Ancient Green Dragon, Ancient Red Dragon, Ancient Silver Dragon, Ape, Awakened Shrub, Axe Beak, Baboon, Badger, Black Bear, Boar, Camel, Cat, Constrictor Snake, Crab, Crocodile, Deer, Draft Horse, Elk, Flying Snake, Frog, Giant Badger, Giant Centipede, Giant Crab, Giant Fire Beetle, Giant Frog, Giant Goat, Giant Lizard, Giant Owl, Giant Poisonous Snake, Giant Sea Horse, Giant Wasp, Giant Weasel, Goat, Jackal, Kraken, Lizard, Lizardfolk, Mastiff, Merfolk, Mule, Octopus, Owl, Panther, Poisonous Snake, Pony, Pseudodragon, Quipper, Rat, Reef Shark, Riding Horse, Rust Monster, Sahuagin, Scorpion, Sea Horse, Shrieker, Spider, Swarm of Beetles, Swarm of Centipedes, Swarm of Insects, Swarm of Spiders, Swarm of Wasps, Tarrasque, Violet Fungus, Warhorse, Weasel
 
-## `demoworld_landing`: Faerun landing 1: the Barrow Vault (Rashemi highlands, Velsharoon)
+## `demoworld_landing`: Highland barrow one-shot (sample profile)
 
 - Scopes / packs: demo_landing. Default environment `graveyard`. Party level now 5, stretch 7 (sealed one-shot for Sample Barbarian L5 + Sample Monk L5).
-- Why: A necromancy vault sacred to Velsharoon in cold highlands: undead of every kind, the Red Wizards' rival crew, highland beasts.
+- Why: A necromancy vault in cold highlands: undead of every kind, a rival crew of necromancers, highland beasts.
 
 ### S now (11)
 

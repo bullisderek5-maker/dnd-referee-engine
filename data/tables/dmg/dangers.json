@@ -1,0 +1,61 @@
+{
+ "_comment": "DMG-2024 build area 10 (dangers): curses, magical contagions, poisons, fear and mental stress, death and revival, supernatural gifts. Mechanical numbers for curses (Bestow Curse benchmarks, Demonic Possession), contagions (Cackle Fever, Sewer Plague, Sight Rot), the sample poisons and harvesting, fear DCs and mental stress are SRD 5.2.1 facts in the engine's own short wording; revival spells are SRD 5.2.1 spell facts; the curse builder, revival complications and the gift catalogue are ENGINE ORIGINAL (DMG 2024 ch. 3/6 guidance encoded).",
+ "_source": "SRD 5.2.1 Gameplay Toolbox + Spells (CC-BY-4.0, Wizards of the Coast; see dmgprofile.SRD_ATTRIBUTION) + engine original",
+ "curses": {
+  "benchmark": {"1_minute": 3, "until_dispelled": 9, "_note": "a curse's potency in spell levels (Bestow Curse): 1 minute ~ level 3, until dispelled ~ level 9"},
+  "kinds": ["spell (Bestow Curse: ended by Remove Curse)", "cursed creature (its nature spreads it)", "cursed item (attunement locks)", "narrative (a broken taboo; the victim knows why and how to end it)", "environmental (a place's evil)"],
+  "demonic_possession": {"save": "cha", "dc": 15, "control": "on a 1 on any D20 Test the entity takes over; a DC 15 Cha save at the end of each later turn regains control", "end": "DC 15 Cha save after a Long Rest, Dispel Evil and Good, or curse-removing magic"},
+  "builder": {"_comment": "engine original parts for a narrative curse", "triggers": ["breaking a vow", "defiling a tomb", "killing an innocent", "stealing from the dead", "betraying a host", "speaking a forbidden name"],
+   "effects": ["Disadvantage on one ability's checks", "no benefit from Long Rests on a failed DC 13 Wisdom save", "animals shy away (Disadvantage on Animal Handling)", "a spectral mark others can see", "1d4 necrotic damage at each dawn that cannot be healed until noon", "the cursed one's reflection acts on its own"],
+   "endings": ["right the wrong symbolically", "return what was taken", "a Remove Curse at the place it was laid", "the curser's forgiveness", "carry the burden to a holy site"]}
+ },
+ "contagions": {
+  "recuperate": {"days": 3, "save": "con", "dc": 15, "benefit": "Advantage on saves against the contagion for 24 hours"},
+  "cackle_fever": {"name": "Cackle Fever", "who": "Humanoids (not gnomes)", "onset": "1d4 days", "effect": "1 Exhaustion level while infected; whenever it takes non-Psychic damage, DC 13 Con or 5 (1d10) Psychic and Incapacitated laughing (repeat at end of each turn, auto after 1 minute)", "fight": {"when": "end of each Long Rest", "save": "con", "dc": 13, "successes_to_end": 3}, "after": "immune 1 year", "spread": {"range": "10-ft Emanation at the start of a Humanoid's turn", "save": "con", "dc": 10}},
+  "sewer_plague": {"name": "Sewer Plague", "who": "Humanoids wounded by a carrier or touching filth", "infect_save": {"save": "con", "dc": 11}, "onset": "1d4 days", "effect": "1 Exhaustion level; with Exhaustion, Hit Point Dice heal half and Long Rests restore no HP nor Exhaustion", "fight": {"when": "each dawn", "save": "con", "dc": 11, "fail": "+1 Exhaustion", "success": "-1 Exhaustion; at 0 it ends"}},
+  "sight_rot": {"name": "Sight Rot", "who": "Beasts and Humanoids drinking tainted water", "infect_save": {"save": "con", "dc": 15}, "effect": "Blinded until it ends", "cure": "Heal or Lesser Restoration; or Herbalism Kit ointment (1 hour per dose) suppresses 24 h, 72 h of suppression ends it", "spread": {"range": "skin contact", "save": "con", "dc": 15}}
+ },
+ "poisons": {
+  "types": {"contact": "smeared on an object; potent until touched or washed off", "ingested": "a whole dose swallowed (a partial dose: Advantage on the save or half damage)", "inhaled": "powder or gas fills a 5-ft Cube; holding breath does not help", "injury": "applied to a weapon or ammunition as a Bonus Action; delivered by Piercing or Slashing damage"},
+  "harvest": {"time": "1d6 minutes", "check": "Intelligence (Nature) with a Poisoner's Kit", "dc": 20, "fail_by_5": "exposed to the creature's poison", "from": "a dead or Incapacitated venomous creature, one dose"},
+  "samples": {
+   "assassins_blood": {"name": "Assassin's Blood", "gp": 150, "type": "ingested", "save": {"ability": "con", "dc": 10}, "fail": "6 (1d12) Poison and Poisoned 24 h", "success": "half damage"},
+   "burnt_othur_fumes": {"name": "Burnt Othur Fumes", "gp": 500, "type": "inhaled", "save": {"ability": "con", "dc": 13}, "fail": "10 (3d6) Poison; repeat each turn, 3 (1d6) per later failure; ends after three successes"},
+   "crawler_mucus": {"name": "Crawler Mucus", "gp": 200, "type": "contact", "save": {"ability": "con", "dc": 13}, "fail": "Poisoned 1 minute and Paralyzed while so; repeat at end of each turn"},
+   "essence_of_ether": {"name": "Essence of Ether", "gp": 300, "type": "inhaled", "save": {"ability": "con", "dc": 15}, "fail": "Poisoned 8 hours and Unconscious while so (wakes on damage or a shake)"},
+   "malice": {"name": "Malice", "gp": 250, "type": "inhaled", "save": {"ability": "con", "dc": 15}, "fail": "Poisoned 1 hour and Blinded while so"},
+   "midnight_tears": {"name": "Midnight Tears", "gp": 1500, "type": "ingested", "save": {"ability": "con", "dc": 17}, "fail": "at midnight: 31 (9d6) Poison, half on a success; ending Poisoned first neutralizes it"},
+   "oil_of_taggit": {"name": "Oil of Taggit", "gp": 400, "type": "contact", "save": {"ability": "con", "dc": 13}, "fail": "Poisoned 24 hours and Unconscious while so (wakes on damage)"},
+   "pale_tincture": {"name": "Pale Tincture", "gp": 250, "type": "ingested", "save": {"ability": "con", "dc": 16}, "fail": "3 (1d6) Poison and Poisoned; repeat every 24 h; the damage cannot be healed while Poisoned; seven successes end it"},
+   "purple_worm_poison": {"name": "Purple Worm Poison", "gp": 2000, "type": "injury", "save": {"ability": "con", "dc": 21}, "fail": "35 (10d6) Poison", "success": "half"},
+   "serpent_venom": {"name": "Serpent Venom", "gp": 200, "type": "injury", "save": {"ability": "con", "dc": 11}, "fail": "10 (3d6) Poison", "success": "half"},
+   "spiders_sting": {"name": "Spider's Sting", "gp": 200, "type": "injury", "save": {"ability": "con", "dc": 13}, "fail": "Poisoned 1 hour; fail by 5+ also Unconscious while so"},
+   "torpor": {"name": "Torpor", "gp": 600, "type": "ingested", "save": {"ability": "con", "dc": 15}, "fail": "Poisoned 4d6 hours, Speed halved while so"},
+   "truth_serum": {"name": "Truth Serum", "gp": 150, "type": "ingested", "save": {"ability": "con", "dc": 11}, "fail": "Poisoned 1 hour; cannot knowingly lie while so"},
+   "wyvern_poison": {"name": "Wyvern Poison", "gp": 1200, "type": "injury", "save": {"ability": "con", "dc": 14}, "fail": "24 (7d6) Poison", "success": "half"}
+  }
+ },
+ "fear": {
+  "optional": true, "switch": "opt_fear_stress", "note": "agree it with the players at the start of a campaign",
+  "fear_dcs": {"unsettling": 10, "terrifying": 15, "nightmarish": 20},
+  "fear_extras": ["must Dash away from the source each turn", "attacks against it have Advantage", "only one of move / action / Bonus Action each turn"],
+  "stress": {"mild": {"dc": 10, "psychic": "1d6"}, "severe": {"dc": 15, "psychic": "3d6"}, "shattering": {"dc": 20, "psychic": "9d6"}},
+  "prolonged": {"short": "Frightened, Incapacitated or Stunned for 1d10 minutes (Calm Emotions suppresses, Lesser Restoration ends)", "long": "Disadvantage on some ability checks for 1d10 x 10 hours (Calm Emotions suppresses, Lesser Restoration ends)", "indefinite": "a long-term effect until Greater Restoration (Calm Emotions suppresses)"}
+ },
+ "death": {
+  "death_saves": {"dc": 10, "three_successes": "Stable", "three_failures": "dead", "nat_1": "two failures", "nat_20": "regain 1 HP", "damage_at_0": "one failure (a crit: two); damage >= HP max kills outright"},
+  "revival": {
+   "revivify": {"level": 3, "window": "1 minute", "component_gp": 300, "component": "a diamond, consumed", "result": "1 HP"},
+   "raise_dead": {"level": 5, "window": "10 days", "component_gp": 500, "component": "a diamond, consumed", "result": "1 HP; -4 to D20 Tests, easing by 1 per Long Rest"},
+   "reincarnate": {"level": 5, "window": "10 days", "component_gp": 1000, "component": "rare oils, consumed", "result": "a new body (species rolled)"},
+   "resurrection": {"level": 7, "window": "100 years", "component_gp": 1000, "component": "a diamond, consumed", "result": "full HP; -4 to D20 Tests easing per Long Rest"},
+   "true_resurrection": {"level": 9, "window": "200 years", "component_gp": 25000, "component": "diamonds, consumed", "result": "a new body if needed, full HP"}
+  },
+  "complications": {"_comment": "engine original: death has weight; a revival can carry a price chosen by the DM (or rolled)", "list": ["a scar or a white streak that never fades", "a memory of the far side the soul will not share", "something followed the soul back", "a debt to the power that allowed it", "a lingering cold: Disadvantage on saves against necrotic magic for a month", "the dead one's voice changes"]}
+ },
+ "gifts": {
+  "_comment": "engine-original SUPERNATURAL GIFTS as rewards (DMG 2024 calls the idea blessings and charms): a BLESSING is permanent and small; a CHARM has limited uses then fades. Campaigns add their own in dmg_profile dangers.gifts.",
+  "blessings": {"steady_hand": "+1 to one skill's checks, forever", "unfailing_lamp": "you always know which way is north and how deep you are", "warded_sleep": "a Long Rest cannot be interrupted by a dream or a fear", "silver_tongue": "once per day, reroll a failed Influence check", "second_wind": "once per Long Rest, regain HP equal to your level when you drop below half"},
+  "charms": {"luck_of_the_road": {"uses": 3, "effect": "turn a failed save into a success"}, "quick_heal": {"uses": 2, "effect": "as a Bonus Action regain 2d4 + 2 HP"}, "open_door": {"uses": 1, "effect": "a lock or bar opens at your touch"}, "true_sight_glimpse": {"uses": 1, "effect": "Truesight 30 ft for 1 minute"}}
+ }
+}

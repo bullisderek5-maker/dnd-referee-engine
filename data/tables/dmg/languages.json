@@ -1,0 +1,25 @@
+{
+ "_comment": "DMG-2024 build area 9 (languages half): LANGUAGES GATE INFORMATION. The standard and rare language lists and their typical scripts are SRD 5.1 / 2014 base-layer facts (2024 keeps the same tongues and adds Common Sign Language); telepathy is the SRD 5.2.1 rule. Comprehension levels (full / partial / none), what each level passes, dialect families (read from language_tags.json families) and NPC concealment are ENGINE ORIGINAL.",
+ "_source": "SRD 5.1 Languages table (CC-BY-4.0) + SRD 5.2.1 Telepathy (CC-BY-4.0) + engine original",
+ "languages": {
+  "Common": {"script": "Common", "rarity": "standard"}, "Common Sign Language": {"script": null, "rarity": "standard", "sign": true},
+  "Draconic": {"script": "Draconic", "rarity": "standard"}, "Dwarvish": {"script": "Dwarvish", "rarity": "standard"}, "Elvish": {"script": "Elvish", "rarity": "standard"},
+  "Giant": {"script": "Dwarvish", "rarity": "standard"}, "Gnomish": {"script": "Dwarvish", "rarity": "standard"}, "Goblin": {"script": "Dwarvish", "rarity": "standard"},
+  "Halfling": {"script": "Common", "rarity": "standard"}, "Orc": {"script": "Dwarvish", "rarity": "standard"},
+  "Abyssal": {"script": "Infernal", "rarity": "rare"}, "Celestial": {"script": "Celestial", "rarity": "rare"}, "Deep Speech": {"script": null, "rarity": "rare"},
+  "Druidic": {"script": "Druidic", "rarity": "secret", "secret": true, "notice": {"check": "investigation", "dc": 15}},
+  "Infernal": {"script": "Infernal", "rarity": "rare"}, "Primordial": {"script": "Dwarvish", "rarity": "rare", "dialects": ["Aquan", "Auran", "Ignan", "Terran"]},
+  "Sylvan": {"script": "Elvish", "rarity": "rare"}, "Thieves' Cant": {"script": null, "rarity": "secret", "secret": true, "hidden_in": "ordinary speech", "notice": {"check": "insight", "dc": 15}},
+  "Undercommon": {"script": "Elvish", "rarity": "rare"}
+ },
+ "aliases": {"aquan": "Primordial", "auran": "Primordial", "ignan": "Primordial", "terran": "Primordial", "sign": "Common Sign Language", "thieves cant": "Thieves' Cant", "cant": "Thieves' Cant", "elven": "Elvish", "dwarven": "Dwarvish", "orcish": "Orc", "deep speech": "Deep Speech"},
+ "partial_pairs": [["Elvish", "Sylvan"], ["Dwarvish", "Gnomish"], ["Goblin", "Orc"], ["Common", "Halfling"], ["Elvish", "Undercommon"]],
+ "levels": {
+  "full": "every word: names, numbers, intent, secrets",
+  "partial": "the gist: topic, tone, a few names and numbers; no fine detail, no secrets, no double meanings",
+  "none": "tone, gesture and volume only (anger, fear, haste)"
+ },
+ "written": {"script_only": "the script is familiar: the reader can tell what language it is and sound out names, but not the meaning"},
+ "telepathy": "the listener understands if it knows at least one language (or is telepathic); no shared language needed",
+ "concealment": {"_comment": "an NPC that hides what it understands: the gate returns its true level DM-only and 'none' to the players' view; an Insight check vs the NPC's Deception (or 10 + Deception bonus) catches a tell.", "tell_dc_base": 10}
+}

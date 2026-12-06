@@ -285,6 +285,15 @@ class Session(V21Mixin):
                     facts[0]["encounter_pool_dm_only"] = _h
             except Exception:
                 pass
+            try:                                             # Creature Arc Director (2026-12-05): DM-ONLY monster pressure + due signs; table setting bestiary_seams=off silences it
+                import settings as _ts
+                if str(_ts.load().get("bestiary_seams", "on")).lower() != "off":
+                    import bestiary_director as _bd
+                    _bh = _bd.hint(g)
+                    if _bh:
+                        facts[0]["bestiary_dm_only"] = _bh
+            except Exception:
+                pass
             self.log("FACT", data={"facts": redact_for_narrator(facts)})
             return {"ok": True, "summary": f"{sc['type']} at {sc.get('place')}: {sc.get('occupancy', '')}", "facts": facts, "scene": sc}
 

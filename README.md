@@ -1,6 +1,6 @@
 # The Referee Engine
 
-> **🧪 Public BETA.** This is an early, honest public cut. The core referee engine — dice, combat,
+> **🧪 Public BETA, v2.0.0.** See `CHANGELOG.md` for what is new. This is an early, honest public cut. The core referee engine — dice, combat,
 > time/rests, NPCs, voice, affinity/companions, campaign scaffolding — works and is playable today.
 > **Known gaps / coming soon:** a *guided character-builder onboarding* flow and a set of *pre-made
 > playable companions* are **not in this cut yet** — for now you bring your own PCs (see `pcs/`) and
@@ -31,6 +31,10 @@ creature data is the CC-BY SRD set in `data/open5e/`. See `LICENSE`.
 - **The 4-layer language / voice "onion" + tag repository** — a layered voice model (base speech → region/culture → role/era → individual) driven by a reusable tag repository and pluggable lexicon / region / generation packs, so every NPC speaks consistently (`voice.py`, `cli_voice.py`, `data/tables/language_tags.json`, `data/tables/voice_*_packs.json`).
 - **Affinity / companions** — bonds, moods, approval, soft "introduction clocks," recruitment and leveling for recurring companions and crews, in the style of a party-based CRPG (`affinity.py`, `companion.py`, `reactive.py`, `crew*.py`, `banter.py`).
 - **Scaffoldable campaigns** — `campaign new` stamps out an empty, schema-valid world pack from a template (oneshot / dungeon / intrigue / horror / war / mystery); the narrator then authors it (`campaign_cmd.py`, `campaign_builder.py`, `scope.py`).
+- **Dungeon Master's Guide 2024 toolkit (new in v2)** — rules layers (2014 base, 2024 on top, your homebrew, table rulings), help deciding when to roll and what a result costs, monster motives and morale, treasure hoards and a CC-BY SRD magic-item index, armour and gear as live state, adventures and campaign clocks, exploration (pace, navigation, traps, chases), influence and languages, settlements, planes and dangers. Optional rules start off (`dmg-status`).
+- **Creature Arc Director (new in v2)** — monsters live in the world: each kind of place shifts the odds, signs come before the creature, and a pressure meter stops every encounter being humanoids (`bestiary`).
+- **Consequences and pressure (new in v2)** — sealed consequences decided by the dice at the moment of a choice, an owed-fortune ledger for long cold streaks, contracts with fine print, rumors that spread and distort, planar bleed, enemies who learn your tactics, items with a history, an off-screen table where NPCs work while you are away, and a monster food web.
+- **The Curious Director (new in v2)** — learns how each player likes to play and keeps the game varied (familiar, stretch and wild beats), with a war council (`council <companion>`), a boredom alarm and a debrief. It only watches until you tell it to steer.
 - **XP, security, knowledge, quests, lore, canon lock** — pooled/measured XP, a stealth/alert "security" model, a knowledge/clue system, quest pyramids, lore facts, and a canon registry that locks established names so they can't drift.
 
 A full file-by-file breakdown is in `MANIFEST.md`.
@@ -75,14 +79,22 @@ you while you play. See **`GETTING_STARTED.md`** for the download-and-play flow 
 
 ---
 
+## Tests
+
+```bash
+python3.11 -m unittest discover -s tests     # 115 tests, standard library only (pytest works too)
+```
+
 ## Repository layout
 
 ```
 cli.py, cli_v2.py, cli_voice.py, cli_party.py   the command entry points
-*.py                                            the engine (mechanics, ~147 modules)
+*.py                                            the engine (mechanics, ~188 modules)
 contract/        core.md + compose.py           how an AI narrator is meant to run the engine
 data/tables/     generic mechanics tables       lexicon/region/voice packs, rest events, ladders, ...
+data/tables/dmg/ DMG-2024 toolkit tables          incl. the CC-BY SRD 5.2.1 magic-item index
 data/open5e/     CC-BY SRD creature data         the bundled, shippable bestiary
+tests/           the test suite                  python3.11 -m unittest discover -s tests
 packs/demo/      "A Quiet Harbor"                a tiny original sample campaign (see the shape)
 pcs/ house_rules/ integrations/                 configurable, user-supplied (see each README)
 ```

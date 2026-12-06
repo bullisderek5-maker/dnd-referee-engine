@@ -1,0 +1,31 @@
+{
+ "schema": "rumor_rules/1",
+ "generated": "2026-12-05",
+ "_comment": "Phase 3 #2 RUMOR ECONOMY (GENERAL, every campaign). Information is a market: a rumor has a fixed TRUTH (0..1, never changes), a source, a price, and VERSIONS that change every time it is retold. Spread runs on world-time days along the campaign's place graph; every spread, distortion and hearing is a logged draw. Campaign data: places + edges + carriers + seeds in phase3_profile.json rumors.",
+ "spread": {"rate": 0.55, "retain": 0.75, "decay_per_day": 0.08, "min_strength": 0.08, "max_per_place": 6, "fast_carrier_mult": 1.6, "harden_places": 4, "harden_strength": 2.2, "max_active": 40},
+ "distortion": {"chance": 0.25,
+  "kinds": {
+   "exaggerate": {"weight": 4, "prefix": "", "suffix": ", and it was worse than anyone says"},
+   "shift_blame": {"weight": 2, "prefix": "", "suffix": ", though some say {scapegoat} had a hand in it"},
+   "drop_detail": {"weight": 3, "prefix": "they say ", "suffix": "", "truncate": 0.7},
+   "add_detail": {"weight": 2, "prefix": "", "suffix": "; {flourish}"},
+   "name_source": {"weight": 1, "prefix": "", "suffix": " (word is it started with {planter})", "traces": true}
+  },
+  "flourishes": ["there was a woman in grey watching the whole time", "someone heard bells where there are no bells", "the coin involved was foreign", "it happened twice, not once", "the watch was paid to look away"],
+  "scapegoats": ["the newcomers", "the temple", "the watch", "a rival crew", "the foreigners at the docks"]},
+ "plant_how": {"whisper": {"strength": 0.3, "skill": "deception"}, "tavern_talk": {"strength": 0.5, "skill": "performance"}, "paid_criers": {"strength": 0.7, "skill": "persuasion", "cost": "5gp"}, "forged_notice": {"strength": 0.6, "skill": "deception", "tool": "forgery kit"}, "drunk_sailors": {"strength": 0.55, "skill": "persuasion", "cost": "2gp"}},
+ "plant_check": {"dc": 13, "per_point_over": 0.02, "fail_mult": 0.5, "botch_by": 5, "botch_traces": true},
+ "price": {"common": "1sp", "uncommon": "5sp", "rare": "2gp", "secret": "10gp", "by_strength": [[0.0, "secret"], [0.25, "rare"], [0.5, "uncommon"], [0.8, "common"]]},
+ "verify": {"dc": {"true": 12, "half": 14, "false": 15}, "bands": [[0.75, "true"], [0.35, "half-true"], [0.0, "false"]]},
+ "hear": {"n": 2, "min_strength": 0.15},
+ "belief": {"act_threshold": 0.45},
+ "from_events": {
+  "envelope_opened": {"claim": "{who} was seen again, and not everyone is pleased about it", "truth": 0.9, "strength": 0.4},
+  "contract_breached": {"claim": "someone in town broke a bargain they should never have made", "truth": 0.8, "strength": 0.35},
+  "item_sold": {"claim": "a notable piece, {item}, changed hands quietly", "truth": 1.0, "strength": 0.35},
+  "creature_killed": {"claim": "{what} was killed near {place}", "truth": 1.0, "strength": 0.45},
+  "npc_killed": {"claim": "{who} is dead, and people are asking who did it", "truth": 1.0, "strength": 0.5},
+  "planar_threshold": {"claim": "the air itself is wrong lately: {sign}", "truth": 1.0, "strength": 0.5},
+  "project_completed": {"claim": "{owner} finished what they were working on: {goal}", "truth": 1.0, "strength": 0.35}
+ }
+}

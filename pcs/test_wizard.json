@@ -1,0 +1,139 @@
+{
+ "_comment": "PLAY-TEST PC (not a real player's character). Used by the test suite.",
+ "name": "Test Wizard",
+ "player": "playtest",
+ "species": "Elf (High Elf)",
+ "class": "Wizard",
+ "subclass": "Evoker",
+ "level": 3,
+ "abilities": {
+  "str": 8,
+  "dex": 14,
+  "con": 14,
+  "int": 17,
+  "wis": 12,
+  "cha": 10
+ },
+ "saves_prof": [
+  "int",
+  "wis"
+ ],
+ "ac": 15,
+ "hp": 20,
+ "speed": 30,
+ "initiative_bonus": 2,
+ "spell_dc": 13,
+ "attacks": [
+  "Dagger|+4|1d4+2 piercing|melee_or_ranged|20/60"
+ ],
+ "slots": {
+  "1": 4,
+  "2": 2
+ },
+ "spells": {
+  "Fire Bolt": {
+   "type": "attack",
+   "bonus": 5,
+   "damage": "1d10 fire",
+   "range": 120,
+   "slot": 0
+  },
+  "Ray of Frost": {
+   "type": "attack",
+   "bonus": 5,
+   "damage": "1d8 cold",
+   "range": 60,
+   "slot": 0,
+   "text": "also -10 ft speed until your next turn (apply with `condition`/note)"
+  },
+  "Magic Missile": {
+   "type": "auto",
+   "darts": 3,
+   "damage": "1d4+1",
+   "damage_type": "force",
+   "slot": 1
+  },
+  "Burning Hands": {
+   "type": "save",
+   "ability": "dex",
+   "dc": 13,
+   "damage": "3d6",
+   "damage_type": "fire",
+   "half": true,
+   "slot": 1,
+   "per_slot_extra": "1d6"
+  },
+  "Thunderwave": {
+   "type": "save",
+   "ability": "con",
+   "dc": 13,
+   "damage": "2d8",
+   "damage_type": "thunder",
+   "half": true,
+   "slot": 1,
+   "per_slot_extra": "1d8",
+   "text": "pushes 10 ft on a failed save (narrator/DM moves the creature)"
+  },
+  "Scorching Ray": {
+   "type": "descriptive",
+   "slot": 2,
+   "text": "3 ray attacks +5, 2d6 fire each: call `resolve-attack` three times with a custom attack, or ask for DM ruling"
+  }
+ },
+ "build_notes": "Standard array 15/14/13/12/10/8 + Sage background (+2 Int, +1 Con): Int 17, Dex 14, Con 14, Wis 12, Cha 10, Str 8. HP: d6 L1 = 6+2; L2 and L3 average 4+2 each = 20. AC: Mage Armor 13 + Dex 2 = 15. Spell attack +5 (PB 2 + Int 3), save DC 13. L3 slots: 4 first-level, 2 second-level. Cantrips Fire Bolt, Ray of Frost, Mage Hand.",
+ "notes": [
+  "Shield (reaction, +5 AC) is not automated: narrator asks the player, then use `condition`/ac bonus by hand or `override`",
+  "Sculpt Spells (Evoker L3): safe creatures auto-succeed on the caster's evocation saves: apply by excluding allies from --targets"
+ ],
+ "level_table": {
+  "5": {
+   "level": 5,
+   "hp": 32,
+   "abilities": {
+    "int": 19
+   },
+   "spell_dc": 15,
+   "slots": {
+    "1": 4,
+    "2": 3,
+    "3": 2
+   },
+   "attacks": [
+    "Dagger|+5|1d4+2 piercing|melee_or_ranged|20/60"
+   ],
+   "spells": {
+    "Fire Bolt": {
+     "type": "attack",
+     "bonus": 7,
+     "damage": "2d10 fire",
+     "range": 120,
+     "slot": 0
+    },
+    "Ray of Frost": {
+     "type": "attack",
+     "bonus": 7,
+     "damage": "2d8 cold",
+     "range": 60,
+     "slot": 0
+    },
+    "Burning Hands": {
+     "dc": 15
+    },
+    "Thunderwave": {
+     "dc": 15
+    },
+    "Fireball": {
+     "type": "save",
+     "ability": "dex",
+     "dc": 15,
+     "damage": "8d6",
+     "damage_type": "fire",
+     "half": true,
+     "slot": 3,
+     "per_slot_extra": "1d6"
+    }
+   },
+   "build_note": "L4 ASI Int +2; L5 cantrips scale to 2 dice; 3rd-level slots"
+  }
+ }
+}

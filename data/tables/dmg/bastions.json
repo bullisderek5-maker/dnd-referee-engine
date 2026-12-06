@@ -1,0 +1,29 @@
+{
+ "_comment": "DMG-2024 build area 10 (bastions): BASTIONS AND BASTION TURNS as the between-adventure engine. ENGINE ORIGINAL implementation (the DMG 2024 ch. 8 idea encoded in the engine's own facility names, orders, numbers and events; not in the SRD). OPTIONAL: switch `bastions` (OFF until the DM turns it on). A bastion is a place a character holds; every TURN (7 days of game time) each special facility takes one ORDER and the bastion may draw an EVENT.",
+ "_source": "engine original",
+ "min_level": 5, "turn_days": 7,
+ "facilities_by_level": {"5": 2, "9": 4, "13": 5, "17": 6},
+ "basic": ["bedrooms", "dining hall", "kitchen", "storeroom", "courtyard", "cellar"],
+ "special": {
+  "armoury": {"min_level": 5, "orders": ["trade"], "trade": "stock arms: defenders fight better (+1 defence die per stock, 100 gp each)"},
+  "forge": {"min_level": 5, "orders": ["craft"], "craft": "make one mundane weapon/armor at half cost, or progress a magic weapon/armor job by 7 days"},
+  "garden": {"min_level": 5, "orders": ["harvest"], "harvest": "1d4 healing herbs (each 2d4 + 2 HP once) or 10 rations"},
+  "library": {"min_level": 5, "orders": ["research"], "research": "one true answer about a topic (as a research downtime triumph)"},
+  "workshop": {"min_level": 5, "orders": ["craft"], "craft": "tools, adventuring gear, or 7 days on any crafting job"},
+  "stables": {"min_level": 5, "orders": ["trade"], "trade": "buy or sell a mount at 10 % better than the market"},
+  "shrine": {"min_level": 5, "orders": ["empower"], "empower": "a blessing: the next Long Rest a character takes here grants 1d4 temporary HP per level 5+"},
+  "barracks": {"min_level": 5, "orders": ["recruit"], "recruit": "1d4 defenders join (each a Guard or Scout stat block)"},
+  "watchtower": {"min_level": 9, "orders": ["recruit"], "recruit": "a lookout: the next attack on the bastion loses surprise"},
+  "laboratory": {"min_level": 9, "orders": ["craft"], "craft": "one Potion of Healing (greater) or 7 days on a potion job"},
+  "scriptorium": {"min_level": 9, "orders": ["craft"], "craft": "spell scrolls at half the scribing time"},
+  "trophy_hall": {"min_level": 9, "orders": ["research"], "research": "a lead on a monster or treasure"},
+  "dock": {"min_level": 5, "orders": ["trade"], "trade": "a cargo run: 1d6 x 25 gp profit (or loss on a 1)"},
+  "sanctum": {"min_level": 13, "orders": ["empower"], "empower": "a warding: one hostile event this turn is cancelled"}
+ },
+ "orders": ["craft", "harvest", "recruit", "research", "trade", "empower", "maintain"],
+ "events": {
+  "_comment": "drawn each turn the bastion is not given 'maintain' by all facilities; weights",
+  "all_is_well": 50, "a_guest_arrives": 10, "a_lost_hireling_returns": 5, "attack": 8, "criminal_hireling": 5, "extraordinary_opportunity": 5, "friendly_visitors": 7, "a_request_for_aid": 6, "treasure_found": 4
+ },
+ "event_text": {"all_is_well": "a quiet week", "a_guest_arrives": "someone seeks shelter (a hook, a companion candidate, or trouble)", "a_lost_hireling_returns": "a defender thought lost comes back", "attack": "raiders strike: roll 6d6 against the defenders; each 1 is a defender lost (an armoury halves the losses)", "criminal_hireling": "a hireling is a thief or spy: pay 1d6 x 100 gp or lose a facility's order next turn", "extraordinary_opportunity": "a chance to invest 500 gp for a favour from a power", "friendly_visitors": "visitors pay 1d6 x 10 gp for hospitality", "a_request_for_aid": "a neighbour asks for help: send defenders (risk) or refuse (renown -1)", "treasure_found": "something valuable is unearthed: an art object (treasure.py band 250)"}
+}

@@ -1,0 +1,634 @@
+{
+ "_comment": "DMG-2024 build area 8: the EXPLORATION ENGINE. Mechanical facts from SRD 5.2.1 (travel pace effects, Travel Terrain table, light, obscurement, environmental effects, hazards, the 2024 trap format and the eight SRD example traps, food/water needs). Navigation-failure, foraging yield, marching-order, door, dungeon-dressing and chase logic are ENGINE ORIGINAL (DMG 2024 ch. 3 exploration guidance encoded; the 2014 chase dash rule rides the 2014 base layer).",
+ "_source": "SRD 5.2.1 (CC-BY-4.0, Wizards of the Coast; see dmgprofile.SRD_ATTRIBUTION) + engine original",
+ "pace": {
+  "fast": {
+   "mph": 4,
+   "per_day": 30,
+   "effects": {
+    "disadvantage": [
+     "perception",
+     "survival",
+     "stealth"
+    ]
+   }
+  },
+  "normal": {
+   "mph": 3,
+   "per_day": 24,
+   "effects": {
+    "disadvantage": [
+     "stealth"
+    ]
+   }
+  },
+  "slow": {
+   "mph": 2,
+   "per_day": 18,
+   "effects": {
+    "advantage": [
+     "perception",
+     "survival"
+    ]
+   }
+  },
+  "max_pace_order": [
+   "slow",
+   "normal",
+   "fast"
+  ],
+  "good_road": "+1 pace step",
+  "slow_member": "Slow if anyone's Speed is halved or worse",
+  "extended": {
+   "hours_base": 8,
+   "save": "Constitution",
+   "dc_base": 10,
+   "dc_per_hour": 1,
+   "fail": "1 Exhaustion level"
+  }
+ },
+ "terrain": {
+  "arctic": {
+   "max_pace": "fast",
+   "encounter_distance": "6d6*10",
+   "forage_dc": 20,
+   "navigate_dc": 10,
+   "search_dc": 10,
+   "note": "Fast needs skis or the like"
+  },
+  "coastal": {
+   "max_pace": "normal",
+   "encounter_distance": "2d10*10",
+   "forage_dc": 10,
+   "navigate_dc": 5,
+   "search_dc": 15
+  },
+  "desert": {
+   "max_pace": "normal",
+   "encounter_distance": "6d6*10",
+   "forage_dc": 20,
+   "navigate_dc": 10,
+   "search_dc": 10
+  },
+  "forest": {
+   "max_pace": "normal",
+   "encounter_distance": "2d8*10",
+   "forage_dc": 10,
+   "navigate_dc": 15,
+   "search_dc": 15
+  },
+  "grassland": {
+   "max_pace": "fast",
+   "encounter_distance": "6d6*10",
+   "forage_dc": 15,
+   "navigate_dc": 5,
+   "search_dc": 15
+  },
+  "hill": {
+   "max_pace": "normal",
+   "encounter_distance": "2d10*10",
+   "forage_dc": 15,
+   "navigate_dc": 10,
+   "search_dc": 15
+  },
+  "mountain": {
+   "max_pace": "slow",
+   "encounter_distance": "4d10*10",
+   "forage_dc": 20,
+   "navigate_dc": 15,
+   "search_dc": 20
+  },
+  "swamp": {
+   "max_pace": "slow",
+   "encounter_distance": "2d8*10",
+   "forage_dc": 10,
+   "navigate_dc": 15,
+   "search_dc": 20
+  },
+  "underdark": {
+   "max_pace": "normal",
+   "encounter_distance": "2d6*10",
+   "forage_dc": 20,
+   "navigate_dc": 10,
+   "search_dc": 20
+  },
+  "urban": {
+   "max_pace": "normal",
+   "encounter_distance": "2d6*10",
+   "forage_dc": 20,
+   "navigate_dc": 15,
+   "search_dc": 15
+  },
+  "waterborne": {
+   "max_pace": "vehicle",
+   "encounter_distance": "6d6*10",
+   "forage_dc": 15,
+   "navigate_dc": 10,
+   "search_dc": 15,
+   "note": "rate = the vessel's speed"
+  }
+ },
+ "terrain_aliases": {
+  "road": "grassland",
+  "open": "grassland",
+  "hills": "hill",
+  "snow": "arctic",
+  "sea": "waterborne",
+  "ocean": "waterborne",
+  "city": "urban",
+  "town": "urban",
+  "difficult": "forest",
+  "cave": "underdark",
+  "dungeon": "underdark"
+ },
+ "navigation": {
+  "_comment": "engine original: a failed Wisdom (Survival) navigation check sends the party astray for 1d6 hours before anyone can notice (a new check each hour, same DC); a fail by 5+ also costs a complication.",
+  "astray_hours": "1d6"
+ },
+ "foraging": {
+  "_comment": "engine original yield on a successful Wisdom (Survival) foraging check: 1d6 + Wis mod person-days of food; water too where the terrain has it (not desert/arctic unless melted).",
+  "yield": "1d6",
+  "no_water": [
+   "desert"
+  ]
+ },
+ "needs_per_day": {
+  "_comment": "SRD 5.2.1 Food/Water Needs per Day by size",
+  "food_lb": {
+   "Tiny": 0.25,
+   "Small": 1,
+   "Medium": 1,
+   "Large": 4,
+   "Huge": 16,
+   "Gargantuan": 64
+  },
+  "water_gal": {
+   "Tiny": 0.25,
+   "Small": 1,
+   "Medium": 1,
+   "Large": 4,
+   "Huge": 16,
+   "Gargantuan": 64
+  }
+ },
+ "light": {
+  "sources": {
+   "candle": {
+    "bright": 5,
+    "dim": 5,
+    "hours": 1
+   },
+   "torch": {
+    "bright": 20,
+    "dim": 20,
+    "hours": 1
+   },
+   "lamp": {
+    "bright": 15,
+    "dim": 30,
+    "hours": 6
+   },
+   "lantern_hooded": {
+    "bright": 30,
+    "dim": 30,
+    "hours": 6,
+    "lowered_dim": 5
+   },
+   "lantern_bullseye": {
+    "bright": 60,
+    "dim": 60,
+    "hours": 6,
+    "shape": "cone"
+   },
+   "light_cantrip": {
+    "bright": 20,
+    "dim": 20,
+    "hours": 1
+   }
+  },
+  "levels": {
+   "bright": "see normally",
+   "dim": "Lightly Obscured: Disadvantage on sight-based Perception",
+   "dark": "Heavily Obscured: effectively Blinded for seeing into it"
+  }
+ },
+ "environment_effects": {
+  "extreme_cold": {
+   "when": "0 F or lower",
+   "save": "Constitution",
+   "dc": 10,
+   "every": "hour",
+   "fail": "1 Exhaustion level",
+   "auto_pass": "Resistance or Immunity to Cold; a Blanket gives Advantage"
+  },
+  "extreme_heat": {
+   "when": "100 F or higher and no drinkable water",
+   "save": "Constitution",
+   "dc": "5 + 1 per hour after the first",
+   "every": "hour",
+   "fail": "1 Exhaustion level",
+   "disadvantage": "Medium or Heavy armor",
+   "auto_pass": "Resistance or Immunity to Fire"
+  },
+  "high_altitude": {
+   "when": "10,000 ft or higher",
+   "effect": "each hour of travel counts as 2 for travel limits",
+   "acclimate": "30 days (not above 20,000 ft unless native)"
+  },
+  "deep_water": {
+   "when": "swimming deeper than 100 ft",
+   "save": "Constitution",
+   "dc": 10,
+   "every": "hour",
+   "fail": "1 Exhaustion level",
+   "auto_pass": "a Swim Speed"
+  },
+  "frigid_water": {
+   "when": "immersed beyond Con-score minutes",
+   "save": "Constitution",
+   "dc": 10,
+   "every": "minute",
+   "fail": "1 Exhaustion level",
+   "auto_pass": "Resistance or Immunity to Cold, or adapted to icy water"
+  },
+  "heavy_precipitation": {
+   "effect": "Lightly Obscured; Disadvantage on Perception; heavy rain puts out open flames"
+  },
+  "slippery_ice": {
+   "effect": "Difficult Terrain; DC 10 Dexterity save on entering or starting a turn there or fall Prone"
+  },
+  "thin_ice": {
+   "effect": "holds 3d10 x 10 lb per 10-ft square; over that it breaks into frigid water"
+  },
+  "strong_wind": {
+   "effect": "Disadvantage on ranged weapon attacks; puts out open flames; disperses fog; fliers must land or fall; desert sandstorm = Disadvantage on Perception"
+  }
+ },
+ "hazards": {
+  "burning": {
+   "damage": "1d4 fire at the start of each turn",
+   "end": "an action to drop Prone and roll, or douse/submerge/smother"
+  },
+  "falling": {
+   "damage": "1d6 bludgeoning per 10 ft, max 20d6",
+   "prone": true,
+   "water": "DC 15 Athletics or Acrobatics (Reaction) halves it"
+  },
+  "dehydration": {
+   "rule": "less than half the day's water: 1 Exhaustion level at the day's end (not removed until a full day's water)"
+  },
+  "malnutrition": {
+   "rule": "less than half the day's food: DC 10 Con save or 1 Exhaustion level; nothing for 5 days: 1 level then 1 more each day"
+  },
+  "suffocation": {
+   "rule": "hold breath 1 + Con mod minutes (min 30 s); then 1 Exhaustion level at the end of each turn; all of it goes when breathing again"
+  }
+ },
+ "traps": {
+  "_comment": "the 2024 trap format: severity (nuisance/deadly) + level band, trigger, duration, effect, detect (action + check + DC), disarm, scaling by level band. Damage and DCs are SRD facts; descriptions are the engine's own short wording.",
+  "collapsing_roof": {
+   "name": "Collapsing Roof",
+   "severity": "deadly",
+   "levels": "1-4",
+   "trigger": "trip wire",
+   "duration": "instantaneous",
+   "save": {
+    "ability": "dex",
+    "dc": [
+     13,
+     15,
+     17,
+     19
+    ]
+   },
+   "damage": [
+    "2d10",
+    "4d10",
+    "10d10",
+    "18d10"
+   ],
+   "type": "bludgeoning",
+   "half_on_save": true,
+   "detect": {
+    "action": "Search",
+    "check": "perception",
+    "dc": 11
+   },
+   "disarm": "cut or avoid the wire (no check)",
+   "aftermath": "rubble = Difficult Terrain"
+  },
+  "falling_net": {
+   "name": "Falling Net",
+   "severity": "nuisance",
+   "levels": "1-4",
+   "trigger": "trip wire",
+   "duration": "instantaneous",
+   "save": {
+    "ability": "dex",
+    "dc": [
+     10,
+     12,
+     14,
+     16
+    ]
+   },
+   "effect": "Restrained; Athletics (same DC) to free",
+   "detect": {
+    "action": "Search",
+    "check": "perception",
+    "dc": 11
+   },
+   "disarm": "cut or avoid the wire (no check)",
+   "reset": "Thieves' Tools, DC 13 Sleight of Hand, 10 minutes"
+  },
+  "fire_casting_statue": {
+   "name": "Fire-Casting Statue",
+   "severity": "deadly",
+   "levels": "1-4",
+   "trigger": "pressure plate",
+   "duration": "instantaneous; resets each turn",
+   "save": {
+    "ability": "dex",
+    "dc": [
+     15,
+     15,
+     15,
+     15
+    ]
+   },
+   "damage": [
+    "2d10",
+    "4d10",
+    "10d10",
+    "18d10"
+   ],
+   "area": [
+    "15-ft cone",
+    "30-ft cone",
+    "60-ft cone",
+    "120-ft cone"
+   ],
+   "type": "fire",
+   "half_on_save": true,
+   "detect": {
+    "action": "Search",
+    "check": "perception",
+    "dc": 10,
+    "then": "Study, Arcana DC 15 to read the glyph; deface it to disarm; or Perception DC 15 for the plate and wedge it"
+   }
+  },
+  "hidden_pit": {
+   "name": "Hidden Pit",
+   "severity": "nuisance",
+   "levels": "1-4",
+   "trigger": "steps on the lid",
+   "duration": "instantaneous",
+   "damage": [
+    "1d6",
+    "3d6",
+    "6d6",
+    "12d6"
+   ],
+   "depth_ft": [
+    10,
+    30,
+    60,
+    120
+   ],
+   "type": "bludgeoning",
+   "detect": {
+    "action": "Study",
+    "check": "investigation",
+    "dc": 15
+   },
+   "disarm": "wedge the lid with an Iron Spike or hold it with Arcane Lock",
+   "escape": "climb speed, climbing gear or magic"
+  },
+  "poisoned_darts": {
+   "name": "Poisoned Darts",
+   "severity": "deadly",
+   "levels": "1-4",
+   "trigger": "pressure plate",
+   "duration": "instantaneous; resets up to 3 times",
+   "save": {
+    "ability": "dex",
+    "dc": [
+     13,
+     13,
+     13,
+     13
+    ]
+   },
+   "damage_per_dart": [
+    "1d6",
+    "2d6",
+    "4d6",
+    "7d6"
+   ],
+   "darts": "1d3",
+   "type": "poison",
+   "detect": {
+    "action": "Search",
+    "check": "perception",
+    "dc": 15
+   },
+   "disarm": "plug the holes, or wedge the plate"
+  },
+  "poisoned_needle": {
+   "name": "Poisoned Needle",
+   "severity": "nuisance",
+   "levels": "1-4",
+   "trigger": "lock opened without the key",
+   "duration": "instantaneous",
+   "save": {
+    "ability": "con",
+    "dc": [
+     11,
+     13,
+     15,
+     17
+    ]
+   },
+   "damage": [
+    "1d10",
+    "2d10",
+    "4d10",
+    "10d10"
+   ],
+   "type": "poison",
+   "half_on_save": true,
+   "condition": "Poisoned 1 hour on a failed save",
+   "detect": {
+    "action": "Search",
+    "check": "perception",
+    "dc": 15
+   },
+   "disarm": "action, Sleight of Hand DC 15 (failure triggers it); Knock avoids it"
+  },
+  "rolling_stone": {
+   "name": "Rolling Stone",
+   "severity": "deadly",
+   "levels": "11-16",
+   "trigger": "pressure plate",
+   "duration": "until it stops",
+   "save": {
+    "ability": "dex",
+    "dc": [
+     15,
+     15,
+     15,
+     15
+    ]
+   },
+   "damage": [
+    "10d10",
+    "10d10",
+    "10d10",
+    "10d10"
+   ],
+   "type": "bludgeoning",
+   "condition": "Prone on a failed save",
+   "detect": {
+    "action": "Study",
+    "check": "investigation",
+    "dc": 15
+   },
+   "disarm": "wedge the plate; or slow it (Athletics DC 20, -15 ft per success); AC 17, HP 100, threshold 10"
+  },
+  "spiked_pit": {
+   "name": "Spiked Pit",
+   "severity": "deadly",
+   "levels": "1-4",
+   "trigger": "steps on the lid",
+   "duration": "instantaneous",
+   "damage": [
+    "1d6+2d8",
+    "3d6+3d8",
+    "6d6+8d8",
+    "12d6+13d8"
+   ],
+   "depth_ft": [
+    10,
+    30,
+    60,
+    120
+   ],
+   "type": "bludgeoning+piercing",
+   "detect": {
+    "action": "Study",
+    "check": "investigation",
+    "dc": 15
+   },
+   "disarm": "wedge the lid or Arcane Lock",
+   "escape": "climb speed, climbing gear or magic"
+  }
+ },
+ "doors": {
+  "_comment": "engine original. A door has a material (object AC/HP from equipment.json), a state, and checks by ladder tier.",
+  "kinds": {
+   "wooden": {
+    "material": "wood",
+    "size": "Medium",
+    "break_tier": "medium"
+   },
+   "reinforced": {
+    "material": "wood",
+    "size": "Medium",
+    "break_tier": "hard",
+    "resilient": true
+   },
+   "iron": {
+    "material": "iron",
+    "size": "Medium",
+    "break_tier": "very_hard",
+    "resilient": true
+   },
+   "stone": {
+    "material": "stone",
+    "size": "Medium",
+    "break_tier": "very_hard",
+    "resilient": true
+   },
+   "portcullis": {
+    "material": "iron",
+    "size": "Large",
+    "break_tier": "very_hard",
+    "lift_tier": "hard",
+    "resilient": true
+   }
+  },
+  "states": {
+   "open": null,
+   "closed": null,
+   "stuck": {
+    "check": "athletics",
+    "tier": "easy"
+   },
+   "locked": {
+    "check": "thieves_tools (dex)",
+    "tier": "medium",
+    "or_break": true
+   },
+   "barred": {
+    "check": "athletics",
+    "tier": "hard",
+    "only_from": "the barred side opens it freely"
+   },
+   "secret": {
+    "check": "perception or investigation",
+    "tier": "terrain search_dc"
+   },
+   "trapped": {
+    "see": "traps"
+   }
+  },
+  "noise": "forcing or breaking a door is loud: roll for wandering attention (travel_enc / environment pool) or tick a nearby clock"
+ },
+ "chase": {
+  "_comment": "engine original rounds; the free-dash rule (3 + Con mod Dashes, then DC 10 Con or Exhaustion) is the 2014 base layer translated. A complication draw per participant per round (p from campaign data, default 0.25).",
+  "free_dashes": "3 + Con mod",
+  "extra_dash_save_dc": 10,
+  "complication_p": 0.25,
+  "escape": "at Initiative count 0 each round each quarry makes a Dexterity (Stealth) check vs the HIGHEST passive Perception among the pursuers; automatic failure if it never left the lead pursuer's sight; Advantage/Disadvantage from escape factors (cover and crowds vs open ground, a glowing quarry) (DMG 2024 p.53, paraphrased)",
+  "complications": {
+   "urban": [
+    "a cart blocks the way (Acrobatics DC 10 or lose 10 ft)",
+    "a crowd surges (Athletics DC 10 or Difficult Terrain this round)",
+    "laundry lines: Dex save DC 10 or entangled",
+    "a guard shouts halt",
+    "a market stall spills (Dex DC 12 or Prone)",
+    "a narrow alley: single file"
+   ],
+   "wilderness": [
+    "roots and rocks (Dex DC 10 or Prone)",
+    "a stream (Athletics DC 10 or half speed)",
+    "thorns (1d4 piercing)",
+    "a sudden drop (Acrobatics DC 12)",
+    "a startled animal",
+    "mud (Difficult Terrain)"
+   ],
+   "dungeon": [
+    "a loose stone (Dex DC 10 or Prone)",
+    "a dead end: double back",
+    "a sleeping creature wakes",
+    "a door slams",
+    "a trap trigger (roll a nuisance trap)",
+    "low ceiling (Small creatures pass freely)"
+   ]
+  },
+  "drop_out": "a participant with 5 Exhaustion levels drops out; Exhaustion gained in the chase ends on a Short or Long Rest (DMG 2024 p.52, paraphrased)",
+  "complication_target": "the next participant in Initiative order (DMG 2024 p.53)"
+ },
+ "marching": {
+  "ranks": [
+   "front",
+   "middle",
+   "rear"
+  ],
+  "notes": {
+   "front": "first to trip traps and be surprised from ahead; their passive Perception spots ambushes ahead",
+   "middle": "covered; light-bearers usually here",
+   "rear": "first hit from behind; their passive Perception covers the back"
+  }
+ }
+}

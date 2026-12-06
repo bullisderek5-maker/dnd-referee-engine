@@ -50,9 +50,19 @@ integrations/*
 *_dm_only/
 _dm_only/
 
-# Generated per-campaign world state (scopes, backups, events) — created at runtime
-data/world/
+# Generated per-campaign world state (scopes, backups, events) — created at runtime.
+# Exception: the demo pack's authored creature arc (sample data for the Creature Arc Director).
+data/world/*
+!data/world/campaigns/
+data/world/campaigns/*
+!data/world/campaigns/demo/
+data/world/campaigns/demo/*
+!data/world/campaigns/demo/creature_arc.json
 data/events/
 data/selftest/
 data/backups/
 packs/*/saves/
+
+# Player lens profiles describe real people: generated locally, never committed
+data/players/*
+!data/players/README.md

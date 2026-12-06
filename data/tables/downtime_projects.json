@@ -1,0 +1,19 @@
+{
+ "schema": "downtime_projects/1",
+ "generated": "2026-12-05",
+ "_comment": "Phase 3 #6 THE OFF-SCREEN TABLE (GENERAL, every campaign). NPCs, companions, factions and villains have downtime too. A project advances on world time: every `cadence_days` a logged progress roll; a logged complication chance adds an obstacle (a setback). Finished projects become world changes, rumors and NEWS the party discovers on return. Kinds align with the DMG 2024 downtime activities and bastion orders (dmg_activity / bastion_order name the DMG analogue). Big swings are tied to the campaign layer's conflict clocks (a project with `clock` ticks that clock on completion).",
+ "settings": {"max_active": 12, "max_per_owner": 2, "max_days_per_tick": 60},
+ "kinds": {
+  "training":    {"needed": 10, "progress": "1d4", "cadence_days": 7, "complication": 0.10, "dmg_activity": "training", "news": "{owner} has been training hard: {goal}", "complications": ["an injury in practice", "a teacher who left town"]},
+  "crafting":    {"needed": 12, "progress": "1d6", "cadence_days": 7, "complication": 0.12, "dmg_activity": "crafting", "bastion_order": "craft", "news": "{owner} finished the work: {goal}", "complications": ["a material shortage", "a ruined batch"]},
+  "commission":  {"needed": 6,  "progress": "1d4", "cadence_days": 3, "complication": 0.08, "dmg_activity": "crafting", "news": "{owner} finished the commission: {goal}", "complications": ["the forge cracked", "a rush order from the garrison came first"]},
+  "research":    {"needed": 12, "progress": "1d6", "cadence_days": 7, "complication": 0.12, "dmg_activity": "research", "bastion_order": "research", "news": "{owner} learned something: {goal}", "complications": ["a library closed to them", "a source turned out to be forged"]},
+  "recruiting":  {"needed": 10, "progress": "1d6", "cadence_days": 7, "complication": 0.15, "dmg_activity": "carousing", "bastion_order": "recruit", "news": "{owner} has new people around them: {goal}", "complications": ["a recruit was a spy", "the coin ran short"]},
+  "scheming":    {"needed": 14, "progress": "1d6", "cadence_days": 5, "complication": 0.18, "news": "{owner}'s scheme has moved on: {goal}", "complications": ["an ally got cold feet", "the watch got curious"]},
+  "relocating":  {"needed": 4,  "progress": "1d4", "cadence_days": 2, "complication": 0.10, "news": "{owner} has moved on: {goal}", "complications": ["the new place was already taken"]},
+  "influence":   {"needed": 12, "progress": "1d6", "cadence_days": 7, "complication": 0.12, "bastion_order": "trade", "news": "{owner} has more pull than before: {goal}", "complications": ["a rival outbid them", "a patron fell from favour"]},
+  "villain_plan":{"needed": 18, "progress": "1d6", "cadence_days": 5, "complication": 0.15, "news": "something has changed: {goal}", "complications": ["a lieutenant failed", "an omen delayed the ritual"]},
+  "voyage":      {"needed": 8,  "progress": "1d4", "cadence_days": 2, "complication": 0.15, "news": "{owner} made port: {goal}", "complications": ["a storm blew them off course", "a sprung plank"]},
+  "personal":    {"needed": 8,  "progress": "1d4", "cadence_days": 7, "complication": 0.10, "news": "{owner} came back changed: {goal}", "complications": ["an old grief resurfaced", "a letter from home"]}
+ }
+}

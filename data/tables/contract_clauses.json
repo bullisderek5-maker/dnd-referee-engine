@@ -1,0 +1,81 @@
+{
+ "schema": "contract_clauses/1",
+ "generated": "2026-12-05",
+ "_comment": "Phase 3 #1 CONTRACTS AND BARGAINS (GENERAL, every campaign: no campaign names). A deal run like law: exact clauses, a price, enforcement, loopholes. Clause kinds: obligation (must do; breached by its breach_on event or by missing its due), prohibition (must not; breached by its watch event), term (the price/collateral and its schedule), escape (a way out the power wrote in, usually hidden). visibility: plain (everyone reads it), fine_print (spot DC), hidden (spot DC + hidden_dc_bonus). A LOOPHOLE is a second, harder reading of one clause (Investigation/Insight/Arcana; a con artist's instincts count). Penalties are enforcement in the fiction; a penalty with `dice` rolls them through the logged dice service. Text slots: {signer} {power} {boon} {collateral} {days}.",
+ "settings": {"spot_dc": {"plain": 0, "fine_print": 13, "hidden": 17}, "hidden_dc_bonus": 0, "loophole_dc_default": 18, "negotiation_dc": 15, "leverage_dc_step": 2, "patience": 3,
+              "attitude_bend": {"hostile": 0, "indifferent": 1, "friendly": 2}, "read_skills": ["investigation", "insight", "arcana", "religion", "history"], "max_clauses": 6},
+ "collateral": {
+  "soul": {"weight": 3, "text": "the signer's soul, at death"},
+  "true_name": {"weight": 2, "text": "the signer's true name, spoken once into the power's keeping"},
+  "years_of_life": {"weight": 2, "text": "{days} days of the signer's remaining life"},
+  "memory": {"weight": 3, "text": "one memory of the power's choosing"},
+  "firstborn_favor": {"weight": 1, "text": "a favour owed by the signer's firstborn"},
+  "service": {"weight": 3, "text": "one service, to be named later"},
+  "possession": {"weight": 2, "text": "the signer's most treasured possession"},
+  "share": {"weight": 0, "text": "the signer's share of the voyage's prizes"}
+ },
+ "visibility_weights": {
+  "devil":    {"plain": 3, "fine_print": 5, "hidden": 2},
+  "demon":    {"plain": 5, "fine_print": 2, "hidden": 3},
+  "fey":      {"plain": 4, "fine_print": 3, "hidden": 3},
+  "hag":      {"plain": 3, "fine_print": 3, "hidden": 4},
+  "sea_power":{"plain": 5, "fine_print": 2, "hidden": 3},
+  "articles": {"plain": 9, "fine_print": 1, "hidden": 0}
+ },
+ "collateral_by_type": {"devil": ["soul", "true_name", "service", "years_of_life"], "demon": ["soul", "memory", "possession", "service"], "fey": ["memory", "firstborn_favor", "true_name", "years_of_life"],
+                        "hag": ["memory", "firstborn_favor", "possession", "years_of_life"], "sea_power": ["memory", "possession", "service", "years_of_life"], "articles": ["share"]},
+ "clauses": {
+  "devil": [
+   {"id": "dv_serve_on_call", "kind": "obligation", "text": "{signer} shall render one service when {power} calls, within {days} days of the calling", "breach_on": ["service_refused"], "due_days": null,
+    "penalty": {"kind": "pain", "text": "a brand of hellfire pain: no rest heals it until the service is done", "dice": "2d10"},
+    "loophole": {"text": "'when {power} calls' requires the call in {power}'s own voice: a herald's message does not bind", "dc": 18, "skills": ["investigation", "insight"], "effect": "renegotiate"}},
+   {"id": "dv_no_holy_aid", "kind": "prohibition", "text": "{signer} shall accept no healing from any priest of the upper planes while the contract stands", "watch": ["holy_healing_received"],
+    "penalty": {"kind": "mark", "text": "an infernal mark burns visible on the skin; celestials see it"}, "loophole": {"text": "'accept' means consent: healing given to an unconscious signer is not accepted", "dc": 17, "skills": ["investigation", "religion"], "effect": "void_clause"}},
+   {"id": "dv_tithe_of_years", "kind": "term", "text": "as price for {boon}, {power} takes {collateral}", "due_days": 30, "breach_on": ["term_unpaid"],
+    "penalty": {"kind": "collector", "text": "a bearded devil collector arrives to take the price by force"}, "loophole": null},
+   {"id": "dv_never_speak", "kind": "prohibition", "text": "{signer} shall not speak of these terms to any living soul", "watch": ["contract_disclosed"],
+    "penalty": {"kind": "memory", "text": "the listener forgets what was said, and so does {signer}"}, "loophole": {"text": "'living': the dead, the undead and constructs are not living souls", "dc": 16, "skills": ["investigation", "arcana"], "effect": "void_clause"}},
+   {"id": "dv_escape_greater_bid", "kind": "escape", "text": "should a greater power outbid {power} for {signer}'s debt, the contract transfers", "visibility": "hidden", "watch": ["debt_outbid"],
+    "penalty": null, "loophole": {"text": "the clause transfers the DEBT, not the soul: a mortal may 'outbid' with a bigger service and own the debt themselves", "dc": 20, "skills": ["investigation", "history"], "effect": "turn"}}
+  ],
+  "demon": [
+   {"id": "dm_feed_the_hunger", "kind": "obligation", "text": "{signer} shall shed blood in {power}'s name each new moon", "breach_on": ["new_moon_unfed"], "due_days": 28,
+    "penalty": {"kind": "pain", "text": "the hunger turns inward: wracking pain and a whisper urging violence", "dice": "3d6"},
+    "loophole": {"text": "'blood' is not 'a life': a willing cut satisfies the letter", "dc": 15, "skills": ["investigation", "religion"], "effect": "void_clause"}},
+   {"id": "dm_no_mercy", "kind": "prohibition", "text": "{signer} shall not spare a foe who begs", "watch": ["npc_spared"],
+    "penalty": {"kind": "mark", "text": "the demon's sigil darkens; the power's attention sharpens"}, "loophole": {"text": "a foe who surrenders without begging is not covered", "dc": 16, "skills": ["insight"], "effect": "void_clause"}},
+   {"id": "dm_price", "kind": "term", "text": "as price for {boon}, {power} takes {collateral}", "due_days": null, "breach_on": [], "penalty": null, "loophole": null},
+   {"id": "dm_escape_name", "kind": "escape", "text": "the bond breaks if {power}'s true name is spoken over its sigil", "visibility": "hidden", "watch": ["power_true_name_spoken"], "penalty": null,
+    "loophole": {"text": "the name need not be spoken by {signer}: any voice will do", "dc": 19, "skills": ["arcana", "investigation"], "effect": "void"}}
+  ],
+  "fey": [
+   {"id": "fy_hospitality", "kind": "obligation", "text": "{signer} shall return to {power}'s court when the third invitation comes", "breach_on": ["invitation_refused"], "due_days": null,
+    "penalty": {"kind": "curse", "text": "every door {signer} opens leads one step farther from where they meant to go"}, "loophole": {"text": "'return' needs a first visit: a signer who never entered the court cannot return", "dc": 17, "skills": ["investigation", "history"], "effect": "void_clause"}},
+   {"id": "fy_no_iron_gift", "kind": "prohibition", "text": "{signer} shall give no iron as a gift while the bargain stands", "watch": ["iron_gifted"], "penalty": {"kind": "debt", "text": "a second favour is owed"}, "loophole": null},
+   {"id": "fy_price", "kind": "term", "text": "as price for {boon}, {power} takes {collateral}", "due_days": 7, "breach_on": ["term_unpaid"], "penalty": {"kind": "memory", "text": "a cherished memory is taken anyway, and another with it"}, "loophole": {"text": "the price is 'taken', not 'given': a memory already lost to {power} cannot be taken twice", "dc": 18, "skills": ["insight", "arcana"], "effect": "renegotiate"}},
+   {"id": "fy_escape_riddle", "kind": "escape", "text": "a riddle {power} cannot answer unmakes the bargain", "visibility": "fine_print", "watch": ["riddle_won"], "penalty": null, "loophole": null}
+  ],
+  "hag": [
+   {"id": "hg_eye_lent", "kind": "obligation", "text": "{signer} shall carry the coven's eye-stone and look where it bids", "breach_on": ["eye_stone_discarded"], "due_days": null,
+    "penalty": {"kind": "curse", "text": "the coven sees through {signer}'s dreams for a month"}, "loophole": {"text": "'carry' says nothing of 'uncovered': a lead-lined box obeys the letter", "dc": 16, "skills": ["investigation"], "effect": "void_clause"}},
+   {"id": "hg_no_salt", "kind": "prohibition", "text": "{signer} shall cross no line of salt while the bargain stands", "watch": ["salt_crossed"], "penalty": {"kind": "pain", "text": "skin cracks like drying mud", "dice": "2d6"}, "loophole": null},
+   {"id": "hg_price", "kind": "term", "text": "as price for {boon}, the coven takes {collateral}", "due_days": 13, "breach_on": ["term_unpaid"], "penalty": {"kind": "collector", "text": "the coven sends a familiar to fetch the price"}, "loophole": null},
+   {"id": "hg_escape_kin", "kind": "escape", "text": "the bargain dies with the hag who struck it, unless her sisters claim it", "visibility": "hidden", "watch": ["hag_slain"], "penalty": null,
+    "loophole": {"text": "the sisters must claim it before the next moon: kill one and hide it, and the claim lapses", "dc": 18, "skills": ["arcana", "history"], "effect": "void"}}
+  ],
+  "sea_power": [
+   {"id": "sp_tithe_to_sea", "kind": "obligation", "text": "{signer} shall give one in ten of every catch or prize back to the deep", "breach_on": ["prize_untithed"], "due_days": null,
+    "penalty": {"kind": "curse", "text": "the sea turns against the hull: foul winds and a hungry following shape", "dice": null}, "loophole": {"text": "'catch or prize': coin bought ashore is neither", "dc": 15, "skills": ["investigation", "insight"], "effect": "void_clause"}},
+   {"id": "sp_no_drowning_aid", "kind": "prohibition", "text": "{signer} shall pull no drowning soul from {power}'s water", "watch": ["drowning_saved"], "penalty": {"kind": "debt", "text": "a life for a life: {power} is owed one"}, "loophole": {"text": "the water must be {power}'s: a river or a harbour behind a mole is not", "dc": 17, "skills": ["investigation", "history"], "effect": "void_clause"}},
+   {"id": "sp_price", "kind": "term", "text": "as price for {boon}, the deep takes {collateral}", "due_days": null, "breach_on": [], "penalty": null, "loophole": null},
+   {"id": "sp_escape_shore", "kind": "escape", "text": "a signer who stays a year and a day from salt water owes nothing more", "visibility": "fine_print", "watch": ["year_ashore"], "penalty": null, "loophole": null}
+  ],
+  "articles": [
+   {"id": "ar_obey_captain", "kind": "obligation", "text": "{signer} shall obey the captain in chase and fight", "breach_on": ["order_refused_in_action"], "due_days": null,
+    "penalty": {"kind": "forfeit", "text": "forfeits their share of the prize"}, "loophole": {"text": "the articles name 'chase and fight': in port the captain is only first among equals", "dc": 12, "skills": ["investigation", "insight"], "effect": "void_clause"}},
+   {"id": "ar_no_theft_from_crew", "kind": "prohibition", "text": "{signer} shall not steal from a shipmate", "watch": ["crew_theft"], "penalty": {"kind": "marooning", "text": "marooned with a pistol, a bottle and a day's water"}, "loophole": null},
+   {"id": "ar_shares", "kind": "term", "text": "{signer} takes {collateral} as the articles set out", "due_days": null, "breach_on": [], "penalty": null, "loophole": null},
+   {"id": "ar_escape_wound", "kind": "escape", "text": "a crewman maimed in service may leave with a wound-payment", "visibility": "plain", "watch": ["maimed_in_service"], "penalty": null, "loophole": null}
+  ]
+ }
+}

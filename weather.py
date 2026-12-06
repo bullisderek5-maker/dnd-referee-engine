@@ -55,11 +55,20 @@ def _draw(roller, weights, who, ctx):
     return roller.draw({k: v for k, v in weights.items() if v > 0}, who=who, context=ctx)[0]
 
 
-def next_state(roller, profile, season, prev):
+def _biased(weights, bias):
+    """Phase 3 planar bleed: multiply a row of next-state weights by {state: mult} and renormalise.  No bias = the row unchanged."""
+    if not bias:
+        return weights
+    w = {k: v * float(bias.get(k, 1.0)) for k, v in weights.items()}
+    z = sum(w.values()) or 1.0
+    return {k: v / z for k, v in w.items()}
+
+
+def next_state(roller, profile, season, prev, bias=None):
     ch = chain_weights(profile, season)
     if prev not in ch:
-        return _draw(roller, stationary(profile, season), "weather", f"weather start ({profile}, {season})")
-    return _draw(roller, ch[prev], "weather", f"weather {profile} {season} after {prev}")
+        return _draw(roller, _biased(stationary(profile, season), bias), "weather", f"weather start ({profile}, {season})" + (" [planar bias]" if bias else ""))
+    return _draw(roller, _biased(ch[prev], bias), "weather", f"weather {profile} {season} after {prev}" + (" [planar bias]" if bias else ""))
 
 
 def temperature(roller, profile, season, state):
@@ -110,17 +119,17 @@ def sentence_facts(w):
     return {"conditions": w["state"], "temperature_f": w["temp_f"], "wind": w["wind"], "visibility": w["visibility"], "precipitation": w["precip"], "effects": w["hooks"]["effects"]}
 
 
-def roll_day(roller, profile, season, prev_state, forecast=None):
+def roll_day(roller, profile, season, prev_state, forecast=None, bias=None):
     """Advance one day. Returns (today_weather, new_forecast).  The stored forecast is consumed first; a new far-day is appended."""
     forecast = list(forecast or [])
     if forecast:
         state = forecast.pop(0)["state"]
     else:
-        state = next_state(roller, profile, season, prev_state)
+        state = next_state(roller, profile, season, prev_state, bias)
     today = day_weather(roller, profile, season, state)
     last = forecast[-1]["state"] if forecast else state
     while len(forecast) < 3:
-        ns = next_state(roller, profile, season, last)
+        ns = next_state(roller, profile, season, last, bias)
         forecast.append(day_weather(roller, profile, season, ns))
         last = ns
     return today, forecast

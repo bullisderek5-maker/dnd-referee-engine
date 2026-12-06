@@ -798,7 +798,14 @@ class AI:
 
     # ---------------------------------------------------------------- morale / fleeing
     def morale(self, c, prof, reasoning):
-        m = {**DEFAULT_MORALE, **prof.get("morale", {})}
+        try:                                                                # DMG-2024 area 6: a creature with a MOTIVATION fills the gaps its tactics profile leaves
+            import encounter_run as _ER
+            mot = _ER.morale_overrides(c)
+        except Exception:
+            mot = {}
+        m = {**DEFAULT_MORALE, **mot, **prof.get("morale", {})}
+        if mot.get("fearless"):
+            m["fearless"] = True
         if m["fearless"]:
             return None
         trig = []

@@ -21,7 +21,7 @@ THE CORE FORMULA (pure maths, mirrors age_scale):
 
 WORKED (verified against age_scale.py, world year anchored at 1):
     a companion  (sea elf 500) -> offset 170 -> formative year -329 (~330 yrs ago) -> founding_tide  (the oldest living era)
-    the hero (sea elf 380) -> offset 170 -> formative year -209 (~210 yrs ago) -> the_drowning   (one era younger -- the canon 1st<->3rd-gen gap)
+    an elf of 380       -> offset 170 -> formative year -209 (~210 yrs ago) -> the_drowning   (one era younger -- the canon 1st<->3rd-gen gap)
     human 38            -> offset  17 -> formative year  -20 (~21 yrs ago)  -> tide_now        (the current era)
 
 STABILITY (how it stays "locked"): like the ancestry roll, the voice build FREEZES the formative era into the profile at first

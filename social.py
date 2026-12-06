@@ -96,7 +96,7 @@ def make_from_combatant(sess, st, g, enc, c, name=None, culture=None, template=N
     rec["conditions"] = ([{"name": "captive", "source": "surrendered", "ends": "manual"}] if c.get("surrendered") else []) + ([{"name": "restrained", "source": "bound", "ends": "manual"}] if bound else [])
     if bound:
         c["conditions"]["restrained"] = {"source": "bound", "rounds": None, "ends": "manual"}
-    if c.get("surrendered"):                      # FB-143: only a combatant that really surrendered is a captive; a stale 'captive' on a free person is the Toll-Captain bug
+    if c.get("surrendered"):                      # FB-143: only a combatant that really surrendered is a captive; a stale 'captive' on a free person was an old stale-captive bug
         c["conditions"]["captive"] = {"source": "surrendered", "rounds": None, "ends": "manual"}
     if not name:
         rec["name_provisional"] = True

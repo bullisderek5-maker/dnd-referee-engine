@@ -1,0 +1,91 @@
+{
+ "_comment": "Curious Director (#8) defaults, every campaign: mix 25% known / 45% stretch / 30% wild; never a funnel. Floors are the minimum share of each slot over the rolling window; the governor forces a slot that has fallen under its floor. Boredom thresholds were set from the Phase 0 calibration study (see `boredom._source`). Table settings `curious_director` (off|observe|steer) and `director_mix` ({known, stretch, wild}) beat these.",
+ "schema": 1,
+ "mode": "observe",
+ "mix": {
+  "known": 0.25,
+  "stretch": 0.45,
+  "wild": 0.3
+ },
+ "mix_floor": {
+  "known": 0.15,
+  "stretch": 0.35,
+  "wild": 0.2
+ },
+ "mix_ceiling": {
+  "known": 0.35
+ },
+ "window": 20,
+ "stretch_tiers": {
+  "tier1_council": 0.5,
+  "tier2_scene": 0.5
+ },
+ "pacing": {
+  "max_same_slot_run": 2,
+  "max_same_pillar_run": 2,
+  "session_pillars": [
+   "combat",
+   "social",
+   "exploration"
+  ],
+  "alternate_tension": true
+ },
+ "boredom": {
+  "_source": "Calibration study: 6 genuine boredom episodes vs 1,206 other play windows, implicit signals only (the explicit word excluded): watch 1.0 caught 6/6 (34% of ordinary windows also reach watch: it only prompts a light probe); alarm 1.5 caught 4/6 at a 9% false-alarm rate. An explicit word ('bored', 'nothing happening', 'jump cut') alone reaches alarm.",
+  "window_turns": 8,
+  "baseline_turns": 30,
+  "short_ratio": 0.6,
+  "gap_minutes": 6,
+  "gap_ratio": 2.0,
+  "skip_rest_run": 3,
+  "slog_share": 0.5,
+  "flat_meta_share": 0.3,
+  "alarm": 1.5,
+  "watch": 1.0,
+  "weights": {
+   "explicit": 3.0,
+   "short": 1.0,
+   "gap": 0.75,
+   "skip_rest": 1.0,
+   "engine_wait": 1.0,
+   "slog": 1.0,
+   "flat": 1.0,
+   "low_novelty": 0.5
+  },
+  "jolt_cooldown_beats": 6
+ },
+ "probes": {
+  "floor_weight": 0.08,
+  "untested_boost_after": 4,
+  "boost": 2.5,
+  "prior_bites": 1,
+  "prior_offers": 2
+ },
+ "council": {
+  "max_options": 3,
+  "underused_weight": 3.0,
+  "self_lead": true,
+  "exclude_lenses": [
+   "random"
+  ],
+  "refusable_temperaments": [
+   "ruthless"
+  ]
+ },
+ "cleverness": {
+  "min_approaches": 3,
+  "min_noncombat": 2
+ },
+ "aliases": {},
+ "sealed_guard": [
+  "true race",
+  "true name",
+  "real name",
+  "sealed name",
+  "chain stage",
+  "companion chain"
+ ],
+ "sealed_characters": {
+  "_comment": "characters whose species/background/profile text is never read by this package (sealed facts live there): only lens, values, traits, axes and play history are used (per campaign: {\"<campaign id>\": [\"<character id>\", ...]})"
+ }
+}

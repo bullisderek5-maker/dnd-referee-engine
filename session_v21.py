@@ -116,4 +116,10 @@ class V21Mixin:
         facts = [tf[0]] + [f for f in tf[1:] if f["type"] in ("WANDER", "CLOCK", "CLOCK_FULL", "WEATHER", "SCHEDULED_EVENT", "SUPPLY", "TOWN_EVENT", "weather_shift")]
         if _TE.config():
             facts = _TE.strip_wander(facts, _TE.config()) + _te
-        return {"ok": True, "summary": f"travelled {miles} mi ({pace}, {terrain}): {secs // 3600}h {(secs % 3600) // 60}m", "facts": facts}
+        res = {"ok": True, "summary": f"travelled {miles} mi ({pace}, {terrain}): {secs // 3600}h {(secs % 3600) // 60}m", "facts": facts}
+        try:                                                                         # DMG-2024 area 8: the pace's check effects + the terrain's pace cap (extra key, facts unchanged)
+            import exploration as _X
+            res["pace_effects"] = _X.pace(pace, terrain)
+        except Exception:
+            pass
+        return res

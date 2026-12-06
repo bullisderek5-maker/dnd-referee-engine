@@ -652,7 +652,7 @@
     ]
    },
    "basis": {
-    "Sunlight": "Vampire / Vampire Spawn: 'Sunlight. The vampire takes 20 Radiant damage if it starts its turn in sunlight. While in sunlight, it has Disadvantage on attack rolls and ability checks.' Forbiddance (no residence without invitation) and Running Water (20 Acid at turn end) also verified. 'Sunlight Hypersensitivity' is the 2014 name; the 2024 library calls it Sunlight / Sunlight Sensitivity. (verified (SRD 5.2.1 stat block / library))",
+    "Sunlight": "Vampire / Vampire Spawn: in sunlight it takes 20 Radiant damage at the start of each of its turns and makes attack rolls and ability checks with Disadvantage (paraphrase). Forbiddance (no residence without invitation) and Running Water (20 Acid at turn end) also verified. 'Sunlight Hypersensitivity' is the 2014 name; the 2024 library calls it Sunlight / Sunlight Sensitivity. (verified (SRD 5.2.1 stat block / library))",
     "dusk wake / pre-dawn retreat": "inferred (folklore or homebrew, not in the official library)"
    },
    "rarity": 1.0,

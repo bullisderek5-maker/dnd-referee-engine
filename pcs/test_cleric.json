@@ -1,0 +1,109 @@
+{
+ "_comment": "PLAY-TEST PC (not a real player's character). Used by the test suite.",
+ "name": "Test Cleric",
+ "player": "playtest",
+ "species": "Human",
+ "class": "Cleric",
+ "subclass": "Life Domain",
+ "level": 3,
+ "abilities": {
+  "str": 14,
+  "dex": 10,
+  "con": 14,
+  "int": 8,
+  "wis": 17,
+  "cha": 12
+ },
+ "saves_prof": [
+  "wis",
+  "cha"
+ ],
+ "ac": 18,
+ "hp": 24,
+ "speed": 30,
+ "initiative_bonus": 0,
+ "spell_dc": 13,
+ "attacks": [
+  "Mace|+4|1d6+2 bludgeoning|melee|5"
+ ],
+ "slots": {
+  "1": 4,
+  "2": 2
+ },
+ "spells": {
+  "Sacred Flame": {
+   "type": "save",
+   "ability": "dex",
+   "dc": 13,
+   "damage": "1d8",
+   "damage_type": "radiant",
+   "half": false,
+   "slot": 0
+  },
+  "Guiding Bolt": {
+   "type": "attack",
+   "bonus": 5,
+   "damage": "4d6 radiant",
+   "range": 120,
+   "slot": 1,
+   "text": "next attack vs target has Advantage (apply with --adv)"
+  },
+  "Cure Wounds": {
+   "type": "heal",
+   "dice": "2d8+3",
+   "slot": 1,
+   "per_slot_extra": "2d8"
+  },
+  "Healing Word": {
+   "type": "heal",
+   "dice": "2d4+3",
+   "slot": 1,
+   "per_slot_extra": "2d4"
+  },
+  "Bless": {
+   "type": "descriptive",
+   "slot": 1,
+   "text": "up to 3 allies add 1d4 to attacks/saves: use --attack-bonus 1d4 on their attacks",
+   "concentration": true
+  }
+ },
+ "build_notes": "Standard array: Wis 15+2, Con 13+1, Str 14, Cha 12, Dex 10, Int 8. HP d8: 8+2, then 5+2 twice = 24. AC chain mail 16 + shield 2 = 18. Spell DC 8+2+3 = 13, spell attack +5. Disciple of Life (+2+spell level on healing spells) is NOT automated: add by hand.",
+ "notes": [
+  "Disciple of Life bonus healing not automated",
+  "Channel Divinity: not automated"
+ ],
+ "level_table": {
+  "5": {
+   "level": 5,
+   "hp": 38,
+   "abilities": {
+    "wis": 18
+   },
+   "spell_dc": 14,
+   "slots": {
+    "1": 4,
+    "2": 3,
+    "3": 2
+   },
+   "attacks": [
+    "Mace|+5|1d6+2 bludgeoning|melee|5"
+   ],
+   "spells": {
+    "Sacred Flame": {
+     "dc": 14,
+     "damage": "2d8"
+    },
+    "Guiding Bolt": {
+     "bonus": 6
+    },
+    "Cure Wounds": {
+     "dice": "2d8+4"
+    },
+    "Healing Word": {
+     "dice": "2d4+4"
+    }
+   },
+   "build_note": "L4 ASI Wis +1; cantrip scaling at 5"
+  }
+ }
+}

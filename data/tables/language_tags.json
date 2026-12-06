@@ -1307,7 +1307,7 @@
     "Rendered to the table as accented Common PLUS a bracketed undertone (the feeling the tone carries).",
     "Sea-born ears only (sea elf, merfolk, triton); non-sea listeners hear only hums and clicks."
    ],
-   "render_notes": "House-rule tongue (sea_languages). The water-strand of Sea-Elvish and the shared sea-tongue. Render as accented Common with a bracketed undertone underwater; in air it does not exist. Pairs with channel:water-tidesong.",
+   "render_notes": "House-rule tongue (sea_languages). The water-strand of Sea Elvish and the shared sea-tongue. Render as accented Common with a bracketed undertone underwater; in air it does not exist. Pairs with channel:water-tidesong.",
    "example_conversions": [
     {
      "intent": "Danger below us, stay calm",
@@ -2060,7 +2060,7 @@
    ],
    "peel_priority": 1,
    "inspiration_src": "fluency/leak axis",
-   "notes": "An artificer learning Old Sea-Elvish (example)."
+   "notes": "An artificer learning Old Elvish (example)."
   },
   "fluency:none": {
    "id": "fluency:none",
@@ -2076,7 +2076,7 @@
    "example_conversions": [],
    "peel_priority": 1,
    "inspiration_src": "fluency/leak axis",
-   "notes": "Most of the crew re: Old Sea-Elvish."
+   "notes": "Most of the crew re: Old Elvish."
   },
   "leak:endearments": {
    "id": "leak:endearments",
@@ -3696,7 +3696,7 @@
    "signature_words": [
     "the margin",
     "a berth and a share",
-    "the Free Captains",
+    "the free crews",
     "who touched her first"
    ],
    "phrases": [],

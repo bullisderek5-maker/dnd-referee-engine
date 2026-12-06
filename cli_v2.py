@@ -31,6 +31,8 @@ def out(ctx, command, res, **extra):
     if not ctx.args.dm:
         facts = [f for f in facts if not (isinstance(f, dict) and f.get("dm_only"))]
     res["facts"] = facts
+    if getattr(ctx, "_dmg_ref", None) and getattr(ctx.args, "dm", False):      # dmgwire 2026-12-05: DMG page pointer, DM mode only
+        res.setdefault("dmg_ref", ctx._dmg_ref)
     return H["emit"](ctx, command, res, extra or {k: v for k, v in res.items() if k not in ("ok", "summary", "facts", "dm")}, ok=res.get("ok", True))
 
 
@@ -294,7 +296,8 @@ def cmd_time(ctx, a):
     status = {"type": "TIME_STATUS", "now": d["label"], "campaign_day": clock.campaign_day(g["t"], g), "world_time": clock.world_time_words(d["hour"], d["minute"]), "elapsed_in_scene_s": g["t"] - started, "elapsed_in_scene": f"{(g['t'] - started) // 3600}h {((g['t'] - started) % 3600) // 60}m {(g['t'] - started) % 60}s",
               "next_check_due_s_dm_only": every - int(wd.get("acc", 0)), "check_every_s_dm_only": every,
               "next_scheduled_event_dm_only": clock.date_of(nxt_sched)["label"] if nxt_sched else None}
-    res = {"ok": True, "summary": d["label"], "facts": [{"type": "TIME", **{k: d[k] for k in ("label", "part", "weekday", "season", "moon")}}, status], "weather_today": narrator(ctx, W.sentence_facts(w)) if w else None}
+    status["now_world"] = clock.dm_label(g["t"])                                         # 2026-12-02: the world year for the DM (internal label unchanged)
+    res = {"ok": True, "summary": clock.dm_label(g["t"]), "facts": [{"type": "TIME", **{k: d[k] for k in ("label", "part", "weekday", "season", "moon")}}, status], "weather_today": narrator(ctx, W.sentence_facts(w)) if w else None}
     if ctx.args.dm:
         res["forecast"] = [f["state"] for f in fc]
     return out(ctx, "time", res)
@@ -361,6 +364,18 @@ def cmd_director(ctx, a):
         import resonance as _rz
         _pi = _rz.director_hook()
         if _pi: res["pairing_beats"] = _pi
+    except Exception:
+        pass
+    try:                                    # Phase 3 (2026-12-05): envelopes due, owed fortune, contracts, rumors, planar pressure, adaptation, item heat, offscreen projects, ecology (advisory, DM-only)
+        import phase3_hooks as _p3h
+        _p3 = _p3h.director_items(g)
+        if _p3: res["phase3"] = _p3
+    except Exception:
+        pass
+    try:                                    # Curious Director #8 (2026-12-05): mix governor status + boredom watch/alarm (advisory, DM-only; [] when mode is off)
+        import curious_director as _cdir
+        _cd = _cdir.director_items(g)
+        if _cd: res["curious"] = _cd
     except Exception:
         pass
     try:                                    # FB-90: quest pyramid advisory (read-only; [] unless this scope has quest_graph.json). The engine suggests, the player decides.
